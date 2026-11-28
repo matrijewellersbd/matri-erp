@@ -2016,7 +2016,14 @@
         gap: 5px;
       }
       .theme-switcher {
-        display: none;
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        padding: 3px;
+      }
+      .theme-chip {
+        padding: 4px 7px;
+        font-size: 11px;
       }
       .sidebar {
         position: fixed !important;
@@ -7956,8 +7963,13 @@ function printSaleMemo(id) {
       });
       let cur;
       while ((cur = walker.nextNode())) {
-        const nextVal = translateTextNodeValue(cur.nodeValue, target);
-        if (nextVal !== cur.nodeValue) cur.nodeValue = nextVal;
+        if (target === "en") {
+          if (typeof cur._origBnVal === "undefined") cur._origBnVal = cur.nodeValue;
+          const nextVal = translateTextNodeValue(cur._origBnVal, "en");
+          if (nextVal !== cur.nodeValue) cur.nodeValue = nextVal;
+        } else if (typeof cur._origBnVal !== "undefined") {
+          if (cur.nodeValue !== cur._origBnVal) cur.nodeValue = cur._origBnVal;
+        }
       }
     }
 

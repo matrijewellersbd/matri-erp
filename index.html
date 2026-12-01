@@ -873,6 +873,10 @@
     .kpi-card.red::before { background: var(--red); }
     .kpi-card.blue::before { background: var(--blue); }
     .kpi-card.amber::before { background: var(--amber); }
+    .kpi-card.teal::before { background: #14B8A6; }
+    .kpi-clickable { cursor: pointer; user-select: none; }
+    .kpi-clickable:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25); }
+    .kpi-clickable:active { transform: scale(0.99); }
 
     .kpi-top {
       display: flex;
@@ -2630,12 +2634,37 @@
               <button type="button" class="btn btn-sm btn-gold" onclick="setDailyToToday()">আজকের দিন</button>
             </div>
 
-            <div class="grid-5">
-              <div class="kpi-card"><div class="kpi-label">১. আজকের বিক্রি (+)</div><div class="kpi-val priv" id="dBoxSales">0 ৳</div></div>
-              <div class="kpi-card red"><div class="kpi-label">২. পুরাতন স্বর্ণ কেনা (−)</div><div class="kpi-val priv" id="dBoxOldGold">0 ৳</div></div>
-              <div class="kpi-card blue"><div class="kpi-label">৩. বন্ধক প্রদান (−)</div><div class="kpi-val priv" id="dBoxLoan">0 ৳</div></div>
-              <div class="kpi-card green"><div class="kpi-label">৪. বন্ধকের লাভ (+)</div><div class="kpi-val priv" id="dBoxProfit">0 ৳</div></div>
-              <div class="kpi-card amber"><div class="kpi-label">৫. অবশিষ্ট ব্যালেন্স (=)</div><div class="kpi-val priv" id="dBoxBalance">0 ৳</div></div>
+            <div class="grid-6">
+              <div class="kpi-card kpi-clickable" onclick="openLedgerBoxDetails('daily', 'sales')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">১. আজকের বিক্রি (+)</div>
+                <div class="kpi-val priv" id="dBoxSales">0 ৳</div>
+                <div class="kpi-sub" id="dCntSales">০ টি লেনদেন • বিস্তারিত ›</div>
+              </div>
+              <div class="kpi-card red kpi-clickable" onclick="openLedgerBoxDetails('daily', 'oldgold')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">২. পুরাতন স্বর্ণ কেনা (−)</div>
+                <div class="kpi-val priv" id="dBoxOldGold">0 ৳</div>
+                <div class="kpi-sub" id="dCntOldGold">০ টি লেনদেন • বিস্তারিত ›</div>
+              </div>
+              <div class="kpi-card blue kpi-clickable" onclick="openLedgerBoxDetails('daily', 'loan')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">৩. বন্ধক প্রদান (−)</div>
+                <div class="kpi-val priv" id="dBoxLoan">0 ৳</div>
+                <div class="kpi-sub" id="dCntLoan">০ টি বন্ধক • বিস্তারিত ›</div>
+              </div>
+              <div class="kpi-card teal kpi-clickable" onclick="openLedgerBoxDetails('daily', 'release')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">৪. বন্ধক ছাড়ানো (+)</div>
+                <div class="kpi-val priv" id="dBoxRelease">0 ৳</div>
+                <div class="kpi-sub" id="dCntRelease">০ টি ছাড়ানো • বিস্তারিত ›</div>
+              </div>
+              <div class="kpi-card green kpi-clickable" onclick="openLedgerBoxDetails('daily', 'profit')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">৫. বন্ধকের লাভ (+)</div>
+                <div class="kpi-val priv" id="dBoxProfit">0 ৳</div>
+                <div class="kpi-sub" id="dCntProfit">০ টি লাভ আদায় • বিস্তারিত ›</div>
+              </div>
+              <div class="kpi-card amber kpi-clickable" onclick="openLedgerBoxDetails('daily', 'balance')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">৬. অবশিষ্ট ব্যালেন্স (=)</div>
+                <div class="kpi-val priv" id="dBoxBalance">0 ৳</div>
+                <div class="kpi-sub" id="dCntBalance">মোট ০ টি লেনদেন • বিস্তারিত ›</div>
+              </div>
             </div>
 
             <div class="card">
@@ -2655,19 +2684,44 @@
               <input type="month" id="monthlyPicker" onchange="renderDailyMonthly()" style="max-width:190px;flex:0;" />
             </div>
 
-            <div class="grid-5">
-              <div class="kpi-card"><div class="kpi-label">মাসিক মোট বিক্রি</div><div class="kpi-val priv" id="mBoxSales">0 ৳</div></div>
-              <div class="kpi-card red"><div class="kpi-label">মাসিক পুরাতন স্বর্ণ কেনা</div><div class="kpi-val priv" id="mBoxOldGold">0 ৳</div></div>
-              <div class="kpi-card blue"><div class="kpi-label">মাসিক বন্ধক প্রদান</div><div class="kpi-val priv" id="mBoxLoan">0 ৳</div></div>
-              <div class="kpi-card green"><div class="kpi-label">মাসিক বন্ধকের লাভ</div><div class="kpi-val priv" id="mBoxProfit">0 ৳</div></div>
-              <div class="kpi-card amber"><div class="kpi-label">মাসিক নিট ব্যালেন্স</div><div class="kpi-val priv" id="mBoxBalance">0 ৳</div></div>
+            <div class="grid-6">
+              <div class="kpi-card kpi-clickable" onclick="openLedgerBoxDetails('monthly', 'sales')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">১. মাসিক মোট বিক্রি (+)</div>
+                <div class="kpi-val priv" id="mBoxSales">0 ৳</div>
+                <div class="kpi-sub" id="mCntSales">০ টি লেনদেন • বিস্তারিত ›</div>
+              </div>
+              <div class="kpi-card red kpi-clickable" onclick="openLedgerBoxDetails('monthly', 'oldgold')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">২. মাসিক পুরাতন স্বর্ণ কেনা (−)</div>
+                <div class="kpi-val priv" id="mBoxOldGold">0 ৳</div>
+                <div class="kpi-sub" id="mCntOldGold">০ টি লেনদেন • বিস্তারিত ›</div>
+              </div>
+              <div class="kpi-card blue kpi-clickable" onclick="openLedgerBoxDetails('monthly', 'loan')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">৩. মাসিক বন্ধক প্রদান (−)</div>
+                <div class="kpi-val priv" id="mBoxLoan">0 ৳</div>
+                <div class="kpi-sub" id="mCntLoan">০ টি বন্ধক • বিস্তারিত ›</div>
+              </div>
+              <div class="kpi-card teal kpi-clickable" onclick="openLedgerBoxDetails('monthly', 'release')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">৪. মাসিক বন্ধক ছাড়ানো (+)</div>
+                <div class="kpi-val priv" id="mBoxRelease">0 ৳</div>
+                <div class="kpi-sub" id="mCntRelease">০ টি ছাড়ানো • বিস্তারিত ›</div>
+              </div>
+              <div class="kpi-card green kpi-clickable" onclick="openLedgerBoxDetails('monthly', 'profit')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">৫. মাসিক বন্ধকের লাভ (+)</div>
+                <div class="kpi-val priv" id="mBoxProfit">0 ৳</div>
+                <div class="kpi-sub" id="mCntProfit">০ টি লাভ আদায় • বিস্তারিত ›</div>
+              </div>
+              <div class="kpi-card amber kpi-clickable" onclick="openLedgerBoxDetails('monthly', 'balance')" title="বিস্তারিত দেখতে ক্লিক করুন">
+                <div class="kpi-label">৬. মাসিক অবশিষ্ট ব্যালেন্স (=)</div>
+                <div class="kpi-val priv" id="mBoxBalance">0 ৳</div>
+                <div class="kpi-sub" id="mCntBalance">মোট ০ টি লেনদেন • বিস্তারিত ›</div>
+              </div>
             </div>
 
             <div class="card">
               <div class="card-title"><h3>📅 তারিখভিত্তিক মাসিক সারসংক্ষেপ (যেকোনো তারিখে ক্লিক করে বিস্তারিত দেখুন)</h3></div>
               <div class="table-wrap">
                 <table>
-                  <thead><tr><th>তারিখ</th><th>বিক্রি</th><th>পুরাতন স্বর্ণ</th><th>বন্ধক প্রদান</th><th>বন্ধকের লাভ</th><th>দিনের নিট</th></tr></thead>
+                  <thead><tr><th>তারিখ</th><th>বিক্রি</th><th>পুরাতন স্বর্ণ</th><th>বন্ধক প্রদান</th><th>বন্ধক ছাড়ানো</th><th>বন্ধকের লাভ</th><th>দিনের নিট</th></tr></thead>
                   <tbody id="monthlyDaysTbody"></tbody>
                 </table>
               </div>
@@ -3202,6 +3256,7 @@
                   <option value="Gold Purchase">স্বর্ণ ক্রয়</option>
                   <option value="Sales">বিক্রয়</option>
                   <option value="Loan Profit">বন্ধকের লাভ</option>
+                  <option value="Mortgage Release">বন্ধক ছাড়ানো (আসল ফেরত)</option>
                   <option value="Fund Deposit">ব্যাংক/উৎস থেকে ফান্ড জমা</option>
                   <option value="Fund Withdrawal">ব্যাংক/বাইরে ফান্ড উত্তোলন</option>
                   <option value="Fund Transfer">অভ্যন্তরীণ ফান্ড ট্রান্সফার</option>
@@ -3863,7 +3918,7 @@
               <option value="অগ্রণী ব্যাংক (Agrani Bank)">অগ্রণী ব্যাংক (Agrani Bank)</option>
               <option value="সিটি ব্যাংক (City Bank)">সিটি ব্যাংক (City Bank)</option>
               <option value="সোনালী ব্যাংক (Sonali Bank)">সোনালী ব্যাংক (Sonali Bank)</option>
-              <option value="ইসলামী ব্যাংক (Islami Bank)">ইসলামী ব্যাংক (Islami Bank)</option>
+              <option value="ব্যাংক এশিয়া (Bank Asia)">ব্যাংক এশিয়া (Bank Asia)</option>
               <option value="ডাচ-বাংলা ব্যাংক (DBBL)">ডাচ-বাংলা ব্যাংক (DBBL)</option>
               <option value="ব্র্যাক ব্যাংক (BRAC Bank)">ব্র্যাক ব্যাংক (BRAC Bank)</option>
               <option value="পূবালী ব্যাংক (Pubali Bank)">পূবালী ব্যাংক (Pubali Bank)</option>
@@ -4956,28 +5011,201 @@
       switchDailyTab("daily");
     }
 
+    function isMortgageReleaseEntry(c) {
+      if (!c) return false;
+      if (c.category === "Mortgage Release") return true;
+      const d = String(c.desc || "");
+      return c.type === "Income" && (d.includes("বন্ধক রিলিজ / আসল ফেরত") || d.includes("বন্ধক রিলিজ ("));
+    }
+
+    function classifyLedgerRows(rows) {
+      const salesRows = rows.filter(c => c.category === "Sales");
+      const oldGoldRows = rows.filter(c => c.category === "Old Gold Purchase" || c.category === "Gold Purchase");
+      const loanRows = rows.filter(c => c.category === "Gold Loan");
+      const releaseRows = rows.filter(c => isMortgageReleaseEntry(c));
+      const profitRows = rows.filter(c => c.category === "Loan Profit");
+      const otherIncRows = rows.filter(c => c.type === "Income" && c.category !== "Sales" && c.category !== "Loan Profit" && !isMortgageReleaseEntry(c));
+      const otherExpRows = rows.filter(c => c.type === "Expense" && c.category !== "Old Gold Purchase" && c.category !== "Gold Purchase" && c.category !== "Gold Loan");
+
+      const sumOf = arr => arr.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const incAll = rows.filter(c => c.type === "Income").reduce((a, b) => a + Number(b.amount || 0), 0);
+      const expAll = rows.filter(c => c.type === "Expense").reduce((a, b) => a + Number(b.amount || 0), 0);
+
+      return {
+        salesRows, oldGoldRows, loanRows, releaseRows, profitRows, otherIncRows, otherExpRows,
+        salesSum: sumOf(salesRows),
+        oldGoldSum: sumOf(oldGoldRows),
+        loanSum: sumOf(loanRows),
+        releaseSum: sumOf(releaseRows),
+        profitSum: sumOf(profitRows),
+        otherIncSum: sumOf(otherIncRows),
+        otherExpSum: sumOf(otherExpRows),
+        incAll,
+        expAll,
+        balance: incAll - expAll
+      };
+    }
+
+    function openLedgerBoxDetails(scope, boxType) {
+      const isDaily = scope === "daily";
+      const selDate = document.getElementById("dailyDatePicker")?.value || getTodayISO();
+      const selMonth = document.getElementById("monthlyPicker")?.value || getTodayISO().slice(0, 7);
+      const periodLabel = isDaily ? `তারিখ: ${fmtDate(selDate)}` : `মাস: ${selMonth}`;
+      const baseRows = isDaily
+        ? STATE.cashbook.filter(c => c.date === selDate)
+        : STATE.cashbook.filter(c => (c.date || "").startsWith(selMonth));
+      const stats = classifyLedgerRows(baseRows);
+
+      const metaMap = {
+        sales: { title: "বিক্রি (Sales)", rows: stats.salesRows, total: stats.salesSum, unit: "টি বিক্রি" },
+        oldgold: { title: "পুরাতন স্বর্ণ কেনা (Old Gold Purchase)", rows: stats.oldGoldRows, total: stats.oldGoldSum, unit: "টি ক্রয়" },
+        loan: { title: "বন্ধক প্রদান (Gold Loan Issued)", rows: stats.loanRows, total: stats.loanSum, unit: "টি বন্ধক" },
+        release: { title: "বন্ধক ছাড়ানো (Mortgage Released)", rows: stats.releaseRows, total: stats.releaseSum, unit: "টি ছাড়ানো" },
+        profit: { title: "বন্ধকের লাভ (Loan Interest Profit)", rows: stats.profitRows, total: stats.profitSum, unit: "টি লাভ আদায়" },
+        balance: { title: "অবশিষ্ট ব্যালেন্স ও সম্পূর্ণ হিসাব", rows: baseRows, total: stats.balance, unit: "টি মোট লেনদেন" }
+      };
+      const meta = metaMap[boxType] || metaMap.balance;
+      const rowsDesc = [...meta.rows].reverse();
+
+      document.getElementById("reviewModalTitle").textContent = `📊 ${meta.title} — ${periodLabel}`;
+
+      let summaryHtml = "";
+      if (boxType === "balance") {
+        summaryHtml = `
+          <div class="pos-summary-box" style="margin-top:0;margin-bottom:14px;">
+            <div class="pos-summary-line"><span>১. বিক্রি (${toBnDigits(stats.salesRows.length)} টি):</span><strong style="color:var(--green);">+ ${fmtMoney(stats.salesSum)}</strong></div>
+            <div class="pos-summary-line"><span>২. পুরাতন স্বর্ণ কেনা (${toBnDigits(stats.oldGoldRows.length)} টি):</span><strong style="color:var(--red);">− ${fmtMoney(stats.oldGoldSum)}</strong></div>
+            <div class="pos-summary-line"><span>৩. বন্ধক প্রদান (${toBnDigits(stats.loanRows.length)} টি):</span><strong style="color:var(--red);">− ${fmtMoney(stats.loanSum)}</strong></div>
+            <div class="pos-summary-line"><span>৪. বন্ধক ছাড়ানো / আসল ফেরত (${toBnDigits(stats.releaseRows.length)} টি):</span><strong style="color:var(--green);">+ ${fmtMoney(stats.releaseSum)}</strong></div>
+            <div class="pos-summary-line"><span>৫. বন্ধকের লাভ (${toBnDigits(stats.profitRows.length)} টি):</span><strong style="color:var(--green);">+ ${fmtMoney(stats.profitSum)}</strong></div>
+            ${stats.otherIncRows.length ? `<div class="pos-summary-line"><span>➕ অন্যান্য আয় / ফান্ড জমা (${toBnDigits(stats.otherIncRows.length)} টি):</span><strong style="color:var(--green);">+ ${fmtMoney(stats.otherIncSum)}</strong></div>` : ""}
+            ${stats.otherExpRows.length ? `<div class="pos-summary-line"><span>➖ অন্যান্য খরচ / ফান্ড উত্তোলন (${toBnDigits(stats.otherExpRows.length)} টি):</span><strong style="color:var(--red);">− ${fmtMoney(stats.otherExpSum)}</strong></div>` : ""}
+            <div class="pos-summary-line" style="border-top:1px dashed var(--border);padding-top:6px;margin-top:4px;font-size:12.5px;color:var(--muted);">
+              <span>মোট আয় (${fmtMoney(stats.incAll)}) − মোট ব্যয় (${fmtMoney(stats.expAll)}) • মোট ${toBnDigits(baseRows.length)} টি লেনদেন</span>
+            </div>
+            <div class="pos-summary-grand"><span>অবশিষ্ট ব্যালেন্স (=):</span><span>${fmtMoney(stats.balance)}</span></div>
+          </div>
+        `;
+      } else if (boxType === "release") {
+        // Also compute total release profit collected on these released mortgages if available
+        let extraRelProf = 0;
+        rowsDesc.forEach(c => {
+          const m = STATE.mortgages.find(x => x.receiptNo && x.receiptNo === c.refNo);
+          if (m && m.releaseProfit != null) extraRelProf += Number(m.releaseProfit || 0);
+        });
+        summaryHtml = `
+          <div class="review-grid" style="margin-bottom:14px;">
+            <div class="review-item"><div class="rl">মোট ছাড়ানো বন্ধক</div><div class="rv" style="color:var(--gold-light);font-size:16px;">${toBnDigits(rowsDesc.length)} টি</div></div>
+            <div class="review-item"><div class="rl">মোট আসল ফেরত (ক্যাশবুকে যোগ)</div><div class="rv" style="color:var(--green);font-size:16px;">${fmtMoney(stats.releaseSum)}</div></div>
+            ${extraRelProf > 0 ? `<div class="review-item" style="grid-column:1 / -1;"><div class="rl">রিলিজের সময় আলাদাভাবে আদায়কৃত লাভ (বন্ধকের লাভ বক্সে যুক্ত)</div><div class="rv" style="color:var(--blue);">+ ${fmtMoney(extraRelProf)} (আসল + রিলিজ লাভ = ${fmtMoney(stats.releaseSum + extraRelProf)})</div></div>` : ""}
+          </div>
+        `;
+      } else {
+        summaryHtml = `
+          <div class="review-grid" style="margin-bottom:14px;">
+            <div class="review-item"><div class="rl">মোট লেনদেন সংখ্যা</div><div class="rv" style="color:var(--gold-light);font-size:16px;">${toBnDigits(rowsDesc.length)} ${meta.unit}</div></div>
+            <div class="review-item"><div class="rl">মোট টাকার পরিমাণ</div><div class="rv" style="color:var(--gold-light);font-size:16px;">${fmtMoney(meta.total)}</div></div>
+          </div>
+        `;
+      }
+
+      let tableRowsHtml = "";
+      if (boxType === "release") {
+        tableRowsHtml = rowsDesc.length
+          ? rowsDesc.map((c, idx) => {
+              const m = STATE.mortgages.find(x => x.receiptNo && x.receiptNo === c.refNo);
+              const pm = normalizePayMethod(c.method);
+              const itemInfo = m ? `${esc(m.item)} (${esc(m.carat)}) • ${gramToVarpObj(m.gram).str}` : esc(c.desc || "-");
+              const relProfTxt = (m && m.releaseProfit != null && Number(m.releaseProfit) > 0)
+                ? `<br><small style="color:var(--green);">রিলিজ লাভ: +${fmtMoney(m.releaseProfit)} (মোট: ${fmtMoney(Number(c.amount || 0) + Number(m.releaseProfit || 0))})</small>`
+                : "";
+              const actionBtn = m
+                ? `<button type="button" class="btn btn-sm btn-blue" onclick="openMortgageReview(${m.id})">👁️ বন্ধক</button>`
+                : `<button type="button" class="btn btn-sm btn-blue" onclick="openCashbookReview(${c.id})">👁️ রিভিউ</button>`;
+              return `<tr>
+                <td>${toBnDigits(idx + 1)}</td>
+                <td><strong>${esc(c.refNo || ("CB-" + c.id))}</strong>${m ? `<br><small style="color:var(--muted);">লকার ${esc(m.lockerNo)}</small>` : ""}${!isDaily ? `<br><small style="color:var(--muted);">${fmtDate(c.date)}</small>` : ""}</td>
+                <td><strong>${esc(c.customer || (m ? m.custName : "-"))}</strong><br><small style="color:var(--gold);">${itemInfo}</small></td>
+                <td><span class="badge badge-blue">${esc(pm)}</span></td>
+                <td style="text-align:right;"><strong>${fmtMoney(c.amount)}</strong>${relProfTxt}</td>
+                <td>${actionBtn}</td>
+              </tr>`;
+            }).join("")
+          : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">এই সময়ে কোনো বন্ধক ছাড়ানো হয়নি।</td></tr>`;
+      } else {
+        tableRowsHtml = rowsDesc.length
+          ? rowsDesc.map((c, idx) => {
+              const pm = normalizePayMethod(c.method);
+              const mMatch = (boxType === "loan" || boxType === "profit") ? STATE.mortgages.find(x => x.receiptNo && x.receiptNo === c.refNo) : null;
+              const sMatch = (boxType === "sales") ? STATE.sales.find(x => x.invoiceNo && x.invoiceNo === c.refNo) : null;
+              const extraSub = mMatch
+                ? `<br><small style="color:var(--gold);">${esc(mMatch.item)} (${esc(mMatch.carat)}) • ${gramToVarpObj(mMatch.gram).str}</small>`
+                : (sMatch ? `<br><small style="color:var(--gold);">${esc(sMatch.itemName)} (${esc(sMatch.carat)}) • ${gramToVarpObj(sMatch.gram).str}</small>` : "");
+              const actionBtn = mMatch
+                ? `<button type="button" class="btn btn-sm btn-blue" onclick="openMortgageReview(${mMatch.id})">👁️ বন্ধক</button>`
+                : (sMatch
+                    ? `<button type="button" class="btn btn-sm btn-gold" onclick="closeModal('reviewModal');printSaleMemo(${sMatch.id})">🖨️ মেমো</button>`
+                    : `<button type="button" class="btn btn-sm btn-blue" onclick="openCashbookReview(${c.id})">👁️ রিভিউ</button>`);
+              const typeBadge = boxType === "balance"
+                ? `<br><span class="badge ${c.type === "Income" ? "badge-green" : "badge-red"}" style="font-size:10px;">${c.type === "Income" ? "আয় (+)" : "ব্যয় (−)"}</span>`
+                : "";
+              return `<tr>
+                <td>${toBnDigits(idx + 1)}</td>
+                <td><strong>${esc(c.refNo || ("CB-" + c.id))}</strong>${!isDaily ? `<br><small style="color:var(--muted);">${fmtDate(c.date)}</small>` : ""}${typeBadge}</td>
+                <td><strong>${esc(c.customer || "-")}</strong><br><small style="color:var(--muted);">${esc(c.desc || c.category || "-")}</small>${extraSub}</td>
+                <td><span class="badge badge-blue">${esc(pm)}</span></td>
+                <td style="text-align:right;"><strong>${fmtMoney(c.amount)}</strong></td>
+                <td>${actionBtn}</td>
+              </tr>`;
+            }).join("")
+          : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">এই সময়ে কোনো লেনদেন পাওয়া যায়নি।</td></tr>`;
+      }
+
+      document.getElementById("reviewModalBody").innerHTML = `
+        ${summaryHtml}
+        <div class="table-wrap">
+          <table style="min-width:0;">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>রসিদ নং</th>
+                <th>গ্রাহক ও বিবরণ</th>
+                <th>মাধ্যম</th>
+                <th style="text-align:right;">টাকা</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody>${tableRowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+      openModal("reviewModal");
+    }
+
     function renderDailyMonthly() {
       const selDate = document.getElementById("dailyDatePicker")?.value || getTodayISO();
       const dayRows = STATE.cashbook.filter(c => c.date === selDate);
+      const d = classifyLedgerRows(dayRows);
 
-      const dSales = dayRows.filter(c => c.category === "Sales").reduce((a, b) => a + Number(b.amount || 0), 0);
-      const dOldGold = dayRows.filter(c => c.category === "Old Gold Purchase" || c.category === "Gold Purchase").reduce((a, b) => a + Number(b.amount || 0), 0);
-      const dLoan = dayRows.filter(c => c.category === "Gold Loan").reduce((a, b) => a + Number(b.amount || 0), 0);
-      const dProfit = dayRows.filter(c => c.category === "Loan Profit").reduce((a, b) => a + Number(b.amount || 0), 0);
-      const dIncAll = dayRows.filter(c => c.type === "Income").reduce((a, b) => a + Number(b.amount || 0), 0);
-      const dExpAll = dayRows.filter(c => c.type === "Expense").reduce((a, b) => a + Number(b.amount || 0), 0);
-
-      document.getElementById("dBoxSales").textContent = fmtMoney(dSales);
-      document.getElementById("dBoxOldGold").textContent = fmtMoney(dOldGold);
-      document.getElementById("dBoxLoan").textContent = fmtMoney(dLoan);
-      document.getElementById("dBoxProfit").textContent = fmtMoney(dProfit);
-      document.getElementById("dBoxBalance").textContent = fmtMoney(dIncAll - dExpAll);
-      document.getElementById("dailyLedgerTitle").textContent = `তারিখ: ${fmtDate(selDate)} — সকল লেনদেন`;
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt("dBoxSales", fmtMoney(d.salesSum));
+      setTxt("dCntSales", `${toBnDigits(d.salesRows.length)} টি বিক্রি • বিস্তারিত ›`);
+      setTxt("dBoxOldGold", fmtMoney(d.oldGoldSum));
+      setTxt("dCntOldGold", `${toBnDigits(d.oldGoldRows.length)} টি ক্রয় • বিস্তারিত ›`);
+      setTxt("dBoxLoan", fmtMoney(d.loanSum));
+      setTxt("dCntLoan", `${toBnDigits(d.loanRows.length)} টি বন্ধক • বিস্তারিত ›`);
+      setTxt("dBoxRelease", fmtMoney(d.releaseSum));
+      setTxt("dCntRelease", `${toBnDigits(d.releaseRows.length)} টি ছাড়ানো • বিস্তারিত ›`);
+      setTxt("dBoxProfit", fmtMoney(d.profitSum));
+      setTxt("dCntProfit", `${toBnDigits(d.profitRows.length)} টি লাভ আদায় • বিস্তারিত ›`);
+      setTxt("dBoxBalance", fmtMoney(d.balance));
+      setTxt("dCntBalance", `মোট ${toBnDigits(dayRows.length)} টি (আয় ${fmtMoney(d.incAll)} − ব্যয় ${fmtMoney(d.expAll)}) • বিস্তারিত ›`);
+      setTxt("dailyLedgerTitle", `তারিখ: ${fmtDate(selDate)} — সকল লেনদেন (${toBnDigits(dayRows.length)} টি)`);
 
       document.getElementById("dailyLedgerTbody").innerHTML = dayRows.length
         ? [...dayRows].reverse().map(c => `<tr>
             <td><strong>${esc(c.refNo || ("CB-" + c.id))}</strong></td>
-            <td>${esc(c.category)}</td>
+            <td>${esc(isMortgageReleaseEntry(c) ? "বন্ধক ছাড়ানো" : c.category)}</td>
             <td>${esc(c.desc || "-")} ${c.customer ? `<small style="color:var(--muted);">(${esc(c.customer)})</small>` : ""}</td>
             <td><span class="badge ${c.type === "Income" ? "badge-green" : "badge-red"}">${c.type === "Income" ? "আয় (+)" : "ব্যয় (−)"}</span></td>
             <td class="priv"><strong>${fmtMoney(c.amount)}</strong></td>
@@ -4990,44 +5218,48 @@
       // Monthly summary
       const selMonth = document.getElementById("monthlyPicker")?.value || getTodayISO().slice(0, 7);
       const mRows = STATE.cashbook.filter(c => (c.date || "").startsWith(selMonth));
-      const mSales = mRows.filter(c => c.category === "Sales").reduce((a, b) => a + Number(b.amount || 0), 0);
-      const mOldGold = mRows.filter(c => c.category === "Old Gold Purchase" || c.category === "Gold Purchase").reduce((a, b) => a + Number(b.amount || 0), 0);
-      const mLoan = mRows.filter(c => c.category === "Gold Loan").reduce((a, b) => a + Number(b.amount || 0), 0);
-      const mProfit = mRows.filter(c => c.category === "Loan Profit").reduce((a, b) => a + Number(b.amount || 0), 0);
-      const mInc = mRows.filter(c => c.type === "Income").reduce((a, b) => a + Number(b.amount || 0), 0);
-      const mExp = mRows.filter(c => c.type === "Expense").reduce((a, b) => a + Number(b.amount || 0), 0);
+      const m = classifyLedgerRows(mRows);
 
-      document.getElementById("mBoxSales").textContent = fmtMoney(mSales);
-      document.getElementById("mBoxOldGold").textContent = fmtMoney(mOldGold);
-      document.getElementById("mBoxLoan").textContent = fmtMoney(mLoan);
-      document.getElementById("mBoxProfit").textContent = fmtMoney(mProfit);
-      document.getElementById("mBoxBalance").textContent = fmtMoney(mInc - mExp);
+      setTxt("mBoxSales", fmtMoney(m.salesSum));
+      setTxt("mCntSales", `${toBnDigits(m.salesRows.length)} টি বিক্রি • বিস্তারিত ›`);
+      setTxt("mBoxOldGold", fmtMoney(m.oldGoldSum));
+      setTxt("mCntOldGold", `${toBnDigits(m.oldGoldRows.length)} টি ক্রয় • বিস্তারিত ›`);
+      setTxt("mBoxLoan", fmtMoney(m.loanSum));
+      setTxt("mCntLoan", `${toBnDigits(m.loanRows.length)} টি বন্ধক • বিস্তারিত ›`);
+      setTxt("mBoxRelease", fmtMoney(m.releaseSum));
+      setTxt("mCntRelease", `${toBnDigits(m.releaseRows.length)} টি ছাড়ানো • বিস্তারিত ›`);
+      setTxt("mBoxProfit", fmtMoney(m.profitSum));
+      setTxt("mCntProfit", `${toBnDigits(m.profitRows.length)} টি লাভ আদায় • বিস্তারিত ›`);
+      setTxt("mBoxBalance", fmtMoney(m.balance));
+      setTxt("mCntBalance", `মোট ${toBnDigits(mRows.length)} টি (আয় ${fmtMoney(m.incAll)} − ব্যয় ${fmtMoney(m.expAll)}) • বিস্তারিত ›`);
 
       const byDay = {};
       mRows.forEach(c => {
-        if (!byDay[c.date]) byDay[c.date] = { sales: 0, og: 0, loan: 0, profit: 0, inc: 0, exp: 0 };
-        const d = byDay[c.date];
+        if (!byDay[c.date]) byDay[c.date] = { sales: 0, og: 0, loan: 0, release: 0, releaseCnt: 0, profit: 0, inc: 0, exp: 0 };
+        const dayObj = byDay[c.date];
         const amt = Number(c.amount || 0);
-        if (c.category === "Sales") d.sales += amt;
-        if (c.category === "Old Gold Purchase" || c.category === "Gold Purchase") d.og += amt;
-        if (c.category === "Gold Loan") d.loan += amt;
-        if (c.category === "Loan Profit") d.profit += amt;
-        if (c.type === "Income") d.inc += amt; else d.exp += amt;
+        if (c.category === "Sales") dayObj.sales += amt;
+        if (c.category === "Old Gold Purchase" || c.category === "Gold Purchase") dayObj.og += amt;
+        if (c.category === "Gold Loan") dayObj.loan += amt;
+        if (isMortgageReleaseEntry(c)) { dayObj.release += amt; dayObj.releaseCnt++; }
+        if (c.category === "Loan Profit") dayObj.profit += amt;
+        if (c.type === "Income") dayObj.inc += amt; else dayObj.exp += amt;
       });
       const daysSorted = Object.keys(byDay).sort((a, b) => b.localeCompare(a));
       document.getElementById("monthlyDaysTbody").innerHTML = daysSorted.length
         ? daysSorted.map(dt => {
-            const d = byDay[dt];
+            const dayObj = byDay[dt];
             return `<tr style="cursor:pointer;" onclick="openDayFromMonthly('${dt}')">
               <td><strong style="color:var(--gold-light);">${fmtDate(dt)}</strong></td>
-              <td class="priv">${fmtMoney(d.sales)}</td>
-              <td class="priv">${fmtMoney(d.og)}</td>
-              <td class="priv">${fmtMoney(d.loan)}</td>
-              <td class="priv">${fmtMoney(d.profit)}</td>
-              <td class="priv"><strong>${fmtMoney(d.inc - d.exp)}</strong></td>
+              <td class="priv">${fmtMoney(dayObj.sales)}</td>
+              <td class="priv">${fmtMoney(dayObj.og)}</td>
+              <td class="priv">${fmtMoney(dayObj.loan)}</td>
+              <td class="priv">${fmtMoney(dayObj.release)}${dayObj.releaseCnt > 0 ? ` <small style="color:var(--muted);">(${toBnDigits(dayObj.releaseCnt)}টি)</small>` : ""}</td>
+              <td class="priv">${fmtMoney(dayObj.profit)}</td>
+              <td class="priv"><strong>${fmtMoney(dayObj.inc - dayObj.exp)}</strong></td>
             </tr>`;
           }).join("")
-        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">এই মাসে কোনো লেনদেন পাওয়া যায়নি।</td></tr>`;
+        : `<tr><td colspan="7" style="text-align:center;color:var(--muted);">এই মাসে কোনো লেনদেন পাওয়া যায়নি।</td></tr>`;
     }
 
     function renderSalesTable() {
@@ -7067,7 +7299,7 @@ function printSaleMemo(id) {
           date: relDate,
           refNo: m.receiptNo,
           type: "Income",
-          category: "General Income",
+          category: "Mortgage Release",
           customer: m.custName,
           method: relMethod,
           amount: relPrincipal,
@@ -8133,14 +8365,16 @@ function printSaleMemo(id) {
       ["১. আজকের বিক্রি (+)", "1. Today's Sales (+)"],
       ["২. পুরাতন স্বর্ণ কেনা (−)", "2. Old Gold Purchase (−)"],
       ["৩. বন্ধক প্রদান (−)", "3. Gold Loan Issued (−)"],
-      ["৪. বন্ধকের লাভ (+)", "4. Loan Interest Profit (+)"],
-      ["৫. অবশিষ্ট ব্যালেন্স (=)", "5. Remaining Balance (=)"],
+      ["৪. বন্ধক ছাড়ানো (+)", "4. Mortgage Released (+)"],
+      ["৫. বন্ধকের লাভ (+)", "5. Loan Interest Profit (+)"],
+      ["৬. অবশিষ্ট ব্যালেন্স (=)", "6. Remaining Balance (=)"],
       ["মাস নির্বাচন:", "Select Month:"],
-      ["মাসিক মোট বিক্রি", "Monthly Total Sales"],
-      ["মাসিক পুরাতন স্বর্ণ কেনা", "Monthly Old Gold Purchase"],
-      ["মাসিক বন্ধক প্রদান", "Monthly Gold Loan Issued"],
-      ["মাসিক বন্ধকের লাভ", "Monthly Loan Interest Profit"],
-      ["মাসিক নিট ব্যালেন্স", "Monthly Net Balance"],
+      ["১. মাসিক মোট বিক্রি (+)", "1. Monthly Total Sales (+)"],
+      ["২. মাসিক পুরাতন স্বর্ণ কেনা (−)", "2. Monthly Old Gold Purchase (−)"],
+      ["৩. মাসিক বন্ধক প্রদান (−)", "3. Monthly Gold Loan Issued (−)"],
+      ["৪. মাসিক বন্ধক ছাড়ানো (+)", "4. Monthly Mortgage Released (+)"],
+      ["৫. মাসিক বন্ধকের লাভ (+)", "5. Monthly Loan Interest Profit (+)"],
+      ["৬. মাসিক অবশিষ্ট ব্যালেন্স (=)", "6. Monthly Remaining Balance (=)"],
       ["বিক্রি ও লাক্সারি ক্যাশ মেমো (POS)", "Sales & Luxury Cash Memo (POS)"],
       ["বামদিকে গহনা ও গ্রাহকের তথ্য দিন — ডানদিকে লাইভ হিসাব দেখে যাচাই করে মেমো সেভ ও প্রিন্ট করুন", "Enter customer & item details on the left — verify live bill on the right before saving & printing"],
       ["নতুন বিক্রয় এন্ট্রি (2-Column Live POS)", "New Sale Entry (2-Column Live POS)"],

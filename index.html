@@ -168,8 +168,26 @@
     ::-webkit-scrollbar-thumb { background: #3A352C; border-radius: 6px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--gold-deep); }
 
-    body.privacy-mode .priv {
-      filter: blur(6px);
+    body.privacy-mode .priv,
+    body.privacy-mode .kpi-val,
+    body.privacy-mode .kpi-sub,
+    body.privacy-mode .cat-card .c-meta,
+    body.privacy-mode #wavyChartBox,
+    body.privacy-mode #pieChartSvg,
+    body.privacy-mode #pieLegendList,
+    body.privacy-mode #avgMonthlyBadge,
+    body.privacy-mode #stockPageValBadge,
+    body.privacy-mode #mCardActiveHeadline,
+    body.privacy-mode #mCardActiveSub,
+    body.privacy-mode #mCardReleasedHeadline,
+    body.privacy-mode #mCardReleasedSub,
+    body.privacy-mode #mortgagePeriodSummary,
+    body.privacy-mode #glUpcomingSummary,
+    body.privacy-mode #smartNotifList,
+    body.privacy-mode #reviewModalBody .rv,
+    body.privacy-mode #reviewModalBody .pos-summary-box,
+    body.privacy-mode .table-wrap tbody td {
+      filter: blur(7px);
       user-select: none;
       transition: filter 0.2s ease;
     }
@@ -2340,7 +2358,7 @@
         </button>
         <button type="button" class="btn btn-blue" id="langToggleTopBtn" onclick="toggleAppLanguage()" title="ভাষা পরিবর্তন / Switch Language">🌐 English</button>
         <button type="button" class="btn btn-gold" onclick="openWeightModal()">⚖️ ভরি-গ্রাম কনভার্টার</button>
-        <button type="button" class="btn" onclick="togglePrivacy()">👁️ প্রাইভেসি</button>
+        <button type="button" class="btn" id="privacyToggleBtn" onclick="togglePrivacy()">👁️ প্রাইভেসি</button>
         <div class="theme-switcher" title="রং / থিম পরিবর্তন করুন">
           <button type="button" class="theme-chip active" data-theme="obsidian" onclick="setTheme('obsidian')"><span class="theme-dot" style="background:#14171A;"></span>Obsidian</button>
           <button type="button" class="theme-chip" data-theme="maroon" onclick="setTheme('maroon')"><span class="theme-dot" style="background:#6B1D25;"></span>Maroon</button>
@@ -2406,55 +2424,55 @@
 
             <!-- 1. Business Summary Cards -->
             <div class="grid-6">
-              <div class="kpi-card">
+              <div class="kpi-card kpi-clickable" onclick="openDashboardCardDetail('todaySales')" title="বিস্তারিত দেখতে ক্লিক করুন">
                 <div class="kpi-top"><span class="kpi-label">Today's Total Sales (আজকের বিক্রি)</span><span class="kpi-ico">💎</span></div>
                 <div class="kpi-val priv" id="kpiTodaySales">0 ৳</div>
-                <div class="kpi-sub" id="kpiTodaySalesCount">আজকে ০টি মেমো</div>
+                <div class="kpi-sub priv" id="kpiTodaySalesCount">আজকে ০টি মেমো • বিস্তারিত ›</div>
               </div>
-              <div class="kpi-card green">
+              <div class="kpi-card green kpi-clickable" onclick="openDashboardCardDetail('liquidBalance')" title="বিস্তারিত দেখতে ক্লিক করুন">
                 <div class="kpi-top"><span class="kpi-label">Total Liquid Balance (মোট ব্যালেন্স)</span><span class="kpi-ico">🏦</span></div>
                 <div class="kpi-val priv" id="kpiCashBalance">0 ৳</div>
                 <div class="kpi-sub priv" id="kpiBalanceSplitSub">নগদ: 0 ৳ | ব্যাংক: 0 ৳ | বিকাশ: 0 ৳</div>
               </div>
-              <div class="kpi-card blue">
+              <div class="kpi-card blue kpi-clickable" onclick="openDashboardCardDetail('activeLoans')" title="বিস্তারিত দেখতে ক্লিক করুন">
                 <div class="kpi-top"><span class="kpi-label">Outstanding Loan (চলমান বন্ধক)</span><span class="kpi-ico">🔐</span></div>
                 <div class="kpi-val priv" id="kpiOutLoan">0 ৳</div>
-                <div class="kpi-sub" id="kpiOutLoanSub">সক্রিয় বন্ধক: ০টি</div>
+                <div class="kpi-sub priv" id="kpiOutLoanSub">সক্রিয় বন্ধক: ০টি • মোট স্বর্ণ: ০ভ ০আ ০র ০প (0.000 গ্রাম)</div>
               </div>
-              <div class="kpi-card amber">
+              <div class="kpi-card amber kpi-clickable" onclick="openDashboardCardDetail('stock')" title="বিস্তারিত দেখতে ক্লিক করুন">
                 <div class="kpi-top"><span class="kpi-label">Total Gold Stock &amp; Valuation (স্টক ভ্যালুয়েশন)</span><span class="kpi-ico">⚖️</span></div>
-                <div class="kpi-val" id="kpiStockWeight">0.000 গ্রাম</div>
-                <div class="kpi-sub" id="kpiStockVori">০ ভরি ০ আনা • ০ পিস</div>
-                <div class="kpi-sub priv" id="kpiStockValuation" style="color:var(--gold-light);font-weight:800;margin-top:3px;">মোট মূল্য: 0 ৳</div>
+                <div class="kpi-val priv" id="kpiStockWeight">0.000 গ্রাম</div>
+                <div class="kpi-sub priv" id="kpiStockVori">০ ভরি ০ আনা • ০ পিস</div>
+                <div class="kpi-sub priv" id="kpiStockValuation" style="color:var(--gold-light);font-weight:800;margin-top:3px;">মোট মূল্য: 0 ৳ • বিস্তারিত ›</div>
               </div>
-              <div class="kpi-card green">
+              <div class="kpi-card green kpi-clickable" onclick="openDashboardCardDetail('todayProfit')" title="বিস্তারিত দেখতে ক্লিক করুন">
                 <div class="kpi-top"><span class="kpi-label">Today's Interest Collection (আজকের লাভ)</span><span class="kpi-ico">💰</span></div>
                 <div class="kpi-val priv" id="kpiTodayProfit">0 ৳</div>
-                <div class="kpi-sub">বন্ধকের মাসিক লাভ সংগ্রহ</div>
+                <div class="kpi-sub priv" id="kpiTodayProfitSub">বন্ধকের মাসিক লাভ সংগ্রহ • বিস্তারিত ›</div>
               </div>
-              <div class="kpi-card">
+              <div class="kpi-card kpi-clickable" onclick="openDashboardCardDetail('todayNet')" title="বিস্তারিত দেখতে ক্লিক করুন">
                 <div class="kpi-top"><span class="kpi-label">Today's Net Income (আজকের নিট আয়)</span><span class="kpi-ico">📈</span></div>
                 <div class="kpi-val priv" id="kpiTodayNet">0 ৳</div>
-                <div class="kpi-sub">আজকের আয় − আজকের ক্রয়/ব্যয়</div>
+                <div class="kpi-sub priv" id="kpiTodayNetSub">আজকের আয় − আজকের ক্রয়/ব্যয় • বিস্তারিত ›</div>
               </div>
             </div>
 
             <!-- 1B. Separate Cash / Bank / bKash Balances + Direct Fund Controls -->
             <div class="grid-3" style="margin-bottom:10px;">
-              <div class="kpi-card green">
+              <div class="kpi-card green kpi-clickable" onclick="openAccountDetailModal('Cash')" title="নগদ ক্যাশের বিস্তারিত দেখতে ক্লিক করুন">
                 <div class="kpi-top"><span class="kpi-label">💵 নগদ ক্যাশ (Cash in Hand)</span><span class="kpi-ico">💵</span></div>
                 <div class="kpi-val priv" id="dashOnlyCash">0 ৳</div>
-                <div class="kpi-sub">দোকানের ক্যাশবক্সের নগদ টাকা</div>
+                <div class="kpi-sub priv" id="dashCashSub">০ টি লেনদেন • বিস্তারিত ›</div>
               </div>
-              <div class="kpi-card blue">
+              <div class="kpi-card blue kpi-clickable" onclick="openAccountDetailModal('Bank')" title="ব্যাংক ব্যালেন্সের বিস্তারিত দেখতে ক্লিক করুন">
                 <div class="kpi-top"><span class="kpi-label">🏦 ব্যাংক ব্যালেন্স (Bank)</span><span class="kpi-ico">🏦</span></div>
                 <div class="kpi-val priv" id="dashOnlyBank">0 ৳</div>
-                <div class="kpi-sub">ব্যাংক ও কার্ড লেনদেনের স্থিতি</div>
+                <div class="kpi-sub priv" id="dashBankSub">০ টি লেনদেন • বিস্তারিত ›</div>
               </div>
-              <div class="kpi-card amber">
+              <div class="kpi-card amber kpi-clickable" onclick="openAccountDetailModal('bKash')" title="বিকাশ ব্যালেন্সের বিস্তারিত দেখতে ক্লিক করুন">
                 <div class="kpi-top"><span class="kpi-label">📱 বিকাশ ব্যালেন্স (bKash)</span><span class="kpi-ico">📱</span></div>
                 <div class="kpi-val priv" id="dashOnlyBkash">0 ৳</div>
-                <div class="kpi-sub">বিকাশ মোবাইল ওয়ালেট স্থিতি</div>
+                <div class="kpi-sub priv" id="dashBkashSub">০ টি লেনদেন • বিস্তারিত ›</div>
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
@@ -2754,10 +2772,11 @@
               <div class="pos-panel">
                 <div style="font-weight:800;color:var(--gold-light);margin-bottom:10px;font-size:14px;">👤 গ্রাহক ও গহনার বিবরণ (Customer &amp; Items)</div>
                 <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;">
-                  <div class="field"><label>তারিখ *</label><input type="date" id="saleDate" /></div>
+                  <div class="field"><label>তারিখ *</label><input type="date" id="saleDate" onchange="onSaleDateChange()" /></div>
+                  <div class="field"><label>মেমো নং (অটো / নিজে বসান)</label><input type="text" id="saleInvoiceNo" placeholder="MJ-26-001" oninput="SALE_INV_MANUAL = true;" style="font-weight:800;color:var(--gold-light);" /></div>
                   <div class="field"><label>গ্রাহকের নাম *</label><input type="text" id="saleCustName" placeholder="গ্রাহকের পূর্ণ নাম" /></div>
                   <div class="field"><label>মোবাইল নম্বর</label><input type="text" id="saleCustPhone" placeholder="017XXXXXXXX" /></div>
-                  <div class="field"><label>ঠিকানা</label><input type="text" id="saleCustAddr" placeholder="কসবা, ব্রাহ্মণবাড়িয়া" /></div>
+                  <div class="field" style="grid-column:1 / -1;"><label>ঠিকানা</label><input type="text" id="saleCustAddr" placeholder="কসবা, ব্রাহ্মণবাড়িয়া" /></div>
                 </div>
 
                 <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
@@ -2976,7 +2995,7 @@
             <div class="form-grid">
               <div class="field"><label>প্রোডাক্ট কোড (ফাঁকা রাখলে অটো)</label><input type="text" id="stkCode" placeholder="MJ-105" /></div>
               <div class="field"><label>ক্যাটাগরি *</label><select id="stkCat"></select></div>
-              <div class="field"><label>গহনার নাম *</label><input type="text" id="stkName" placeholder="যেমন: জেন্স সলিড আংটি" /></div>
+              <div class="field"><label>গহনার নাম (ঐচ্ছিক)</label><input type="text" id="stkName" placeholder="ফাঁকা রাখলে ক্যাটাগরির নাম বসবে" /></div>
               <div class="field"><label>ক্যারেট</label><select id="stkCarat"><option value="22K">22K</option><option value="21K">21K</option><option value="18K">18K</option><option value="Traditional">সনাতন</option><option value="Silver">রূপা</option></select></div>
 
               <div class="weight-sync-box">
@@ -3101,7 +3120,7 @@
                 <span class="badge badge-blue">ক্লিক করে দেখুন</span>
               </div>
               <div style="font-size:24px;font-weight:900;margin-bottom:4px;" class="priv" id="mCardActiveHeadline">০ টি — 0 ৳</div>
-              <div style="font-size:12px;opacity:0.88;">চলমান সকল বন্ধকের তালিকা, লাভ জমা, রসিদ, স্টিকার ও রিলিজ</div>
+              <div style="font-size:12px;opacity:0.92;font-weight:700;" class="priv" id="mCardActiveSub">মোট স্বর্ণ: ০ভ ০আ ০র ০প (0.000 গ্রাম)</div>
             </div>
 
             <div class="m-stat-card released-green" id="cardMortgageReleased" onclick="setMortgageCardFilter('Closed')">
@@ -3218,17 +3237,20 @@
           </div>
 
           <div class="grid-3" style="margin-bottom:10px;">
-            <div class="kpi-card green">
+            <div class="kpi-card green kpi-clickable" onclick="openAccountDetailModal('Cash')" title="নগদ ক্যাশের সকল লেনদেন দেখতে ক্লিক করুন">
               <div class="kpi-top"><span class="kpi-label">💵 নগদ ক্যাশ ব্যালেন্স (Cash)</span><span class="kpi-ico">💵</span></div>
               <div class="kpi-val priv" id="cbBalCash">0 ৳</div>
+              <div class="kpi-sub priv" id="cbCntCash">০ টি লেনদেন • বিস্তারিত ›</div>
             </div>
-            <div class="kpi-card blue">
+            <div class="kpi-card blue kpi-clickable" onclick="openAccountDetailModal('Bank')" title="ব্যাংকের সকল লেনদেন দেখতে ক্লিক করুন">
               <div class="kpi-top"><span class="kpi-label">🏦 ব্যাংক ব্যালেন্স (Bank)</span><span class="kpi-ico">🏦</span></div>
               <div class="kpi-val priv" id="cbBalBank">0 ৳</div>
+              <div class="kpi-sub priv" id="cbCntBank">০ টি লেনদেন • বিস্তারিত ›</div>
             </div>
-            <div class="kpi-card amber">
+            <div class="kpi-card amber kpi-clickable" onclick="openAccountDetailModal('bKash')" title="বিকাশের সকল লেনদেন দেখতে ক্লিক করুন">
               <div class="kpi-top"><span class="kpi-label">📱 বিকাশ ব্যালেন্স (bKash)</span><span class="kpi-ico">📱</span></div>
               <div class="kpi-val priv" id="cbBalBkash">0 ৳</div>
+              <div class="kpi-sub priv" id="cbCntBkash">০ টি লেনদেন • বিস্তারিত ›</div>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
@@ -3596,7 +3618,8 @@
         <button type="button" class="btn btn-sm btn-red" onclick="closeModal('newMortgageModal')">✕ বন্ধ</button>
       </div>
       <div class="form-grid">
-        <div class="field"><label>তারিখ *</label><input type="date" id="mDate" /></div>
+        <div class="field"><label>তারিখ *</label><input type="date" id="mDate" onchange="onMortgageDateChange()" /></div>
+        <div class="field"><label>রসিদ নং (অটো / নিজে বসান)</label><input type="text" id="mReceiptNo" placeholder="BM-2612-01" oninput="MORT_REC_MANUAL = true;" style="font-weight:800;color:var(--gold-light);" /></div>
         <div class="field"><label>গ্রাহকের নাম *</label><input type="text" id="mCustName" placeholder="গ্রাহকের নাম" /></div>
         <div class="field"><label>মোবাইল নম্বর (ঐচ্ছিক)</label><input type="text" id="mCustPhone" placeholder="017XXXXXXXX (না দিলেও চলবে)" /></div>
         <div class="field"><label>ঠিকানা</label><input type="text" id="mCustAddr" placeholder="কসবা, ব্রাহ্মণবাড়িয়া" /></div>
@@ -3777,7 +3800,7 @@
       <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
         <div class="field"><label>প্রোডাক্ট কোড *</label><input type="text" id="estkCode" /></div>
         <div class="field"><label>ক্যাটাগরি *</label><select id="estkCat"></select></div>
-        <div class="field"><label>গহনার নাম *</label><input type="text" id="estkName" /></div>
+        <div class="field"><label>গহনার নাম (ঐচ্ছিক)</label><input type="text" id="estkName" placeholder="ফাঁকা রাখলে ক্যাটাগরির নাম বসবে" /></div>
         <div class="field"><label>ক্যারেট</label><select id="estkCarat"><option value="22K">22K</option><option value="21K">21K</option><option value="18K">18K</option><option value="Traditional">সনাতন</option><option value="Silver">রূপা</option></select></div>
 
         <div class="weight-sync-box">
@@ -4381,6 +4404,8 @@
     let TEMP_CAPTURED_DATA = "";
     let SALE_CART = [];
     let PAID_MANUALLY_EDITED = false;
+    let SALE_INV_MANUAL = false;
+    let MORT_REC_MANUAL = false;
 
     function loadState() {
       try {
@@ -4585,7 +4610,13 @@
     }
 
     function togglePrivacy() {
-      document.body.classList.toggle("privacy-mode");
+      const isOn = document.body.classList.toggle("privacy-mode");
+      const btn = document.getElementById("privacyToggleBtn");
+      if (btn) {
+        btn.classList.toggle("btn-gold", isOn);
+        btn.textContent = isOn ? "🙈 প্রাইভেসি (ON)" : "👁️ প্রাইভেসি";
+      }
+      toast(isOn ? "🙈 প্রাইভেসি মোড চালু — টাকা, ওজন, সংখ্যা ও চার্ট হাইড করা হয়েছে।" : "👁️ প্রাইভেসি মোড বন্ধ করা হয়েছে।");
     }
 
     /* ============================================================
@@ -4693,6 +4724,284 @@
       return Math.max(1, Math.ceil(days / 30));
     }
 
+
+    // ============================================================
+    // DASHBOARD & CASHBOOK CLICKABLE CARD DETAIL MODALS
+    // ============================================================
+    function openAccountDetailModal(methodName) {
+      const target = normalizePayMethod(methodName);
+      const labelMap = {
+        Cash: "💵 নগদ ক্যাশ ব্যালেন্স (Cash in Hand)",
+        Bank: "🏦 ব্যাংক ব্যালেন্স (Bank)",
+        bKash: "📱 বিকাশ ব্যালেন্স (bKash)"
+      };
+      const rows = (STATE.cashbook || []).filter(c => normalizePayMethod(c.method) === target);
+      const rowsDesc = [...rows].reverse();
+      const totInc = rows.filter(c => c.type === "Income").reduce((a, b) => a + Number(b.amount || 0), 0);
+      const totExp = rows.filter(c => c.type === "Expense").reduce((a, b) => a + Number(b.amount || 0), 0);
+      const netBal = totInc - totExp;
+
+      document.getElementById("reviewModalTitle").textContent = `${labelMap[target] || target} — পূর্ণ হিসাব`;
+      document.getElementById("reviewModalBody").innerHTML = `
+        <div class="pos-summary-box" style="margin-top:0;margin-bottom:14px;">
+          <div class="pos-summary-line"><span>মোট লেনদেন সংখ্যা:</span><strong class="priv">${toBnDigits(rows.length)} টি</strong></div>
+          <div class="pos-summary-line"><span>মোট জমা / আয় (+):</span><strong class="priv" style="color:var(--green);">+ ${fmtMoney(totInc)}</strong></div>
+          <div class="pos-summary-line"><span>মোট খরচ / উত্তোলন (−):</span><strong class="priv" style="color:var(--red);">− ${fmtMoney(totExp)}</strong></div>
+          <div class="pos-summary-grand"><span>বর্তমান নিট ব্যালেন্স (=):</span><span class="priv">${fmtMoney(netBal)}</span></div>
+        </div>
+        <div class="table-wrap">
+          <table style="min-width:0;">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>তারিখ ও রসিদ</th>
+                <th>ক্যাটাগরি ও বিবরণ</th>
+                <th>ধরন</th>
+                <th style="text-align:right;">টাকা</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsDesc.length ? rowsDesc.map((c, idx) => `<tr>
+                <td>${toBnDigits(idx + 1)}</td>
+                <td><strong>${esc(c.refNo || ("CB-" + c.id))}</strong><br><small style="color:var(--muted);">${fmtDate(c.date)}</small></td>
+                <td><strong>${esc(isMortgageReleaseEntry(c) ? "বন্ধক ছাড়ানো" : (c.category || "-"))}</strong><br><small style="color:var(--muted);">${esc(c.desc || "-")}${c.customer ? ` (${esc(c.customer)})` : ""}</small></td>
+                <td><span class="badge ${c.type === "Income" ? "badge-green" : "badge-red"}">${c.type === "Income" ? "আয় (+)" : "ব্যয় (−)"}</span></td>
+                <td style="text-align:right;" class="priv"><strong>${fmtMoney(c.amount)}</strong></td>
+                <td><button type="button" class="btn btn-sm btn-blue" onclick="openCashbookReview(${c.id})">👁️ রিভিউ</button></td>
+              </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">এই অ্যাকাউন্টে এখনো কোনো লেনদেন নেই।</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+      openModal("reviewModal");
+    }
+
+    function openDashboardCardDetail(cardKey) {
+      const today = getTodayISO();
+
+      if (cardKey === "todaySales") {
+        const list = [...(STATE.sales || [])].filter(s => s.date === today).reverse();
+        const totBill = list.reduce((a, s) => a + Number(s.total || 0), 0);
+        const totPaid = list.reduce((a, s) => a + Number(s.paid || 0), 0);
+        const totGram = list.reduce((a, s) => a + Number(s.gram || 0), 0);
+        const totDue = Math.max(0, totBill - totPaid);
+        document.getElementById("reviewModalTitle").textContent = `💎 আজকের বিক্রি (Today's Sales) — ${fmtDate(today)}`;
+        document.getElementById("reviewModalBody").innerHTML = `
+          <div class="pos-summary-box" style="margin-top:0;margin-bottom:14px;">
+            <div class="pos-summary-line"><span>আজকের মোট মেমো:</span><strong class="priv">${toBnDigits(list.length)} টি</strong></div>
+            <div class="pos-summary-line"><span>মোট বিক্রিত ওজন:</span><strong class="priv">${gramToVarpObj(totGram).str} (${totGram.toFixed(3)} গ্রাম)</strong></div>
+            <div class="pos-summary-line"><span>মোট জমা / পরিশোধ:</span><strong class="priv" style="color:var(--green);">${fmtMoney(totPaid)}</strong></div>
+            ${totDue > 0 ? `<div class="pos-summary-line"><span>আজকের বকেয়া:</span><strong class="priv" style="color:var(--red);">${fmtMoney(totDue)}</strong></div>` : ""}
+            <div class="pos-summary-grand"><span>আজকের মোট বিক্রি:</span><span class="priv">${fmtMoney(totBill)}</span></div>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width:0;">
+              <thead><tr><th>#</th><th>মেমো নং</th><th>গ্রাহক ও গহনা</th><th>ওজন</th><th style="text-align:right;">বিল / জমা</th><th>অ্যাকশন</th></tr></thead>
+              <tbody>
+                ${list.length ? list.map((s, idx) => `<tr>
+                  <td>${toBnDigits(idx + 1)}</td>
+                  <td><strong>${esc(s.invoiceNo)}</strong><br><small style="color:var(--muted);">${esc(normalizePayMethod(s.method))}</small></td>
+                  <td><strong>${esc(s.custName)}</strong><br><small style="color:var(--gold);">${esc(s.itemName)} (${esc(s.carat)})</small></td>
+                  <td class="priv">${gramToVarpObj(s.gram).str}<br><small>(${Number(s.gram).toFixed(3)}g)</small></td>
+                  <td style="text-align:right;" class="priv"><strong>${fmtMoney(s.total)}</strong><br><small style="color:var(--green);">জমা: ${fmtMoney(s.paid)}</small></td>
+                  <td><button type="button" class="btn btn-sm btn-gold" onclick="closeModal('reviewModal');printSaleMemo(${s.id})">🖨️ মেমো</button></td>
+                </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">আজকে এখনো কোনো বিক্রি হয়নি।</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+        openModal("reviewModal");
+        return;
+      }
+
+      if (cardKey === "liquidBalance") {
+        const bal = computeAccountBalances();
+        const rows = STATE.cashbook || [];
+        const rowsDesc = [...rows].reverse().slice(0, 60);
+        const totInc = rows.filter(c => c.type === "Income").reduce((a, b) => a + Number(b.amount || 0), 0);
+        const totExp = rows.filter(c => c.type === "Expense").reduce((a, b) => a + Number(b.amount || 0), 0);
+        const netBal = totInc - totExp;
+        document.getElementById("reviewModalTitle").textContent = `🏦 মোট লিকুইড ব্যালেন্স — সম্পূর্ণ বিশ্লেষণ`;
+        document.getElementById("reviewModalBody").innerHTML = `
+          <div class="pos-summary-box" style="margin-top:0;margin-bottom:14px;">
+            <div class="pos-summary-line"><span>💵 নগদ ক্যাশ (Cash in Hand):</span><strong class="priv" style="color:var(--green);">${fmtMoney(bal.Cash)}</strong></div>
+            <div class="pos-summary-line"><span>🏦 ব্যাংক ব্যালেন্স (Bank):</span><strong class="priv" style="color:var(--blue);">${fmtMoney(bal.Bank)}</strong></div>
+            <div class="pos-summary-line"><span>📱 বিকাশ ব্যালেন্স (bKash):</span><strong class="priv" style="color:var(--amber);">${fmtMoney(bal.bKash)}</strong></div>
+            <div class="pos-summary-line" style="border-top:1px dashed var(--border);padding-top:6px;font-size:12px;color:var(--muted);">
+              <span>সর্বমোট আয় (${fmtMoney(totInc)}) − সর্বমোট ব্যয় (${fmtMoney(totExp)}) • মোট ${toBnDigits(rows.length)} টি লেনদেন</span>
+            </div>
+            <div class="pos-summary-grand"><span>মোট লিকুইড ব্যালেন্স (=):</span><span class="priv">${fmtMoney(netBal)}</span></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-sm btn-green" onclick="openAccountDetailModal('Cash')">💵 শুধু ক্যাশ</button>
+            <button type="button" class="btn btn-sm btn-blue" onclick="openAccountDetailModal('Bank')">🏦 শুধু ব্যাংক</button>
+            <button type="button" class="btn btn-sm" onclick="openAccountDetailModal('bKash')">📱 শুধু বিকাশ</button>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width:0;">
+              <thead><tr><th>তারিখ ও রসিদ</th><th>ক্যাটাগরি ও বিবরণ</th><th>মাধ্যম</th><th>ধরন</th><th style="text-align:right;">টাকা</th><th>অ্যাকশন</th></tr></thead>
+              <tbody>
+                ${rowsDesc.length ? rowsDesc.map(c => `<tr>
+                  <td><strong>${esc(c.refNo || ("CB-" + c.id))}</strong><br><small style="color:var(--muted);">${fmtDate(c.date)}</small></td>
+                  <td><strong>${esc(isMortgageReleaseEntry(c) ? "বন্ধক ছাড়ানো" : (c.category || "-"))}</strong><br><small style="color:var(--muted);">${esc(c.desc || "-")}</small></td>
+                  <td><span class="badge badge-blue">${esc(normalizePayMethod(c.method))}</span></td>
+                  <td><span class="badge ${c.type === "Income" ? "badge-green" : "badge-red"}">${c.type === "Income" ? "আয় (+)" : "ব্যয় (−)"}</span></td>
+                  <td style="text-align:right;" class="priv"><strong>${fmtMoney(c.amount)}</strong></td>
+                  <td><button type="button" class="btn btn-sm btn-blue" onclick="openCashbookReview(${c.id})">👁️</button></td>
+                </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">কোনো লেনদেন নেই।</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+        openModal("reviewModal");
+        return;
+      }
+
+      if (cardKey === "activeLoans") {
+        const list = [...(STATE.mortgages || [])].filter(m => m.status === "Active").reverse();
+        const totPrin = list.reduce((a, m) => a + Number(m.principal || 0), 0);
+        const totGram = list.reduce((a, m) => a + Number(m.gram || 0), 0);
+        const totVarp = gramToVarpObj(totGram);
+        const totProfitPaid = list.reduce((a, m) => a + (m.profits || []).reduce((x, y) => x + Number(y.amount || 0), 0), 0);
+        document.getElementById("reviewModalTitle").textContent = `🔐 চলমান বন্ধকের পূর্ণ তালিকা (${toBnDigits(list.length)} টি)`;
+        document.getElementById("reviewModalBody").innerHTML = `
+          <div class="pos-summary-box" style="margin-top:0;margin-bottom:14px;">
+            <div class="pos-summary-line"><span>মোট চলমান (Active) বন্ধক:</span><strong class="priv">${toBnDigits(list.length)} টি</strong></div>
+            <div class="pos-summary-line"><span>মোট জমা স্বর্ণের ওজন:</span><strong class="priv" style="color:var(--gold-light);">${totVarp.fullBn} (${totGram.toFixed(3)} গ্রাম)</strong></div>
+            <div class="pos-summary-line"><span>আদায়কৃত মোট লাভ:</span><strong class="priv" style="color:var(--green);">${fmtMoney(totProfitPaid)}</strong></div>
+            <div class="pos-summary-grand"><span>চলমান মোট আসল টাকা:</span><span class="priv">${fmtMoney(totPrin)}</span></div>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width:0;">
+              <thead><tr><th>#</th><th>রসিদ ও তারিখ</th><th>গ্রাহক</th><th>গহনা ও ওজন</th><th style="text-align:right;">আসল</th><th>অ্যাকশন</th></tr></thead>
+              <tbody>
+                ${list.length ? list.map((m, idx) => `<tr>
+                  <td>${toBnDigits(idx + 1)}</td>
+                  <td><strong>${esc(m.receiptNo)}</strong><br><small style="color:var(--muted);">${fmtDate(m.date)} • ${esc(m.lockerNo)}</small></td>
+                  <td><strong>${esc(m.custName)}</strong><br><small style="color:var(--muted);">${esc(m.custPhone || "-")}</small></td>
+                  <td class="priv">${esc(m.item)} (${esc(m.carat)})<br><small style="color:var(--gold);">${gramToVarpObj(m.gram).str} (${Number(m.gram).toFixed(3)}g)</small></td>
+                  <td style="text-align:right;" class="priv"><strong>${fmtMoney(m.principal)}</strong><br><small style="color:var(--muted);">${m.rate}%/মাস</small></td>
+                  <td><button type="button" class="btn btn-sm btn-blue" onclick="openMortgageReview(${m.id})">👁️ দেখুন</button></td>
+                </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">কোনো চলমান বন্ধক নেই।</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+        openModal("reviewModal");
+        return;
+      }
+
+      if (cardKey === "stock") {
+        const list = [...(STATE.stock || [])];
+        const totGram = list.reduce((a, s) => a + Number(s.netGram || 0), 0);
+        const totVarp = gramToVarpObj(totGram);
+        const totVal = computeStockMetalValuation();
+        const rates = (STATE.settings && STATE.settings.rates) || {};
+        const catSummary = STOCK_CATEGORIES.map(c => {
+          const items = list.filter(s => s.category === c.name);
+          if (!items.length) return "";
+          const g = items.reduce((a, b) => a + Number(b.netGram || 0), 0);
+          return `<span class="badge badge-gold priv" style="padding:4px 9px;font-size:11.5px;">${esc(c.name)}: ${toBnDigits(items.length)} পিস (${gramToVarpObj(g).str})</span>`;
+        }).filter(Boolean).join(" ");
+
+        document.getElementById("reviewModalTitle").textContent = `⚖️ মোট স্টক ও ভ্যালুয়েশন (${toBnDigits(list.length)} পিস)`;
+        document.getElementById("reviewModalBody").innerHTML = `
+          <div class="pos-summary-box" style="margin-top:0;margin-bottom:12px;">
+            <div class="pos-summary-line"><span>মোট গহনার সংখ্যা:</span><strong class="priv">${toBnDigits(list.length)} পিস</strong></div>
+            <div class="pos-summary-line"><span>মোট নিট ওজন:</span><strong class="priv" style="color:var(--gold-light);">${totVarp.fullBn} (${totGram.toFixed(3)} গ্রাম)</strong></div>
+            <div class="pos-summary-grand"><span>আনুমানিক মেটাল ভ্যালুয়েশন:</span><span class="priv">${fmtMoney(totVal)}</span></div>
+          </div>
+          ${catSummary ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">${catSummary}</div>` : ""}
+          <div class="table-wrap">
+            <table style="min-width:0;">
+              <thead><tr><th>কোড</th><th>গহনা ও ক্যাটাগরি</th><th>ক্যারেট</th><th>নিট ওজন</th><th style="text-align:right;">আনুমানিক মূল্য</th><th>অ্যাকশন</th></tr></thead>
+              <tbody>
+                ${list.length ? list.map(s => {
+                  const rate = Number(rates[s.carat] || rates["22K"] || 0);
+                  const val = Math.round((Number(s.netGram || 0) / 11.664) * rate);
+                  return `<tr>
+                    <td><strong>${esc(s.code)}</strong></td>
+                    <td><strong>${esc(s.name)}</strong><br><small style="color:var(--muted);">${esc(s.category)}</small></td>
+                    <td><span class="badge badge-gold">${esc(s.carat)}</span></td>
+                    <td class="priv">${gramToVarpObj(s.netGram).str}<br><small>(${Number(s.netGram).toFixed(3)}g)</small></td>
+                    <td style="text-align:right;" class="priv"><strong>${fmtMoney(val)}</strong></td>
+                    <td><button type="button" class="btn btn-sm btn-blue" onclick="openStockDetailModal(${s.id})">👁️</button></td>
+                  </tr>`;
+                }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">স্টকে কোনো গহনা নেই।</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+        openModal("reviewModal");
+        return;
+      }
+
+      if (cardKey === "todayProfit") {
+        const list = [...(STATE.cashbook || [])].filter(c => c.date === today && c.category === "Loan Profit").reverse();
+        const tot = list.reduce((a, b) => a + Number(b.amount || 0), 0);
+        document.getElementById("reviewModalTitle").textContent = `💰 আজকের বন্ধকের লাভ সংগ্রহ — ${fmtDate(today)}`;
+        document.getElementById("reviewModalBody").innerHTML = `
+          <div class="pos-summary-box" style="margin-top:0;margin-bottom:14px;">
+            <div class="pos-summary-line"><span>আজকে মোট লাভ আদায় সংখ্যা:</span><strong class="priv">${toBnDigits(list.length)} টি</strong></div>
+            <div class="pos-summary-grand"><span>আজকের মোট লাভ:</span><span class="priv">${fmtMoney(tot)}</span></div>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width:0;">
+              <thead><tr><th>#</th><th>রসিদ নং</th><th>গ্রাহক ও বিবরণ</th><th>মাধ্যম</th><th style="text-align:right;">টাকা</th><th>অ্যাকশন</th></tr></thead>
+              <tbody>
+                ${list.length ? list.map((c, idx) => {
+                  const m = STATE.mortgages.find(x => x.receiptNo && x.receiptNo === c.refNo);
+                  return `<tr>
+                    <td>${toBnDigits(idx + 1)}</td>
+                    <td><strong>${esc(c.refNo || ("CB-" + c.id))}</strong></td>
+                    <td><strong>${esc(c.customer || "-")}</strong><br><small style="color:var(--muted);">${esc(c.desc || "-")}</small></td>
+                    <td><span class="badge badge-blue">${esc(normalizePayMethod(c.method))}</span></td>
+                    <td style="text-align:right;" class="priv"><strong style="color:var(--green);">${fmtMoney(c.amount)}</strong></td>
+                    <td>${m ? `<button type="button" class="btn btn-sm btn-blue" onclick="openMortgageReview(${m.id})">👁️ বন্ধক</button>` : `<button type="button" class="btn btn-sm btn-blue" onclick="openCashbookReview(${c.id})">👁️</button>`}</td>
+                  </tr>`;
+                }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">আজকে এখনো কোনো বন্ধকের লাভ আদায় হয়নি।</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+        openModal("reviewModal");
+        return;
+      }
+
+      if (cardKey === "todayNet") {
+        const list = [...(STATE.cashbook || [])].filter(c => c.date === today && !isNonOperatingEntry(c)).reverse();
+        const inc = list.filter(c => c.type === "Income").reduce((a, b) => a + Number(b.amount || 0), 0);
+        const exp = list.filter(c => c.type === "Expense").reduce((a, b) => a + Number(b.amount || 0), 0);
+        const net = inc - exp;
+        document.getElementById("reviewModalTitle").textContent = `📈 আজকের নিট আয় — ${fmtDate(today)}`;
+        document.getElementById("reviewModalBody").innerHTML = `
+          <div class="pos-summary-box" style="margin-top:0;margin-bottom:14px;">
+            <div class="pos-summary-line"><span>আজকের মোট আয় (+):</span><strong class="priv" style="color:var(--green);">+ ${fmtMoney(inc)}</strong></div>
+            <div class="pos-summary-line"><span>আজকের মোট ক্রয় / ব্যয় (−):</span><strong class="priv" style="color:var(--red);">− ${fmtMoney(exp)}</strong></div>
+            <div class="pos-summary-line" style="font-size:12px;color:var(--muted);"><span>মোট ব্যবসায়িক লেনদেন: ${toBnDigits(list.length)} টি (ফান্ড ট্রান্সফার/অ্যাডজাস্ট বাদে)</span></div>
+            <div class="pos-summary-grand"><span>আজকের নিট আয় (=):</span><span class="priv">${fmtMoney(net)}</span></div>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width:0;">
+              <thead><tr><th>#</th><th>রসিদ নং</th><th>ক্যাটাগরি ও বিবরণ</th><th>ধরন</th><th style="text-align:right;">টাকা</th><th>অ্যাকশন</th></tr></thead>
+              <tbody>
+                ${list.length ? list.map((c, idx) => `<tr>
+                  <td>${toBnDigits(idx + 1)}</td>
+                  <td><strong>${esc(c.refNo || ("CB-" + c.id))}</strong><br><small style="color:var(--muted);">${esc(normalizePayMethod(c.method))}</small></td>
+                  <td><strong>${esc(isMortgageReleaseEntry(c) ? "বন্ধক ছাড়ানো" : (c.category || "-"))}</strong><br><small style="color:var(--muted);">${esc(c.desc || "-")}</small></td>
+                  <td><span class="badge ${c.type === "Income" ? "badge-green" : "badge-red"}">${c.type === "Income" ? "আয় (+)" : "ব্যয় (−)"}</span></td>
+                  <td style="text-align:right;" class="priv"><strong>${fmtMoney(c.amount)}</strong></td>
+                  <td><button type="button" class="btn btn-sm btn-blue" onclick="openCashbookReview(${c.id})">👁️</button></td>
+                </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">আজকে কোনো ব্যবসায়িক লেনদেন হয়নি।</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+        openModal("reviewModal");
+      }
+    }
+
     function renderDashboard() {
       const today = getTodayISO();
       const todaySales = STATE.sales.filter(s => s.date === today);
@@ -4718,16 +5027,24 @@
       const todayExp = STATE.cashbook.filter(c => c.date === today && c.type === "Expense" && !isNonOperatingEntry(c)).reduce((a, b) => a + Number(b.amount || 0), 0);
       const todayNet = todayInc - todayExp;
 
+      const activeMortGram = activeMortgages.reduce((a, m) => a + Number(m.gram || 0), 0);
+      const activeMortVarp = gramToVarpObj(activeMortGram);
+      const todayProfitRows = STATE.cashbook.filter(c => c.date === today && c.category === "Loan Profit");
+      const todayOpRows = STATE.cashbook.filter(c => c.date === today && !isNonOperatingEntry(c));
+      const cashCount = STATE.cashbook.filter(c => normalizePayMethod(c.method) === "Cash").length;
+      const bankCount = STATE.cashbook.filter(c => normalizePayMethod(c.method) === "Bank").length;
+      const bkashCount = STATE.cashbook.filter(c => normalizePayMethod(c.method) === "bKash").length;
+
       // Admin KPIs
       document.getElementById("kpiTodaySales").textContent = fmtMoney(todaySalesSum);
-      document.getElementById("kpiTodaySalesCount").textContent = `আজকে ${toBnDigits(todaySales.length)}টি মেমো`;
+      document.getElementById("kpiTodaySalesCount").textContent = `আজকে ${toBnDigits(todaySales.length)}টি মেমো • বিস্তারিত ›`;
       document.getElementById("kpiCashBalance").textContent = fmtMoney(cashBalance);
       document.getElementById("kpiOutLoan").textContent = fmtMoney(outLoanSum);
-      document.getElementById("kpiOutLoanSub").textContent = `সক্রিয় বন্ধক: ${toBnDigits(activeMortgages.length)}টি`;
+      document.getElementById("kpiOutLoanSub").innerHTML = `সক্রিয় বন্ধক: <strong>${toBnDigits(activeMortgages.length)}টি</strong> • মোট স্বর্ণ: <strong style="color:var(--gold-light);">${activeMortVarp.str}</strong> (${activeMortGram.toFixed(3)} গ্রাম)`;
       document.getElementById("kpiStockWeight").textContent = `${totalStockGram.toFixed(3)} গ্রাম`;
       document.getElementById("kpiStockVori").textContent = `${stockVarp.str} • ${toBnDigits(STATE.stock.length)} পিস`;
       const valEl = document.getElementById("kpiStockValuation");
-      if (valEl) valEl.textContent = `মোট মূল্য: ${fmtMoney(stockValuation)}`;
+      if (valEl) valEl.textContent = `মোট মূল্য: ${fmtMoney(stockValuation)} • বিস্তারিত ›`;
       const splitEl = document.getElementById("kpiBalanceSplitSub");
       if (splitEl) splitEl.textContent = `নগদ: ${fmtMoney(balSplit.Cash)} | ব্যাংক: ${fmtMoney(balSplit.Bank)} | বিকাশ: ${fmtMoney(balSplit.bKash)}`;
       const dC = document.getElementById("dashOnlyCash");
@@ -4736,6 +5053,12 @@
       if (dC) dC.textContent = fmtMoney(balSplit.Cash);
       if (dB) dB.textContent = fmtMoney(balSplit.Bank);
       if (dK) dK.textContent = fmtMoney(balSplit.bKash);
+      const setDSub = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+      setDSub("dashCashSub", `${toBnDigits(cashCount)} টি লেনদেন • বিস্তারিত ›`);
+      setDSub("dashBankSub", `${toBnDigits(bankCount)} টি লেনদেন • বিস্তারিত ›`);
+      setDSub("dashBkashSub", `${toBnDigits(bkashCount)} টি লেনদেন • বিস্তারিত ›`);
+      setDSub("kpiTodayProfitSub", `আজকে ${toBnDigits(todayProfitRows.length)} টি লাভ আদায় • বিস্তারিত ›`);
+      setDSub("kpiTodayNetSub", `আয় ${fmtMoney(todayInc)} − ব্যয় ${fmtMoney(todayExp)} (${toBnDigits(todayOpRows.length)} টি) • বিস্তারিত ›`);
       document.getElementById("kpiTodayProfit").textContent = fmtMoney(todayProfit);
       document.getElementById("kpiTodayNet").textContent = fmtMoney(todayNet);
 
@@ -5619,13 +5942,13 @@ function printSaleMemo(id) {
       });
       const code = codeInp || ("MJ-" + (maxNum + 1));
       const category = document.getElementById("stkCat").value;
-      const name = document.getElementById("stkName").value.trim();
+      const name = document.getElementById("stkName").value.trim() || category;
       const carat = document.getElementById("stkCarat").value;
       const netGram = Number(document.getElementById("stkNetGram").value || 0);
       const grossGram = Number(document.getElementById("stkGrossGram").value || netGram);
 
-      if (!name || netGram <= 0) {
-        toast("অনুগ্রহ করে গহনার নাম এবং নিট ওজন দিন!");
+      if (netGram <= 0) {
+        toast("অনুগ্রহ করে গহনার নিট ওজন দিন!");
         return;
       }
       if (STATE.stock.some(s => s.code.toUpperCase() === code)) {
@@ -5746,19 +6069,19 @@ function printSaleMemo(id) {
 
     function buildSingleDumbbellTagHTML(s) {
       const varp = gramToVarpObj(s.netGram);
+      const displayItemName = (s.name && String(s.name).trim()) ? String(s.name).trim() : (s.category || "");
       let qrTagSvg = "";
       try { qrTagSvg = generateOfflineQR(getStockQRPayload(s), 68); } catch (e) { qrTagSvg = ""; }
       return `
         <div class="dumbbell-tag" style="display:inline-flex;align-items:stretch;padding:9px 11px;margin:0;">
           <div class="tag-wing" style="width:166px;height:90px;min-height:90px;box-sizing:border-box;flex-shrink:0;text-align:left;padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;border-bottom:1px solid #CCC;padding-bottom:2px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;border-bottom:1.2px solid #999;padding-bottom:2px;">
               <strong style="font-size:9.5px;letter-spacing:0.4px;color:#000000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(STATE.settings.shopName)}</strong>
               <span class="tag-carat-badge" style="font-size:10px;padding:1px 4px;flex-shrink:0;">${esc(s.carat)}</span>
             </div>
-            <div style="font-weight:800;font-size:10.8px;color:#000000;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.name)}</div>
-            <div style="font-size:9.2px;color:#333;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.category || "")}</div>
-            <div style="color:#000000;font-size:9.8px;line-height:1.2;white-space:nowrap;"><strong>Net:</strong> ${varp.short} (${Number(s.netGram).toFixed(3)}g)</div>
-            ${s.grossGram ? `<div style="color:#000000;font-size:9.6px;font-weight:600;line-height:1.15;white-space:nowrap;">Gross: ${Number(s.grossGram).toFixed(3)}g</div>` : `<div style="height:10px;"></div>`}
+            <div style="font-weight:900;font-size:11.6px;color:#000000;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(displayItemName)}</div>
+            <div style="color:#000000;font-size:11.8px;font-weight:900;line-height:1.2;white-space:nowrap;letter-spacing:0.25px;">Net: ${varp.short}</div>
+            <div style="color:#000000;font-size:9.4px;font-weight:700;line-height:1.15;white-space:nowrap;">${Number(s.netGram).toFixed(3)}g${s.grossGram ? ` • Gr: ${Number(s.grossGram).toFixed(3)}g` : ""}</div>
           </div>
           <div class="tag-bridge" style="align-self:center;flex-shrink:0;">FOLD</div>
           <div class="tag-wing" style="width:166px;height:90px;min-height:90px;box-sizing:border-box;flex-shrink:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:7px;padding:6px 8px;text-align:left;overflow:hidden;">
@@ -5972,14 +6295,14 @@ function printSaleMemo(id) {
 
       const code = document.getElementById("estkCode").value.trim().toUpperCase();
       const category = document.getElementById("estkCat").value;
-      const name = document.getElementById("estkName").value.trim();
+      const name = document.getElementById("estkName").value.trim() || category;
       const carat = document.getElementById("estkCarat").value;
       const netGram = Number(document.getElementById("estkNetGram").value || 0);
       const grossGram = Number(document.getElementById("estkGrossGram").value || netGram);
       const requeue = document.getElementById("estkRequeue")?.checked;
 
-      if (!code || !name || netGram <= 0) {
-        toast("অনুগ্রহ করে প্রোডাক্ট কোড, গহনার নাম ও সঠিক ওজন দিন!");
+      if (!code || netGram <= 0) {
+        toast("অনুগ্রহ করে প্রোডাক্ট কোড ও সঠিক ওজন দিন!");
         return;
       }
       if (STATE.stock.some((x, i) => i !== idx && x.code.toUpperCase() === code)) {
@@ -6557,12 +6880,36 @@ function printSaleMemo(id) {
       toast(`স্টক লোড হয়েছে: ${found.code} — ${found.name}`);
     }
 
+    function generateNextSaleInvoiceNo(isoDate) {
+      const dt = (isoDate && String(isoDate).length >= 4) ? String(isoDate) : getTodayISO();
+      const yy = dt.slice(2, 4);
+      const rx = new RegExp("^MJ-" + yy + "-(\\d+)$", "i");
+      let maxNum = 0;
+      (STATE.sales || []).forEach(s => {
+        const m = String(s.invoiceNo || "").trim().match(rx);
+        if (m) maxNum = Math.max(maxNum, Number(m[1]));
+      });
+      return `MJ-${yy}-${String(maxNum + 1).padStart(3, "0")}`;
+    }
+
+    function onSaleDateChange() {
+      const editId = document.getElementById("editSaleId")?.value;
+      if (editId || SALE_INV_MANUAL) return;
+      const dt = document.getElementById("saleDate")?.value || getTodayISO();
+      const invEl = document.getElementById("saleInvoiceNo");
+      if (invEl) invEl.value = generateNextSaleInvoiceNo(dt);
+    }
+
     function resetSaleForm() {
       SALE_CART = [];
       PAID_MANUALLY_EDITED = false;
+      SALE_INV_MANUAL = false;
       document.getElementById("editSaleId").value = "";
       document.getElementById("saleFormTitle").textContent = "নতুন বিক্রয় এন্ট্রি (2-Column Live POS)";
-      document.getElementById("saleDate").value = getTodayISO();
+      const todayIso = getTodayISO();
+      document.getElementById("saleDate").value = todayIso;
+      const invEl = document.getElementById("saleInvoiceNo");
+      if (invEl) invEl.value = generateNextSaleInvoiceNo(todayIso);
       ["saleCustName", "saleCustPhone", "saleCustAddr", "saleItemName", "saleStockCode", "saleOldGoldDesc"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = "";
@@ -6620,13 +6967,15 @@ function printSaleMemo(id) {
         toast("প্রিভিউ দেখার জন্য গ্রাহকের নাম, গহনা ও ওজন সঠিকভাবে দিন!");
         return;
       }
-      draft.invoiceNo = "PREVIEW (অসংরক্ষিত)";
+      const typedInv = (document.getElementById("saleInvoiceNo")?.value || "").trim();
+      draft.invoiceNo = (typedInv || generateNextSaleInvoiceNo(draft.date)) + " (প্রিভিউ)";
       renderSaleMemoModal(draft, true);
     }
 
     function saveSale() {
       const editId = document.getElementById("editSaleId").value;
       const draft = buildSaleDraftFromForm();
+      const rawInv = (document.getElementById("saleInvoiceNo")?.value || "").trim();
 
       if (!draft.custName || !draft.items.length || draft.gram <= 0 || draft.total <= 0) {
         toast("অনুগ্রহ করে গ্রাহকের নাম, গহনা, ওজন এবং মোট টাকা সঠিকভাবে দিন!");
@@ -6638,10 +6987,15 @@ function printSaleMemo(id) {
         const idx = STATE.sales.findIndex(s => String(s.id) === String(editId));
         if (idx >= 0) {
           const old = STATE.sales[idx];
-          STATE.sales[idx] = Object.assign({}, old, draft);
+          const newInvNo = rawInv || old.invoiceNo;
+          if (STATE.sales.some((s, i) => i !== idx && String(s.invoiceNo || "").trim().toLowerCase() === newInvNo.toLowerCase())) {
+            toast(`⚠️ মেমো নং ${newInvNo} আগে থেকেই ব্যবহৃত হয়েছে! অন্য নম্বর দিন।`);
+            return;
+          }
+          STATE.sales[idx] = Object.assign({}, old, draft, { invoiceNo: newInvNo });
           const cb = STATE.cashbook.find(c => c.refNo === old.invoiceNo && c.category === "Sales");
-          if (cb) { cb.date = draft.date; cb.customer = draft.custName; cb.amount = draft.paid; cb.method = draft.method; }
-          toast(`মেমো ${old.invoiceNo} আপডেট হয়েছে!`);
+          if (cb) { cb.refNo = newInvNo; cb.date = draft.date; cb.customer = draft.custName; cb.amount = draft.paid; cb.method = draft.method; }
+          toast(`মেমো ${newInvNo} আপডেট হয়েছে!`);
           saveState();
           resetSaleForm();
           populateYearFilter();
@@ -6649,7 +7003,11 @@ function printSaleMemo(id) {
           printSaleMemo(STATE.sales[idx].id);
         }
       } else {
-        const invoiceNo = "MJ-INV-" + (5001 + STATE.sales.length);
+        const invoiceNo = rawInv || generateNextSaleInvoiceNo(draft.date);
+        if (STATE.sales.some(s => String(s.invoiceNo || "").trim().toLowerCase() === invoiceNo.toLowerCase())) {
+          toast(`⚠️ মেমো নং ${invoiceNo} আগে থেকেই ব্যবহৃত হয়েছে! অন্য নম্বর দিন।`);
+          return;
+        }
         const rec = Object.assign({ id: Date.now(), invoiceNo }, draft);
         STATE.sales.push(rec);
         if (draft.paid > 0) {
@@ -6683,8 +7041,11 @@ function printSaleMemo(id) {
       if (!s) return;
       resetSaleForm();
       document.getElementById("editSaleId").value = s.id;
+      SALE_INV_MANUAL = true;
       document.getElementById("saleFormTitle").textContent = `মেমো এডিট (${s.invoiceNo})`;
       document.getElementById("saleDate").value = s.date;
+      const invEl = document.getElementById("saleInvoiceNo");
+      if (invEl) invEl.value = s.invoiceNo || "";
       document.getElementById("saleCustName").value = s.custName;
       document.getElementById("saleCustPhone").value = s.custPhone || "";
       document.getElementById("saleCustAddr").value = s.custAddr || "";
@@ -6815,6 +7176,13 @@ function printSaleMemo(id) {
       if (elC) elC.textContent = fmtMoney(bal.Cash);
       if (elB) elB.textContent = fmtMoney(bal.Bank);
       if (elK) elK.textContent = fmtMoney(bal.bKash);
+      const cCntC = (STATE.cashbook || []).filter(c => normalizePayMethod(c.method) === "Cash").length;
+      const cCntB = (STATE.cashbook || []).filter(c => normalizePayMethod(c.method) === "Bank").length;
+      const cCntK = (STATE.cashbook || []).filter(c => normalizePayMethod(c.method) === "bKash").length;
+      const setCbSub = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+      setCbSub("cbCntCash", `${toBnDigits(cCntC)} টি লেনদেন • বিস্তারিত ›`);
+      setCbSub("cbCntBank", `${toBnDigits(cCntB)} টি লেনদেন • বিস্তারিত ›`);
+      setCbSub("cbCntBkash", `${toBnDigits(cCntK)} টি লেনদেন • বিস্তারিত ›`);
 
       const tbody = document.getElementById("cashbookTbody");
       if (!tbody) return;
@@ -7124,8 +7492,31 @@ function printSaleMemo(id) {
     /* ============================================================
        14. MORTGAGE (বন্ধক) — CARDS, SEARCH, MODAL ENTRY, RECEIPT & STICKER
        ============================================================ */
+    function generateNextMortgageReceiptNo(isoDate) {
+      const dt = (isoDate && String(isoDate).length >= 7) ? String(isoDate) : getTodayISO();
+      const yymm = dt.slice(2, 4) + dt.slice(5, 7);
+      const rx = new RegExp("^BM-" + yymm + "-(\\d+)$", "i");
+      let maxNum = 0;
+      (STATE.mortgages || []).forEach(m => {
+        const match = String(m.receiptNo || "").trim().match(rx);
+        if (match) maxNum = Math.max(maxNum, Number(match[1]));
+      });
+      return `BM-${yymm}-${String(maxNum + 1).padStart(2, "0")}`;
+    }
+
+    function onMortgageDateChange() {
+      if (MORT_REC_MANUAL) return;
+      const dt = document.getElementById("mDate")?.value || getTodayISO();
+      const recEl = document.getElementById("mReceiptNo");
+      if (recEl) recEl.value = generateNextMortgageReceiptNo(dt);
+    }
+
     function openNewMortgageModal() {
-      document.getElementById("mDate").value = getTodayISO();
+      MORT_REC_MANUAL = false;
+      const todayIso = getTodayISO();
+      document.getElementById("mDate").value = todayIso;
+      const recEl = document.getElementById("mReceiptNo");
+      if (recEl) recEl.value = generateNextMortgageReceiptNo(todayIso);
       ["mCustName", "mCustPhone", "mCustAddr", "mLocker", "mItem", "mPrincipal"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = "";
@@ -7140,6 +7531,7 @@ function printSaleMemo(id) {
 
     function saveMortgage() {
       const date = document.getElementById("mDate").value || getTodayISO();
+      const rawRecNo = (document.getElementById("mReceiptNo")?.value || "").trim();
       const custName = document.getElementById("mCustName").value.trim();
       const custPhone = document.getElementById("mCustPhone").value.trim();
       const custAddr = document.getElementById("mCustAddr").value.trim();
@@ -7156,7 +7548,11 @@ function printSaleMemo(id) {
         return;
       }
 
-      const receiptNo = "BM-" + (2045 + STATE.mortgages.length);
+      const receiptNo = rawRecNo || generateNextMortgageReceiptNo(date);
+      if (STATE.mortgages.some(x => String(x.receiptNo || "").trim().toLowerCase() === receiptNo.toLowerCase())) {
+        toast(`⚠️ রসিদ নং ${receiptNo} আগে থেকেই ব্যবহৃত হয়েছে! অন্য নম্বর দিন।`);
+        return;
+      }
       const rec = {
         id: Date.now(),
         receiptNo,
@@ -7384,10 +7780,14 @@ function printSaleMemo(id) {
       const closedProfitSum = closedList.reduce((a, m) => a + (m.profits || []).reduce((x, y) => x + Number(y.amount || 0), 0), 0);
       const closedGrandSum = closedSum + closedProfitSum;
 
+      const activeGramSum = activeList.reduce((a, m) => a + Number(m.gram || 0), 0);
+      const activeVarpSum = gramToVarpObj(activeGramSum);
       const actHead = document.getElementById("mCardActiveHeadline");
+      const actSub = document.getElementById("mCardActiveSub");
       const relHead = document.getElementById("mCardReleasedHeadline");
       const relSub = document.getElementById("mCardReleasedSub");
       if (actHead) actHead.textContent = `${toBnDigits(activeList.length)} টি — ${fmtMoney(activeSum)}`;
+      if (actSub) actSub.textContent = `মোট স্বর্ণ: ${activeVarpSum.str} (${activeGramSum.toFixed(3)} গ্রাম) • চলমান সকল বন্ধক`;
       if (relHead) relHead.textContent = `${toBnDigits(closedList.length)} টি — ${fmtMoney(closedGrandSum)}`;
       if (relSub) relSub.textContent = `আসল: ${fmtMoney(closedSum)} + লাভ: ${fmtMoney(closedProfitSum)} = মোট ${fmtMoney(closedGrandSum)}`;
 
@@ -8241,6 +8641,11 @@ function printSaleMemo(id) {
       renderDashboard();
       renderDailyMonthly();
       renderSalesTable();
+      if (!document.getElementById("editSaleId")?.value && !SALE_INV_MANUAL) {
+        const invEl = document.getElementById("saleInvoiceNo");
+        const sDt = document.getElementById("saleDate")?.value || getTodayISO();
+        if (invEl) invEl.value = generateNextSaleInvoiceNo(sDt);
+      }
       renderStockTable();
       renderQrPrintQueue();
       renderMortgageTable();

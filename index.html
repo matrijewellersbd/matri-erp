@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MATRI JEWELLERS ERP v13 (Excel + Live Sync Edition) — Luxury Jewellery Management System</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#111315" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MATRI JEWELLERS" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="data:image/png;base64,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" />
   <style>
     /* ============================================================
@@ -2349,7 +2356,7 @@
         <div class="role-badge-box" id="roleBadgeBox">👑 Admin (পূর্ণ এক্সেস)</div>
         <button type="button" class="nav-btn active" data-page="dashboard" onclick="navigateTo('dashboard')"><span class="ico">📊</span><span>ড্যাশবোর্ড</span></button>
         <button type="button" class="nav-btn admin-only" data-page="daily" onclick="navigateTo('daily')"><span class="ico">📅</span><span>দৈনিক ও মাসিক হিসাব</span></button>
-        <button type="button" class="nav-btn" data-page="sales" onclick="navigateTo('sales')"><span class="ico">🧾</span><span>বিক্রি ও মেমো</span></button>
+        <button type="button" class="nav-btn" data-page="sales" onclick="navigateTo('sales')"><span class="ico">🧾</span><span>নতুন বিক্রি ও মেমো</span></button>
         <button type="button" class="nav-btn" data-page="returns" onclick="navigateTo('returns')"><span class="ico">🔄</span><span>সেলস রিটার্ন ও বদল</span></button>
         <button type="button" class="nav-btn" data-page="stock" onclick="navigateTo('stock')"><span class="ico">💍</span><span>স্টক ও বারকোড</span></button>
         <button type="button" class="nav-btn" data-page="qrprint" onclick="navigateTo('qrprint')"><span class="ico">🏷️</span><span style="flex:1;">QR / বারকোড প্রিন্ট</span><span id="qrQueueNavBadge" class="badge badge-gold" style="display:none;padding:1px 7px;font-size:10.5px;">0</span></button>
@@ -2428,8 +2435,8 @@
               </div>
             </div>
 
-            <!-- 1B. Separate Cash / Bank / bKash Balances -->
-            <div class="grid-3">
+            <!-- 1B. Separate Cash / Bank / bKash Balances + Direct Fund Controls -->
+            <div class="grid-3" style="margin-bottom:10px;">
               <div class="kpi-card green">
                 <div class="kpi-top"><span class="kpi-label">💵 নগদ ক্যাশ (Cash in Hand)</span><span class="kpi-ico">💵</span></div>
                 <div class="kpi-val priv" id="dashOnlyCash">0 ৳</div>
@@ -2445,6 +2452,11 @@
                 <div class="kpi-val priv" id="dashOnlyBkash">0 ৳</div>
                 <div class="kpi-sub">বিকাশ মোবাইল ওয়ালেট স্থিতি</div>
               </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+              <button type="button" class="btn btn-gold" onclick="openFundManageModal('source')">🏦 ব্যাংক / উৎস থেকে টাকা আনুন (+/−)</button>
+              <button type="button" class="btn btn-blue" onclick="openFundManageModal('transfer')">🔄 ফান্ড ট্রান্সফার (ক্যাশ ↔ ব্যাংক ↔ বিকাশ)</button>
+              <button type="button" class="btn" onclick="openFundManageModal('adjust')">⚙️ ব্যালেন্স অ্যাডজাস্ট (সরাসরি এডিট)</button>
             </div>
 
             <!-- 2. Quick Actions -->
@@ -2898,7 +2910,7 @@
           <div class="page-header">
             <div>
               <h2>স্টক ও প্রাইস-ইন্ডিপেন্ডেন্ট বারকোড</h2>
-              <p>১৩টি গহনা ক্যাটাগরি, লাইভ মেটাল ভ্যালুয়েশন এবং দাম-মুক্ত ডাবল-সাইডেড আঠাওয়ালা বারকোড ট্যাগ</p>
+              <p>১৪টি গহনা ক্যাটাগরি, লাইভ মেটাল ভ্যালুয়েশন এবং দাম-মুক্ত ডাবল-সাইডেড আঠাওয়ালা বারকোড ট্যাগ</p>
             </div>
             <span class="badge badge-gold priv" id="stockPageValBadge" style="font-size:13px;padding:7px 13px;">📊 মোট স্টক ভ্যালুয়েশন: 0 ৳</span>
           </div>
@@ -3151,7 +3163,7 @@
             </div>
           </div>
 
-          <div class="grid-3">
+          <div class="grid-3" style="margin-bottom:10px;">
             <div class="kpi-card green">
               <div class="kpi-top"><span class="kpi-label">💵 নগদ ক্যাশ ব্যালেন্স (Cash)</span><span class="kpi-ico">💵</span></div>
               <div class="kpi-val priv" id="cbBalCash">0 ৳</div>
@@ -3164,6 +3176,11 @@
               <div class="kpi-top"><span class="kpi-label">📱 বিকাশ ব্যালেন্স (bKash)</span><span class="kpi-ico">📱</span></div>
               <div class="kpi-val priv" id="cbBalBkash">0 ৳</div>
             </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+            <button type="button" class="btn btn-gold" onclick="openFundManageModal('source')">🏦 ব্যাংক / উৎস থেকে টাকা আনুন (+/−)</button>
+            <button type="button" class="btn btn-blue" onclick="openFundManageModal('transfer')">🔄 ফান্ড ট্রান্সফার (ক্যাশ ↔ ব্যাংক ↔ বিকাশ)</button>
+            <button type="button" class="btn" onclick="openFundManageModal('adjust')">⚙️ ব্যালেন্স অ্যাডজাস্ট (সরাসরি এডিট)</button>
           </div>
 
           <div class="card">
@@ -3185,6 +3202,10 @@
                   <option value="Gold Purchase">স্বর্ণ ক্রয়</option>
                   <option value="Sales">বিক্রয়</option>
                   <option value="Loan Profit">বন্ধকের লাভ</option>
+                  <option value="Fund Deposit">ব্যাংক/উৎস থেকে ফান্ড জমা</option>
+                  <option value="Fund Withdrawal">ব্যাংক/বাইরে ফান্ড উত্তোলন</option>
+                  <option value="Fund Transfer">অভ্যন্তরীণ ফান্ড ট্রান্সফার</option>
+                  <option value="Balance Adjustment">ব্যালেন্স অ্যাডজাস্টমেন্ট</option>
                 </select>
               </div>
               <div class="field"><label>ব্যক্তি / গ্রাহকের নাম</label><input type="text" id="cbCust" placeholder="নাম" /></div>
@@ -3522,7 +3543,7 @@
       <div class="form-grid">
         <div class="field"><label>তারিখ *</label><input type="date" id="mDate" /></div>
         <div class="field"><label>গ্রাহকের নাম *</label><input type="text" id="mCustName" placeholder="গ্রাহকের নাম" /></div>
-        <div class="field"><label>মোবাইল নম্বর *</label><input type="text" id="mCustPhone" placeholder="017XXXXXXXX" /></div>
+        <div class="field"><label>মোবাইল নম্বর (ঐচ্ছিক)</label><input type="text" id="mCustPhone" placeholder="017XXXXXXXX (না দিলেও চলবে)" /></div>
         <div class="field"><label>ঠিকানা</label><input type="text" id="mCustAddr" placeholder="কসবা, ব্রাহ্মণবাড়িয়া" /></div>
         <div class="field"><label>লকার নং</label><input type="text" id="mLocker" placeholder="L-12" /></div>
         <div class="field"><label>বন্ধকী গহনার বিবরণ *</label><input type="text" id="mItem" placeholder="স্বর্ণের জুমকা ১ জোড়া" /></div>
@@ -3782,6 +3803,217 @@
     </div>
   </div>
 
+
+  <!-- FUND MANAGEMENT MODAL (EXTERNAL BANK/SOURCE + TRANSFER + DIRECT ADJUST) -->
+  <div class="modal-backdrop" id="fundManageModal">
+    <div class="modal-box" style="max-width:620px;">
+      <div class="modal-head">
+        <h3>🏦 ফান্ড ও ব্যালেন্স ম্যানেজমেন্ট (ক্যাশ / ব্যাংক / বিকাশ)</h3>
+        <button type="button" class="btn btn-sm btn-red" onclick="closeModal('fundManageModal')">✕ বন্ধ</button>
+      </div>
+
+      <!-- Live Current Balances Strip -->
+      <div class="grid-3" style="margin-bottom:12px;gap:8px;">
+        <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:8px 10px;">
+          <div style="font-size:11px;color:var(--muted);">💵 নগদ ক্যাশ</div>
+          <div style="font-size:14.5px;font-weight:800;color:var(--green);" id="fmLiveCash">0 ৳</div>
+        </div>
+        <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:8px 10px;">
+          <div style="font-size:11px;color:var(--muted);">🏦 ব্যাংক</div>
+          <div style="font-size:14.5px;font-weight:800;color:var(--blue);" id="fmLiveBank">0 ৳</div>
+        </div>
+        <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:8px 10px;">
+          <div style="font-size:11px;color:var(--muted);">📱 বিকাশ</div>
+          <div style="font-size:14.5px;font-weight:800;color:var(--amber);" id="fmLiveBkash">0 ৳</div>
+        </div>
+      </div>
+
+      <!-- 3 Mode Tabs -->
+      <div class="tab-row" style="margin-bottom:14px;">
+        <button type="button" class="tab-pill active" id="fmTabSource" onclick="switchFundModalTab('source')">🏦 ব্যাংক / উৎস থেকে জমা</button>
+        <button type="button" class="tab-pill" id="fmTabTransfer" onclick="switchFundModalTab('transfer')">🔄 ফান্ড ট্রান্সফার</button>
+        <button type="button" class="tab-pill" id="fmTabAdjust" onclick="switchFundModalTab('adjust')">⚙️ ব্যালেন্স অ্যাডজাস্ট</button>
+      </div>
+
+      <!-- TAB 1: EXTERNAL BANK / SOURCE DEPOSIT OR WITHDRAWAL -->
+      <div id="fmPanelSource">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+          জনতা, অগ্রণী, সিটি ব্যাংক বা অন্য কোনো উৎস থেকে টাকা তুলে এনে দোকানে রাখলে (অথবা দোকান থেকে ব্যাংকে জমা দিলে) এখানে সরাসরি এন্ট্রি দিন। এটি দোকানের লাভ-ক্ষতির হিসাব নষ্ট না করেই ব্যালেন্স আপডেট করবে।
+        </p>
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field">
+            <label>লেনদেনের ধরন *</label>
+            <select id="fmSrcDir">
+              <option value="in">➕ দোকানে টাকা আনা হয়েছে (জমা +)</option>
+              <option value="out">➖ দোকান থেকে ব্যাংকে/বাইরে পাঠানো (−)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>দোকানের কোন ব্যালেন্সে যোগ/বাদ হবে *</label>
+            <select id="fmSrcAccount">
+              <option value="Cash">💵 নগদ ক্যাশ (Cash)</option>
+              <option value="Bank">🏦 ব্যাংক ব্যালেন্স (Bank)</option>
+              <option value="bKash">📱 বিকাশ ব্যালেন্স (bKash)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ব্যাংক / টাকার উৎস বাছাই করুন *</label>
+            <select id="fmSrcPreset" onchange="onFmPresetChange()">
+              <option value="জনতা ব্যাংক (Janata Bank)">জনতা ব্যাংক (Janata Bank)</option>
+              <option value="অগ্রণী ব্যাংক (Agrani Bank)">অগ্রণী ব্যাংক (Agrani Bank)</option>
+              <option value="সিটি ব্যাংক (City Bank)">সিটি ব্যাংক (City Bank)</option>
+              <option value="সোনালী ব্যাংক (Sonali Bank)">সোনালী ব্যাংক (Sonali Bank)</option>
+              <option value="ইসলামী ব্যাংক (Islami Bank)">ইসলামী ব্যাংক (Islami Bank)</option>
+              <option value="ডাচ-বাংলা ব্যাংক (DBBL)">ডাচ-বাংলা ব্যাংক (DBBL)</option>
+              <option value="ব্র্যাক ব্যাংক (BRAC Bank)">ব্র্যাক ব্যাংক (BRAC Bank)</option>
+              <option value="পূবালী ব্যাংক (Pubali Bank)">পূবালী ব্যাংক (Pubali Bank)</option>
+              <option value="বিকাশ (পার্সোনাল / এজেন্ট)">বিকাশ (পার্সোনাল / এজেন্ট)</option>
+              <option value="ব্যক্তিগত / বাসা থেকে মূলধন">ব্যক্তিগত / বাসা থেকে মূলধন</option>
+              <option value="custom">✍️ অন্যান্য উৎস (নিচে নিজে লিখুন)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>তারিখ *</label>
+            <input type="date" id="fmSrcDate" />
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label>উৎসের বিস্তারিত / শাখা / বিবরণ (ইচ্ছামতো লিখুন)</label>
+            <input type="text" id="fmSrcDetail" placeholder="যেমন: জনতা ব্যাংক কসবা শাখা থেকে ক্যাশে আনা হলো / চেক নং / ব্যক্তিগত মূলধন" />
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label>টাকার পরিমাণ (৳) *</label>
+            <input type="number" id="fmSrcAmount" min="1" placeholder="যেমন: 100000" style="font-weight:800;font-size:16px;color:var(--gold-light);" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-gold" style="width:100%;margin-top:14px;padding:11px;" onclick="submitFundSourceEntry()">💾 ব্যালেন্সে এন্ট্রি সংরক্ষণ করুন</button>
+      </div>
+
+      <!-- TAB 2: INTERNAL TRANSFER (CASH <-> BANK <-> BKASH) -->
+      <div id="fmPanelTransfer" style="display:none;">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+          সফটওয়্যারের ভেতরের এক অ্যাকাউন্ট থেকে অন্য অ্যাকাউন্টে (যেমন: ব্যাংক থেকে ক্যাশ, বা ক্যাশ থেকে বিকাশ) টাকা সরান। এতে মোট লিকুইড ব্যালেন্স অপরিবর্তিত থাকবে।
+        </p>
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field">
+            <label>কোন অ্যাকাউন্ট থেকে (From) *</label>
+            <select id="fmTrFrom">
+              <option value="Bank">🏦 ব্যাংক ব্যালেন্স (Bank)</option>
+              <option value="Cash">💵 নগদ ক্যাশ (Cash)</option>
+              <option value="bKash">📱 বিকাশ ব্যালেন্স (bKash)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>কোন অ্যাকাউন্টে যাবে (To) *</label>
+            <select id="fmTrTo">
+              <option value="Cash">💵 নগদ ক্যাশ (Cash)</option>
+              <option value="Bank">🏦 ব্যাংক ব্যালেন্স (Bank)</option>
+              <option value="bKash">📱 বিকাশ ব্যালেন্স (bKash)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>তারিখ *</label>
+            <input type="date" id="fmTrDate" />
+          </div>
+          <div class="field">
+            <label>টাকার পরিমাণ (৳) *</label>
+            <input type="number" id="fmTrAmount" min="1" placeholder="যেমন: 50000" style="font-weight:800;color:var(--gold-light);" />
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label>ব্যাংকের নাম / বিবরণ (ঐচ্ছিক)</label>
+            <input type="text" id="fmTrNote" placeholder="যেমন: সিটি ব্যাংক থেকে ক্যাশে উত্তোলন / বিকাশ ক্যাশ-আউট" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-blue" style="width:100%;margin-top:14px;padding:11px;" onclick="submitFundTransfer()">🔄 ফান্ড ট্রান্সফার সম্পন্ন করুন</button>
+      </div>
+
+      <!-- TAB 3: DIRECT BALANCE ADJUSTMENT -->
+      <div id="fmPanelAdjust" style="display:none;">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+          ক্যাশবক্স, ব্যাংক বা বিকাশের বর্তমান আসল ব্যালেন্স সরাসরি বসিয়ে মেলান (যেমন মাইনাস ব্যালেন্স ঠিক করা বা শুরুর ক্যাশ সেট করা)।
+        </p>
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field">
+            <label>কোন অ্যাকাউন্ট অ্যাডজাস্ট করবেন *</label>
+            <select id="fmAdjAccount" onchange="updateAdjustPreview()">
+              <option value="Cash">💵 নগদ ক্যাশ (Cash)</option>
+              <option value="Bank">🏦 ব্যাংক ব্যালেন্স (Bank)</option>
+              <option value="bKash">📱 বিকাশ ব্যালেন্স (bKash)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>তারিখ *</label>
+            <input type="date" id="fmAdjDate" />
+          </div>
+          <div class="field">
+            <label>সফটওয়্যারে বর্তমান ব্যালেন্স</label>
+            <input type="text" id="fmAdjCurrent" readonly style="opacity:0.85;font-weight:700;" />
+          </div>
+          <div class="field">
+            <label>নতুন আসল ব্যালেন্স বসাতে চান (৳) *</label>
+            <input type="number" id="fmAdjTarget" placeholder="যেমন: 50000" oninput="updateAdjustPreview()" style="font-weight:800;color:var(--gold-light);" />
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <div id="fmAdjDiffHint" style="padding:8px 11px;border-radius:9px;background:var(--bg-panel);border:1px dashed var(--gold);font-size:12.5px;color:var(--gold-light);font-weight:700;">
+              নতুন ব্যালেন্স লিখলে কত টাকা যোগ বা বাদ হবে তা এখানে দেখাবে।
+            </div>
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label>কারণ / উৎস (যেমন: শুরুর মূলধন / ক্যাশ মেলানো)</label>
+            <input type="text" id="fmAdjReason" placeholder="যেমন: দোকানের শুরুর ক্যাশ ব্যালেন্স মেলানো" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-gold" style="width:100%;margin-top:14px;padding:11px;" onclick="submitBalanceAdjust()">⚙️ ব্যালেন্স আপডেট করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAILED MORTGAGE RELEASE MODAL -->
+  <div class="modal-backdrop" id="releaseMortgageModal">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-head">
+        <h3>✅ বন্ধক ছাড়ানো / রিলিজ হিসাব</h3>
+        <button type="button" class="btn btn-sm btn-red" onclick="closeModal('releaseMortgageModal')">✕ বন্ধ</button>
+      </div>
+      <input type="hidden" id="relMortgageId" />
+
+      <div id="relMortgageInfo" style="background:var(--bg-panel);border:1px solid var(--border);border-radius:11px;padding:11px 13px;margin-bottom:12px;font-size:12.8px;line-height:1.65;"></div>
+
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div class="field">
+          <label>ছাড়ানোর তারিখ (Release Date) *</label>
+          <input type="date" id="relDate" />
+        </div>
+        <div class="field">
+          <label>পেমেন্ট মাধ্যম *</label>
+          <select id="relMethod">
+            <option value="Cash">💵 নগদ (Cash)</option>
+            <option value="Bank">🏦 ব্যাংক (Bank)</option>
+            <option value="bKash">📱 বিকাশ (bKash)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>পরিশোধিত আসল (Principal ৳) *</label>
+          <input type="number" id="relPrincipal" min="0" oninput="updateReleaseCalcPreview()" style="font-weight:800;color:var(--gold-light);" />
+        </div>
+        <div class="field">
+          <label>ছাড়ানোর সময় আদায়কৃত লাভ (৳)</label>
+          <input type="number" id="relProfit" min="0" value="0" oninput="updateReleaseCalcPreview()" style="font-weight:800;color:var(--green);" />
+        </div>
+        <div class="field" style="grid-column:1 / -1;">
+          <label>মন্তব্য (ঐচ্ছিক)</label>
+          <input type="text" id="relNote" placeholder="যেমন: সম্পূর্ণ আসল ও লাভ বুঝে নিয়ে গহনা ফেরত দেওয়া হলো" />
+        </div>
+      </div>
+
+      <div class="pos-summary-box" id="relLiveSummary" style="margin-bottom:14px;"></div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn" onclick="closeModal('releaseMortgageModal')">বাতিল</button>
+        <button type="button" class="btn btn-gold" style="padding:10px 18px;" onclick="submitReleaseMortgage()">✅ আসল ও লাভ বুঝে নিয়ে রিলিজ করুন</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toastBox"></div>
 
   <!-- Firebase Compat SDKs (Safe offline fallback: app still works 100% offline if no internet) -->
@@ -3830,7 +4062,9 @@
         case "bangles":
           return `<svg width="26" height="26" viewBox="0 0 28 28"><circle cx="12.2" cy="14.5" r="8.2" stroke="#C6A45C" stroke-width="2.5" fill="none"/><circle cx="15.8" cy="14.5" r="8.2" stroke="#E9D7A5" stroke-width="1.3" fill="none"/></svg>`;
         case "earring":
-          return `<svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="5.2" r="2.2" stroke="#C6A45C" stroke-width="1.6" fill="none"/><line x1="14" y1="7.4" x2="14" y2="11" stroke="#C6A45C" stroke-width="1.6"/><path d="M9.5 18.5 C9.5 13 18.5 13 18.5 18.5 L20 23.5 L8 23.5 Z" ${fillGold}/></svg>`;
+          return `<svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="5.5" r="2.5" ${fillGold}/><line x1="14" y1="8" x2="14" y2="12" stroke="#C6A45C" stroke-width="1.6"/><path d="M14 12 L19 18.5 L14 25 L9 18.5 Z" ${fillGold}/><circle cx="14" cy="18.5" r="1.6" fill="#E9D7A5"/></svg>`;
+        case "jhumka":
+          return `<svg width="26" height="26" viewBox="0 0 28 28"><circle cx="14" cy="4.8" r="2.3" ${fillGold}/><line x1="14" y1="7.1" x2="14" y2="10.2" stroke="#C6A45C" stroke-width="1.6"/><path d="M7.5 19.5 C7.5 12 20.5 12 20.5 19.5 Z" ${fillGold}/><line x1="8.4" y1="16.5" x2="19.6" y2="16.5" stroke="#E9D7A5" stroke-width="1.1"/><circle cx="9.2" cy="22.8" r="1.4" fill="#E9D7A5"/><circle cx="14" cy="24.2" r="1.6" fill="#C6A45C"/><circle cx="18.8" cy="22.8" r="1.4" fill="#E9D7A5"/><line x1="9.5" y1="19.5" x2="9.2" y2="21.4" stroke="#C6A45C" stroke-width="1.1"/><line x1="14" y1="19.5" x2="14" y2="22.6" stroke="#C6A45C" stroke-width="1.1"/><line x1="18.5" y1="19.5" x2="18.8" y2="21.4" stroke="#C6A45C" stroke-width="1.1"/></svg>`;
         case "nosepin":
           return `<svg width="26" height="26" viewBox="0 0 28 28"><polygon points="14,5 21,12 14,19 7,12" ${fillGold}/><circle cx="14" cy="12" r="2.2" fill="#E9D7A5"/><line x1="14" y1="19" x2="14" y2="25" stroke="#C6A45C" stroke-width="1.8"/></svg>`;
         case "pendant":
@@ -3853,6 +4087,7 @@
       { name: "নেকলেস", ico: makeJewelSvg("necklace") },
       { name: "চুড়ি/বালা", ico: makeJewelSvg("bangles") },
       { name: "কানের দুল", ico: makeJewelSvg("earring") },
+      { name: "ঝুমকা", ico: makeJewelSvg("jhumka") },
       { name: "নাকফুল", ico: makeJewelSvg("nosepin") },
       { name: "পেন্ডেন্ট", ico: makeJewelSvg("pendant") },
       { name: "ব্রেসলেট", ico: makeJewelSvg("bracelet") },
@@ -4424,8 +4659,8 @@
         .filter(c => c.date === today && c.category === "Loan Profit")
         .reduce((a, b) => a + Number(b.amount || 0), 0);
 
-      const todayInc = STATE.cashbook.filter(c => c.date === today && c.type === "Income").reduce((a, b) => a + Number(b.amount || 0), 0);
-      const todayExp = STATE.cashbook.filter(c => c.date === today && c.type === "Expense").reduce((a, b) => a + Number(b.amount || 0), 0);
+      const todayInc = STATE.cashbook.filter(c => c.date === today && c.type === "Income" && !isNonOperatingEntry(c)).reduce((a, b) => a + Number(b.amount || 0), 0);
+      const todayExp = STATE.cashbook.filter(c => c.date === today && c.type === "Expense" && !isNonOperatingEntry(c)).reduce((a, b) => a + Number(b.amount || 0), 0);
       const todayNet = todayInc - todayExp;
 
       // Admin KPIs
@@ -4564,7 +4799,7 @@
       }
 
       const data = months.map(m => {
-        const rows = STATE.cashbook.filter(c => (c.date || "").startsWith(m.ym));
+        const rows = STATE.cashbook.filter(c => (c.date || "").startsWith(m.ym) && !isNonOperatingEntry(c));
         const salesInc = rows.filter(c => c.type === "Income" && c.category !== "Loan Profit").reduce((a, b) => a + Number(b.amount || 0), 0);
         const loanGiven = rows.filter(c => c.category === "Gold Loan").reduce((a, b) => a + Number(b.amount || 0), 0);
         const loanProfit = rows.filter(c => c.category === "Loan Profit").reduce((a, b) => a + Number(b.amount || 0), 0);
@@ -5742,7 +5977,7 @@ function printSaleMemo(id) {
               <span class="badge ${m.status === "Active" ? "badge-blue" : "badge-green"}">${m.status === "Active" ? "সক্রিয় (Active)" : "পরিশোধিত (Closed)"}</span>
             </div>
             <div style="font-size:13px;color:var(--text);line-height:1.7;">
-              <div><strong>📞 মোবাইল:</strong> ${esc(m.custPhone)}</div>
+              <div><strong>📞 মোবাইল:</strong> ${esc(m.custPhone || "-")}</div>
               <div><strong>📍 ঠিকানা:</strong> ${esc(m.custAddr || "-")}</div>
               <div><strong>🔖 রসিদ নং:</strong> ${esc(m.receiptNo)} &nbsp;|&nbsp; <strong>🗄️ লকার নং:</strong> ${esc(m.lockerNo)}</div>
             </div>
@@ -5757,6 +5992,17 @@ function printSaleMemo(id) {
           <div class="review-item"><div class="rl">জমার তারিখ</div><div class="rv">${fmtDate(m.date)}</div></div>
           <div class="review-item"><div class="rl">মেয়াদ শেষ তারিখ</div><div class="rv">${fmtDate(m.dueDate)} (${toBnDigits(m.months || 6)} মাস)</div></div>
         </div>
+        ${m.status === "Closed" ? (() => {
+          const sp = getMortgageSettledPrincipal(m);
+          const gt = sp + totalProfit;
+          return `<div style="background:rgba(34,197,94,0.12);border:1.5px solid rgba(34,197,94,0.45);border-radius:11px;padding:11px 13px;margin-bottom:14px;font-size:13px;line-height:1.65;">
+            <div style="font-weight:800;color:#4ADE80;margin-bottom:4px;">✅ বন্ধক ছাড়ানোর চূড়ান্ত হিসাব (Release Settlement)</div>
+            <div>ছাড়ানোর তারিখ: <strong>${fmtDate(m.closedDate || m.date)}</strong> ${m.releaseMethod ? `• মাধ্যম: <strong>${esc(normalizePayMethod(m.releaseMethod))}</strong>` : ""}</div>
+            <div>আসল ফেরত: <strong>${fmtMoney(sp)}</strong> + মোট লাভ আদায়: <strong style="color:#4ADE80;">${fmtMoney(totalProfit)}</strong> = <strong style="color:var(--gold-light);font-size:15px;">সর্বমোট পরিশোধ: ${fmtMoney(gt)}</strong></div>
+            ${m.releaseProfit != null ? `<div style="font-size:12px;color:var(--muted);">রিলিজের সময় আদায়: আসল ${fmtMoney(sp)} + রিলিজ লাভ ${fmtMoney(m.releaseProfit)} = মোট ${fmtMoney(sp + Number(m.releaseProfit || 0))}</div>` : ""}
+            ${m.releaseNote ? `<div style="font-size:12px;color:var(--text);">মন্তব্য: ${esc(m.releaseNote)}</div>` : ""}
+          </div>`;
+        })() : ""}
 
         <div style="margin-bottom:14px;">
           <div style="font-weight:800;color:var(--gold-light);margin-bottom:7px;font-size:13.5px;">💰 লাভ আদায়ের ইতিহাস (Interest Payment History)</div>
@@ -6313,8 +6559,16 @@ function printSaleMemo(id) {
       if (CURRENT_ROLE !== "admin") { toast("⛔ শুধুমাত্র Admin ডিলিট করতে পারবেন!"); return; }
       const c = STATE.cashbook.find(x => x.id === id);
       if (!c) return;
-      askConfirm(`আপনি কি লেনদেন ${c.refNo || ("CB-" + c.id)} (${fmtMoney(c.amount)}) মুছে ফেলতে চান?`, () => {
-        STATE.cashbook = STATE.cashbook.filter(x => x.id !== id);
+      const isPaired = !!c.transferGroupId;
+      const msg = isPaired
+        ? `এটি একটি ফান্ড ট্রান্সফার এন্ট্রি (${fmtMoney(c.amount)})। এটি মুছলে ট্রান্সফারের উভয় দিক (From এবং To) মুছে যাবে। আপনি কি নিশ্চিত?`
+        : `আপনি কি লেনদেন ${c.refNo || ("CB-" + c.id)} (${fmtMoney(c.amount)}) মুছে ফেলতে চান?`;
+      askConfirm(msg, () => {
+        if (isPaired) {
+          STATE.cashbook = STATE.cashbook.filter(x => x.transferGroupId !== c.transferGroupId);
+        } else {
+          STATE.cashbook = STATE.cashbook.filter(x => x.id !== id);
+        }
         saveState();
         renderAll();
         toast("ক্যাশবুক লেনদেন মুছে ফেলা হয়েছে।");
@@ -6377,8 +6631,8 @@ function printSaleMemo(id) {
           <div class="review-item"><div class="rl">তারিখ</div><div class="rv">${fmtDate(c.date)}</div></div>
           <div class="review-item"><div class="rl">ধরন</div><div class="rv"><span class="badge ${c.type === "Income" ? "badge-green" : "badge-red"}">${c.type === "Income" ? "আয় (Income +)" : "ব্যয় (Expense −)"}</span></div></div>
           <div class="review-item"><div class="rl">ক্যাটাগরি</div><div class="rv">${esc(c.category)}</div></div>
-          <div class="review-item"><div class="rl">ব্যক্তি / গ্রাহক</div><div class="rv">${esc(c.customer || "-")}</div></div>
-          <div class="review-item"><div class="rl">টাকার পরিমাণ</div><div class="rv" style="color:var(--gold-light);font-size:16px;">${fmtMoney(c.amount)}</div></div>
+          <div class="review-item"><div class="rl">ব্যক্তি / ব্যাংক / উৎস</div><div class="rv">${esc(c.source || c.customer || "-")}</div></div>
+          <div class="review-item"><div class="rl">অ্যাকাউন্ট মাধ্যম ও পরিমাণ</div><div class="rv" style="color:var(--gold-light);font-size:16px;">${fmtMoney(c.amount)} <small style="color:var(--muted);">(${esc(normalizePayMethod(c.method))})</small></div></div>
           <div class="review-item" style="grid-column:1 / -1;"><div class="rl">বিবরণ</div><div class="rv">${esc(c.desc || "-")}</div></div>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
@@ -6665,8 +6919,8 @@ function printSaleMemo(id) {
       const rate = Number(document.getElementById("mRate").value || 3.5);
       const months = Number(document.getElementById("mMonths").value || 6);
 
-      if (!custName || !custPhone || !item || gram <= 0 || principal <= 0) {
-        toast("অনুগ্রহ করে গ্রাহকের নাম, মোবাইল, গহনা, ওজন ও টাকার পরিমাণ দিন!");
+      if (!custName || !item || gram <= 0 || principal <= 0) {
+        toast("অনুগ্রহ করে গ্রাহকের নাম, গহনা, ওজন ও টাকার পরিমাণ দিন!");
         return;
       }
 
@@ -6713,27 +6967,128 @@ function printSaleMemo(id) {
       toast(`বন্ধক ${receiptNo} সফলভাবে সংরক্ষিত হয়েছে!`);
     }
 
+    function getMortgageSettledPrincipal(m) {
+      return (m && m.releasePrincipal != null) ? Number(m.releasePrincipal) : Number((m && m.principal) || 0);
+    }
+
     function releaseMortgage(id) {
-      const m = STATE.mortgages.find(x => x.id === id);
+      const m = STATE.mortgages.find(x => String(x.id) === String(id));
       if (!m || m.status === "Closed") return;
-      askConfirm(`বন্ধক ${m.receiptNo} (${m.custName}) — আসল ${fmtMoney(m.principal)} বুঝে নিয়ে গহনা রিলিজ করবেন?`, () => {
-        m.status = "Closed";
-        m.closedDate = getTodayISO();
+      const prevProfit = (m.profits || []).reduce((a, b) => a + Number(b.amount || 0), 0);
+      const elapsedMonths = calcMortgageMonthsElapsed(m);
+      const estTotalProfit = Math.round(((Number(m.principal || 0) * Number(m.rate || 0)) / 100) * elapsedMonths);
+      const suggestedDueProfit = Math.max(0, estTotalProfit - prevProfit);
+
+      document.getElementById("relMortgageId").value = m.id;
+      document.getElementById("relDate").value = getTodayISO();
+      document.getElementById("relMethod").value = "Cash";
+      document.getElementById("relPrincipal").value = Math.round(Number(m.principal || 0));
+      document.getElementById("relProfit").value = suggestedDueProfit;
+      document.getElementById("relNote").value = "";
+
+      const varp = gramToVarpObj(m.gram);
+      document.getElementById("relMortgageInfo").innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+          <strong style="color:var(--gold-light);font-size:14px;">${esc(m.receiptNo)} • ${esc(m.custName)}</strong>
+          <span class="badge badge-blue">লকার ${esc(m.lockerNo)}</span>
+        </div>
+        <div>গহনা: <strong>${esc(m.item)} (${esc(m.carat)})</strong> • ওজন: ${varp.str} (${Number(m.gram).toFixed(3)} গ্রাম)</div>
+        <div>মূল আসল: <strong>${fmtMoney(m.principal)}</strong> • মাসিক হার: <strong>${m.rate}%</strong> • জমার তারিখ: ${fmtDate(m.date)} (${toBnDigits(elapsedMonths)} মাস)</div>
+        <div style="color:var(--green);font-weight:700;">আগে আদায়কৃত লাভ: ${fmtMoney(prevProfit)} | আনুমানিক বকেয়া লাভ: ${fmtMoney(suggestedDueProfit)}</div>
+      `;
+      updateReleaseCalcPreview();
+      openModal("releaseMortgageModal");
+    }
+
+    function updateReleaseCalcPreview() {
+      const id = document.getElementById("relMortgageId")?.value;
+      const m = STATE.mortgages.find(x => String(x.id) === String(id));
+      if (!m) return;
+      const prevProfit = (m.profits || []).reduce((a, b) => a + Number(b.amount || 0), 0);
+      const relPrincipal = Math.max(0, Number(document.getElementById("relPrincipal")?.value || 0));
+      const relProfit = Math.max(0, Number(document.getElementById("relProfit")?.value || 0));
+      const releaseNowTotal = relPrincipal + relProfit;
+      const allProfit = prevProfit + relProfit;
+      const grandTotal = relPrincipal + allProfit;
+
+      const box = document.getElementById("relLiveSummary");
+      if (box) {
+        box.innerHTML = `
+          <div class="pos-summary-line"><span>এখন আদায়কৃত আসল (Principal):</span><strong>${fmtMoney(relPrincipal)}</strong></div>
+          <div class="pos-summary-line" style="color:var(--green);"><span>এখন আদায়কৃত লাভ (Release Profit):</span><strong>+ ${fmtMoney(relProfit)}</strong></div>
+          <div class="pos-summary-line" style="border-top:1px dashed var(--border);padding-top:5px;"><span><strong>রিলিজের সময় মোট আদায় (আসল + এখনকার লাভ):</strong></span><strong style="color:var(--gold-light);font-size:15px;">${fmtMoney(releaseNowTotal)}</strong></div>
+          <div class="pos-summary-line" style="color:var(--muted);font-size:12px;"><span>আগে আদায়কৃত লাভ (${fmtMoney(prevProfit)}) + এখনকার লাভ (${fmtMoney(relProfit)}) = মোট লাভ:</span><strong>${fmtMoney(allProfit)}</strong></div>
+          <div class="pos-summary-grand"><span>গ্রাহকের সর্বমোট পরিশোধ:</span><span>${fmtMoney(grandTotal)}</span></div>
+        `;
+      }
+    }
+
+    function submitReleaseMortgage() {
+      const id = document.getElementById("relMortgageId")?.value;
+      const m = STATE.mortgages.find(x => String(x.id) === String(id));
+      if (!m || m.status === "Closed") return;
+
+      const relDate = document.getElementById("relDate")?.value || getTodayISO();
+      const relMethod = document.getElementById("relMethod")?.value || "Cash";
+      const relPrincipal = Math.max(0, Number(document.getElementById("relPrincipal")?.value || 0));
+      const relProfit = Math.max(0, Number(document.getElementById("relProfit")?.value || 0));
+      const relNote = (document.getElementById("relNote")?.value || "").trim();
+
+      if (relPrincipal <= 0 && relProfit <= 0) {
+        toast("অনুগ্রহ করে আসল বা লাভের সঠিক পরিমাণ দিন!");
+        return;
+      }
+
+      if (!Array.isArray(m.profits)) m.profits = [];
+      const nowId = Date.now();
+
+      if (relProfit > 0) {
+        m.profits.push({
+          date: relDate,
+          amount: relProfit,
+          note: "বন্ধক রিলিজের সময় লাভ আদায়" + (relNote ? ` • ${relNote}` : "")
+        });
         STATE.cashbook.push({
-          id: Date.now(),
-          date: m.closedDate,
+          id: nowId,
+          date: relDate,
+          refNo: m.receiptNo,
+          type: "Income",
+          category: "Loan Profit",
+          customer: m.custName,
+          method: relMethod,
+          amount: relProfit,
+          desc: `বন্ধক রিলিজের সময় লাভ আদায় (${m.receiptNo})${relNote ? " • " + relNote : ""}`
+        });
+      }
+
+      if (relPrincipal > 0) {
+        STATE.cashbook.push({
+          id: nowId + 1,
+          date: relDate,
           refNo: m.receiptNo,
           type: "Income",
           category: "General Income",
           customer: m.custName,
-          method: "Cash",
-          amount: Number(m.principal || 0),
-          desc: `বন্ধক রিলিজ / আসল ফেরত (${m.receiptNo})`
+          method: relMethod,
+          amount: relPrincipal,
+          desc: `বন্ধক রিলিজ / আসল ফেরত (${m.receiptNo}) • রিলিজ মোট: ${fmtMoney(relPrincipal + relProfit)}${relNote ? " • " + relNote : ""}`
         });
-        saveState();
-        renderAll();
-        toast(`বন্ধক ${m.receiptNo} ছাড়িয়ে নেওয়া (Released) হিসেবে আপডেট হয়েছে!`);
-      });
+      }
+
+      m.status = "Closed";
+      m.closedDate = relDate;
+      m.releasePrincipal = relPrincipal;
+      m.releaseProfit = relProfit;
+      m.releaseTotal = relPrincipal + relProfit;
+      m.releaseMethod = relMethod;
+      m.releaseNote = relNote;
+
+      saveState();
+      closeModal("releaseMortgageModal");
+      populateYearFilter();
+      populateMortgageYearFilter();
+      renderAll();
+      toast(`✅ বন্ধক ${m.receiptNo} রিলিজ হয়েছে! (আসল ${fmtMoney(relPrincipal)} + লাভ ${fmtMoney(relProfit)} = ${fmtMoney(relPrincipal + relProfit)})`);
     }
 
     function deleteMortgage(id) {
@@ -6793,7 +7148,7 @@ function printSaleMemo(id) {
       const activeList = STATE.mortgages.filter(m => m.status === "Active");
       const closedList = STATE.mortgages.filter(m => m.status === "Closed");
       const activeSum = activeList.reduce((a, m) => a + Number(m.principal || 0), 0);
-      const closedSum = closedList.reduce((a, m) => a + Number(m.principal || 0), 0);
+      const closedSum = closedList.reduce((a, m) => a + getMortgageSettledPrincipal(m), 0);
       const closedProfitSum = closedList.reduce((a, m) => a + (m.profits || []).reduce((x, y) => x + Number(y.amount || 0), 0), 0);
       const closedGrandSum = closedSum + closedProfitSum;
 
@@ -6832,7 +7187,7 @@ function printSaleMemo(id) {
       const periodKept = STATE.mortgages.filter(m => matchPeriod(m.date));
       const periodKeptPrincipal = periodKept.reduce((a, m) => a + Number(m.principal || 0), 0);
       const periodReleased = STATE.mortgages.filter(m => m.status === "Closed" && matchPeriod(m.closedDate || m.date));
-      const periodRelPrincipal = periodReleased.reduce((a, m) => a + Number(m.principal || 0), 0);
+      const periodRelPrincipal = periodReleased.reduce((a, m) => a + getMortgageSettledPrincipal(m), 0);
       const periodRelProfit = periodReleased.reduce((a, m) => a + (m.profits || []).reduce((x, y) => x + Number(y.amount || 0), 0), 0);
 
       const list = [...STATE.mortgages].reverse().filter(m => {
@@ -6869,8 +7224,11 @@ function printSaleMemo(id) {
         }
         tbody.innerHTML = list.length
           ? list.map(m => {
+              const settledPrin = getMortgageSettledPrincipal(m);
               const totalProfit = (m.profits || []).reduce((a, b) => a + Number(b.amount || 0), 0);
-              const grandPaid = Number(m.principal || 0) + totalProfit;
+              const grandPaid = settledPrin + totalProfit;
+              const relProfLine = (m.releaseProfit != null) ? `<br><small style="color:var(--muted);">রিলিজে লাভ: ${fmtMoney(m.releaseProfit)}</small>` : "";
+              const relMethLine = m.releaseMethod ? `<br><small style="color:var(--blue);">${esc(normalizePayMethod(m.releaseMethod))}</small>` : "";
               const avatar = m.photo ? `<img src="${m.photo}" class="mortgage-list-avatar" alt="Photo" />` : "";
               return `<tr>
                 <td>
@@ -6881,13 +7239,13 @@ function printSaleMemo(id) {
                 <td>
                   <div style="display:flex;align-items:center;gap:8px;">
                     ${avatar}
-                    <div><strong>${esc(m.custName)}</strong><br><small style="color:var(--muted);">${esc(m.custPhone)}</small></div>
+                    <div><strong>${esc(m.custName)}</strong><br><small style="color:var(--muted);">${esc(m.custPhone || "-")}</small></div>
                   </div>
                 </td>
                 <td>${esc(m.item)} (${esc(m.carat)})<br><small style="color:var(--gold);">${gramToVarpObj(m.gram).str} (${Number(m.gram).toFixed(3)}g)</small></td>
-                <td class="priv"><strong>${fmtMoney(m.principal)}</strong></td>
-                <td class="priv" style="color:var(--green);font-weight:700;">${fmtMoney(totalProfit)}</td>
-                <td class="priv"><strong style="color:var(--gold-light);font-size:13.8px;">${fmtMoney(grandPaid)}</strong></td>
+                <td class="priv"><strong>${fmtMoney(settledPrin)}</strong>${settledPrin !== Number(m.principal || 0) ? `<br><small style="color:var(--muted);">মূল: ${fmtMoney(m.principal)}</small>` : ""}</td>
+                <td class="priv" style="color:var(--green);font-weight:700;">${fmtMoney(totalProfit)}${relProfLine}</td>
+                <td class="priv"><strong style="color:var(--gold-light);font-size:13.8px;">${fmtMoney(grandPaid)}</strong>${relMethLine}</td>
                 <td style="white-space:nowrap;">
                   <button class="btn btn-sm btn-blue" onclick="openMortgageReview(${m.id})" title="বিস্তারিত">👁️ দেখুন</button>
                   <button class="btn btn-sm btn-gold" onclick="printMortgageReceipt(${m.id})" title="রসিদ প্রিন্ট">🖨️ রসিদ</button>
@@ -6905,7 +7263,7 @@ function printSaleMemo(id) {
         tbody.innerHTML = list.length
           ? list.map(m => {
               const totalProfit = (m.profits || []).reduce((a, b) => a + Number(b.amount || 0), 0);
-              const grandPaid = Number(m.principal || 0) + totalProfit;
+              const grandPaid = getMortgageSettledPrincipal(m) + totalProfit;
               const avatar = m.photo ? `<img src="${m.photo}" class="mortgage-list-avatar" alt="Photo" />` : "";
               return `<tr>
                 <td>
@@ -6916,7 +7274,7 @@ function printSaleMemo(id) {
                 <td>
                   <div style="display:flex;align-items:center;gap:8px;">
                     ${avatar}
-                    <div><strong>${esc(m.custName)}</strong><br><small style="color:var(--muted);">${esc(m.custPhone)}</small></div>
+                    <div><strong>${esc(m.custName)}</strong><br><small style="color:var(--muted);">${esc(m.custPhone || "-")}</small></div>
                   </div>
                 </td>
                 <td>${esc(m.item)} (${esc(m.carat)})<br><small style="color:var(--gold);">${gramToVarpObj(m.gram).str} (${Number(m.gram).toFixed(3)}g)</small></td>
@@ -6977,7 +7335,7 @@ function printSaleMemo(id) {
               <div style="padding:7px 10px;border-right:1.5px solid #B5924C;">
                 <div>রসিদ নং: <span style="font-weight:900;">${esc(m.receiptNo)}</span> &nbsp;|&nbsp; লকার নং: <span style="font-weight:900;">${esc(m.lockerNo)}</span></div>
                 <div style="font-size:14.5px;color:#5C161E;margin:2px 0;">গ্রাহকের নাম: <span style="font-weight:900;color:#0D0907;">${esc(m.custName)}</span></div>
-                <div>মোবাইল নম্বর: <span style="font-weight:900;">${esc(m.custPhone)}</span></div>
+                <div>মোবাইল নম্বর: <span style="font-weight:900;">${esc(m.custPhone || "-")}</span></div>
                 <div>ঠিকানা: <span style="font-weight:900;">${esc(m.custAddr || "-")}</span></div>
               </div>
               <div style="padding:7px 10px;display:flex;justify-content:flex-end;align-items:flex-start;gap:8px;">
@@ -7011,9 +7369,17 @@ function printSaleMemo(id) {
               </tbody>
             </table>
 
-            <div style="font-size:13.5px;margin-bottom:10px;">
+            <div style="font-size:13.5px;margin-bottom:8px;">
               <strong>আসল টাকা (কথায়):</strong> <strong>${toBanglaWords(m.principal)}</strong>
             </div>
+            ${m.status === "Closed" ? (() => {
+              const sp = getMortgageSettledPrincipal(m);
+              const gt = sp + totalProfit;
+              return `<div style="background:#E6F4EA;border:1.5px solid #15803D;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12px;color:#0F3D21;line-height:1.5;">
+                <strong>✅ বন্ধক ছাড়ানো (RELEASED) • তারিখ: ${fmtDate(m.closedDate || m.date)}</strong><br>
+                আসল ফেরত: <strong>${fmtMoney(sp)}</strong> + মোট লাভ: <strong>${fmtMoney(totalProfit)}</strong> = <strong>সর্বমোট পরিশোধ: ${fmtMoney(gt)}</strong> (${toBanglaWords(gt)})
+              </div>`;
+            })() : ""}
 
             <div class="memo-policy" style="margin-bottom:7px;">
               <strong>শর্তাবলি:</strong><br>
@@ -7071,7 +7437,7 @@ function printSaleMemo(id) {
             </div>
             <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
               <div style="font-size:12px;line-height:1.65;color:#000;flex:1;">
-                <div><strong>নাম:</strong> ${esc(m.custName)} (${esc(m.custPhone)})</div>
+                <div><strong>নাম:</strong> ${esc(m.custName)}${m.custPhone ? ` (${esc(m.custPhone)})` : ""}</div>
                 <div><strong>জিনিস:</strong> ${esc(m.item)} (${esc(m.carat)})</div>
                 <div><strong>ওজন:</strong> ${varp.fullBn} (${Number(m.gram).toFixed(3)} গ্রাম)</div>
                 <div><strong>আসল ঋণ:</strong> ${fmtMoney(m.principal)} (${m.rate}% মাসিক লাভ)</div>
@@ -7730,6 +8096,7 @@ function printSaleMemo(id) {
       ["সব লেনদেন দেখুন →", "View All Transactions →"],
       ["ড্যাশবোর্ড", "Dashboard"],
       ["দৈনিক ও মাসিক হিসাব", "Daily & Monthly"],
+      ["নতুন বিক্রি ও মেমো", "New Sale & Memo"],
       ["বিক্রি ও মেমো", "Sales & Memo"],
       ["স্টক ও বারকোড", "Stock & Barcode"],
       ["বন্ধক (Mortgage)", "Mortgage (Loans)"],
@@ -7811,7 +8178,7 @@ function printSaleMemo(id) {
       ["💾 মেমো সংরক্ষণ ও দেখুন", "💾 Save & View Memo"],
       ["📋 বিক্রয় ও ক্যাশ মেমো তালিকা", "📋 Sales & Cash Memo History"],
       ["স্টক ও প্রাইস-ইন্ডিপেন্ডেন্ট বারকোড", "Stock & Price-Independent Barcode"],
-      ["১৩টি গহনা ক্যাটাগরি এবং দাম-মুক্ত ডাবল-সাইডেড আঠাওয়ালা বারকোড ট্যাগ", "13 jewellery categories with price-free double-sided adhesive barcode tags"],
+      ["১৪টি গহনা ক্যাটাগরি এবং দাম-মুক্ত ডাবল-সাইডেড আঠাওয়ালা বারকোড ট্যাগ", "13 jewellery categories with price-free double-sided adhesive barcode tags"],
       ["➕ নতুন গহনা স্টকে যোগ করুন", "➕ Add New Jewellery to Stock"],
       ["প্রোডাক্ট কোড (ফাঁকা রাখলে অটো)", "Product Code (Auto if blank)"],
       ["ক্যাটাগরি *", "Category *"],
@@ -7990,6 +8357,240 @@ function printSaleMemo(id) {
       if (v === "bank" || v.includes("ব্যাংক") || v.includes("card")) return "Bank";
       if (v === "bkash" || v.includes("বিকাশ")) return "bKash";
       return "Cash";
+    }
+
+
+    // ============================================================
+    // FUND MANAGEMENT ENGINE (EXTERNAL BANK/SOURCE + TRANSFER + ADJUST)
+    // ============================================================
+    function isNonOperatingEntry(c) {
+      if (!c) return false;
+      if (c.nonOperating === true) return true;
+      return ["Fund Transfer", "Fund Deposit", "Fund Withdrawal", "Balance Adjustment"].includes(c.category);
+    }
+
+    function openFundManageModal(defaultTab = "source") {
+      if (CURRENT_ROLE !== "admin") {
+        toast("⛔ শুধুমাত্র Admin ব্যালেন্স ও ফান্ড ম্যানেজ করতে পারবেন!");
+        return;
+      }
+      const today = getTodayISO();
+      ["fmSrcDate", "fmTrDate", "fmAdjDate"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = today;
+      });
+      ["fmSrcAmount", "fmSrcDetail", "fmTrAmount", "fmTrNote", "fmAdjTarget", "fmAdjReason"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      refreshFundModalBalances();
+      switchFundModalTab(defaultTab);
+      openModal("fundManageModal");
+    }
+
+    function refreshFundModalBalances() {
+      const bal = computeAccountBalances();
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt("fmLiveCash", fmtMoney(bal.Cash));
+      setTxt("fmLiveBank", fmtMoney(bal.Bank));
+      setTxt("fmLiveBkash", fmtMoney(bal.bKash));
+      updateAdjustPreview();
+    }
+
+    function switchFundModalTab(tab) {
+      const tabs = ["source", "transfer", "adjust"];
+      tabs.forEach(t => {
+        const btn = document.getElementById("fmTab" + t.charAt(0).toUpperCase() + t.slice(1));
+        const pnl = document.getElementById("fmPanel" + t.charAt(0).toUpperCase() + t.slice(1));
+        if (btn) btn.classList.toggle("active", t === tab);
+        if (pnl) pnl.style.display = t === tab ? "block" : "none";
+      });
+      if (tab === "adjust") updateAdjustPreview();
+    }
+
+    function onFmPresetChange() {
+      const preset = document.getElementById("fmSrcPreset")?.value || "";
+      const detail = document.getElementById("fmSrcDetail");
+      if (preset === "custom" && detail) {
+        detail.focus();
+      }
+    }
+
+    function submitFundSourceEntry() {
+      const dir = document.getElementById("fmSrcDir")?.value || "in";
+      const account = document.getElementById("fmSrcAccount")?.value || "Cash";
+      const preset = document.getElementById("fmSrcPreset")?.value || "";
+      const detail = (document.getElementById("fmSrcDetail")?.value || "").trim();
+      const date = document.getElementById("fmSrcDate")?.value || getTodayISO();
+      const amount = Math.round(Number(document.getElementById("fmSrcAmount")?.value || 0));
+
+      if (amount <= 0) {
+        toast("অনুগ্রহ করে সঠিক টাকার পরিমাণ দিন!");
+        return;
+      }
+      if (preset === "custom" && !detail) {
+        toast("অনুগ্রহ করে টাকার উৎস বা ব্যাংকের নাম লিখুন!");
+        return;
+      }
+
+      const sourceLabel = preset === "custom"
+        ? detail
+        : (detail ? `${preset} — ${detail}` : preset);
+      const isDeposit = dir === "in";
+      const accBn = account === "Bank" ? "ব্যাংক ব্যালেন্সে" : (account === "bKash" ? "বিকাশ ব্যালেন্সে" : "নগদ ক্যাশে");
+      const refNo = (isDeposit ? "FD-" : "FW-") + (1001 + STATE.cashbook.length);
+
+      STATE.cashbook.push({
+        id: Date.now(),
+        date,
+        refNo,
+        type: isDeposit ? "Income" : "Expense",
+        category: isDeposit ? "Fund Deposit" : "Fund Withdrawal",
+        customer: sourceLabel,
+        source: sourceLabel,
+        method: account,
+        amount,
+        nonOperating: true,
+        desc: isDeposit
+          ? `ব্যাংক/উৎস থেকে ${accBn} জমা • উৎস: ${sourceLabel}`
+          : `${accBn} থেকে বাইরে/ব্যাংকে পাঠানো • খাত: ${sourceLabel}`
+      });
+
+      saveState();
+      closeModal("fundManageModal");
+      populateYearFilter();
+      renderAll();
+      toast(isDeposit
+        ? `✅ ${sourceLabel} থেকে ${fmtMoney(amount)} ${accBn} জমা হয়েছে!`
+        : `✅ ${accBn} থেকে ${fmtMoney(amount)} (${sourceLabel}) বাদ দেওয়া হয়েছে!`);
+    }
+
+    function submitFundTransfer() {
+      const fromAcc = document.getElementById("fmTrFrom")?.value || "Bank";
+      const toAcc = document.getElementById("fmTrTo")?.value || "Cash";
+      const date = document.getElementById("fmTrDate")?.value || getTodayISO();
+      const amount = Math.round(Number(document.getElementById("fmTrAmount")?.value || 0));
+      const note = (document.getElementById("fmTrNote")?.value || "").trim();
+
+      if (fromAcc === toAcc) {
+        toast("একই অ্যাকাউন্ট থেকে একই অ্যাকাউন্টে ট্রান্সফার করা যাবে না!");
+        return;
+      }
+      if (amount <= 0) {
+        toast("অনুগ্রহ করে সঠিক টাকার পরিমাণ দিন!");
+        return;
+      }
+
+      const accName = (a) => a === "Bank" ? "ব্যাংক" : (a === "bKash" ? "বিকাশ" : "নগদ ক্যাশ");
+      const nowId = Date.now();
+      const grpId = "TRG-" + nowId;
+      const refNo = "TR-" + (1001 + STATE.cashbook.length);
+      const extra = note ? ` • ${note}` : "";
+
+      STATE.cashbook.push({
+        id: nowId,
+        date,
+        refNo,
+        type: "Expense",
+        category: "Fund Transfer",
+        customer: note || `${accName(fromAcc)} → ${accName(toAcc)}`,
+        source: note || `${accName(fromAcc)} → ${accName(toAcc)}`,
+        method: fromAcc,
+        amount,
+        nonOperating: true,
+        transferGroupId: grpId,
+        desc: `ফান্ড ট্রান্সফার (${accName(fromAcc)} → ${accName(toAcc)})${extra}`
+      });
+
+      STATE.cashbook.push({
+        id: nowId + 1,
+        date,
+        refNo,
+        type: "Income",
+        category: "Fund Transfer",
+        customer: note || `${accName(fromAcc)} → ${accName(toAcc)}`,
+        source: note || `${accName(fromAcc)} → ${accName(toAcc)}`,
+        method: toAcc,
+        amount,
+        nonOperating: true,
+        transferGroupId: grpId,
+        desc: `ফান্ড ট্রান্সফার গ্রহণ (${accName(fromAcc)} → ${accName(toAcc)})${extra}`
+      });
+
+      saveState();
+      closeModal("fundManageModal");
+      populateYearFilter();
+      renderAll();
+      toast(`🔄 ${accName(fromAcc)} থেকে ${accName(toAcc)}-এ ${fmtMoney(amount)} ট্রান্সফার সম্পন্ন!`);
+    }
+
+    function updateAdjustPreview() {
+      const acc = document.getElementById("fmAdjAccount")?.value || "Cash";
+      const bal = computeAccountBalances();
+      const cur = Math.round(Number(bal[acc] || 0));
+      const curEl = document.getElementById("fmAdjCurrent");
+      if (curEl) curEl.value = fmtMoney(cur);
+
+      const targetRaw = document.getElementById("fmAdjTarget")?.value;
+      const hintEl = document.getElementById("fmAdjDiffHint");
+      if (!hintEl) return;
+      if (targetRaw === "" || targetRaw == null) {
+        hintEl.textContent = "নতুন আসল ব্যালেন্স লিখলে কত টাকা যোগ বা বাদ হবে তা এখানে দেখাবে।";
+        return;
+      }
+      const target = Math.round(Number(targetRaw || 0));
+      const diff = target - cur;
+      if (diff === 0) {
+        hintEl.textContent = "বর্তমান ব্যালেন্স এবং নতুন ব্যালেন্স একই (কোনো পরিবর্তন নেই)।";
+      } else if (diff > 0) {
+        hintEl.textContent = `➕ ব্যালেন্স মেলাতে ${fmtMoney(diff)} যোগ (Income) করা হবে → নতুন ব্যালেন্স হবে ${fmtMoney(target)}`;
+      } else {
+        hintEl.textContent = `➖ ব্যালেন্স মেলাতে ${fmtMoney(Math.abs(diff))} বাদ (Expense) দেওয়া হবে → নতুন ব্যালেন্স হবে ${fmtMoney(target)}`;
+      }
+    }
+
+    function submitBalanceAdjust() {
+      const acc = document.getElementById("fmAdjAccount")?.value || "Cash";
+      const date = document.getElementById("fmAdjDate")?.value || getTodayISO();
+      const targetRaw = document.getElementById("fmAdjTarget")?.value;
+      const reason = (document.getElementById("fmAdjReason")?.value || "").trim() || "ব্যালেন্স মেলানো / ওপেনিং ব্যালেন্স";
+
+      if (targetRaw === "" || targetRaw == null || isNaN(Number(targetRaw))) {
+        toast("অনুগ্রহ করে নতুন ব্যালেন্সের সংখ্যা লিখুন!");
+        return;
+      }
+
+      const bal = computeAccountBalances();
+      const cur = Math.round(Number(bal[acc] || 0));
+      const target = Math.round(Number(targetRaw));
+      const diff = target - cur;
+
+      if (diff === 0) {
+        toast("বর্তমান ব্যালেন্স ইতিমধ্যেই একই আছে!");
+        return;
+      }
+
+      const accBn = acc === "Bank" ? "ব্যাংক" : (acc === "bKash" ? "বিকাশ" : "নগদ ক্যাশ");
+      const refNo = "ADJ-" + (1001 + STATE.cashbook.length);
+      STATE.cashbook.push({
+        id: Date.now(),
+        date,
+        refNo,
+        type: diff > 0 ? "Income" : "Expense",
+        category: "Balance Adjustment",
+        customer: reason,
+        source: reason,
+        method: acc,
+        amount: Math.abs(diff),
+        nonOperating: true,
+        desc: `${accBn} ব্যালেন্স অ্যাডজাস্ট (${fmtMoney(cur)} → ${fmtMoney(target)}) • ${reason}`
+      });
+
+      saveState();
+      closeModal("fundManageModal");
+      populateYearFilter();
+      renderAll();
+      toast(`⚙️ ${accBn} ব্যালেন্স আপডেট হয়ে ${fmtMoney(target)} হয়েছে!`);
     }
 
     function computeAccountBalances() {
@@ -8657,16 +9258,21 @@ function printSaleMemo(id) {
 
       // 5. Mortgage Sheet
       const mortgageRows = [
-        ["Receipt No", "Locker No", "Date", "Due Date", "Customer Name", "Phone", "Address", "Item", "Carat", "Weight (Vori)", "Weight (Gram)", "Principal (BDT)", "Rate (%/mo)", "Total Profit Paid (BDT)", "Status", "Closed Date"]
+        ["Receipt No", "Locker No", "Date", "Due Date", "Customer Name", "Phone", "Address", "Item", "Carat", "Weight (Vori)", "Weight (Gram)", "Principal (BDT)", "Rate (%/mo)", "Total Profit Paid (BDT)", "Release Principal (BDT)", "Release Profit (BDT)", "Grand Total Paid (BDT)", "Status", "Closed Date", "Release Method", "Release Note"]
       ];
       (STATE.mortgages || []).forEach(m => {
         const prof = (m.profits || []).reduce((a, b) => a + Number(b.amount || 0), 0);
+        const relPrin = m.status === "Closed" ? getMortgageSettledPrincipal(m) : 0;
+        const relProf = (m.status === "Closed" && m.releaseProfit != null) ? Number(m.releaseProfit) : 0;
+        const grandPaid = m.status === "Closed" ? (relPrin + Math.round(prof)) : Math.round(prof);
         mortgageRows.push([
           m.receiptNo || "", m.lockerNo || "", fmtDate(m.date), fmtDate(m.dueDate),
           m.custName || "", m.custPhone || "", m.custAddr || "", m.item || "", m.carat || "",
           gramToVarpObj(m.gram).short, Number(Number(m.gram || 0).toFixed(3)),
           Number(m.principal || 0), Number(m.rate || 0), Math.round(prof),
-          m.status === "Active" ? "Active" : "Released", m.closedDate ? fmtDate(m.closedDate) : "-"
+          Math.round(relPrin), Math.round(relProf), Math.round(grandPaid),
+          m.status === "Active" ? "Active" : "Released", m.closedDate ? fmtDate(m.closedDate) : "-",
+          m.releaseMethod ? normalizePayMethod(m.releaseMethod) : "-", m.releaseNote || ""
         ]);
       });
 
@@ -8812,6 +9418,15 @@ function printSaleMemo(id) {
         exportExcelOfflineXML(sheets, dateStr);
         toast("📊 অফলাইন Excel রিপোর্ট (.xls — ৯টি শিট) ডাউনলোড হয়েছে!");
       }
+    }
+  </script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.warn("ServiceWorker registration failed:", err);
+        });
+      });
     }
   </script>
 </body>

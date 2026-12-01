@@ -287,6 +287,11 @@
       font-size: 13px;
       padding: 3px 0;
     }
+    .sum-line strong {
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-align: right;
+    }
     .sum-grand {
       display: flex;
       justify-content: space-between;
@@ -298,6 +303,11 @@
       border-top: 1.5px dashed #6B1D25;
       padding-top: 7px;
       margin-top: 6px;
+    }
+    .sum-grand span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-align: right;
     }
     .release-box .sum-grand {
       color: #065F46;
@@ -388,15 +398,29 @@
       .pad-head h1 { font-size: 21px; }
       .watermark { font-size: 40px; }
     }
+    .print-blocked-msg {
+      display: none;
+    }
     @media print {
       body { background: #FFFFFF !important; }
-      .top-strip, .action-row, .foot-note { display: none !important; }
-      .shell { max-width: 100%; padding: 0; }
-      .pad-outer { box-shadow: none; }
+      .shell { display: none !important; }
+      .print-blocked-msg {
+        display: block !important;
+        padding: 40px 24px;
+        text-align: center;
+        color: #7F1D1D;
+        border: 2px solid #B91C1C;
+        border-radius: 10px;
+        margin: 24px;
+        font-size: 16px;
+        font-weight: 800;
+        line-height: 1.7;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="print-blocked-msg">⛔ MATRI JEWELLERS — অনলাইন ভেরিফিকেশন পেজ প্রিন্ট করা নিষিদ্ধ!<br>এই পেজটি শুধুমাত্র অনলাইনে যাচাইয়ের জন্য। শোরুমের মূল স্বাক্ষরিত কাগজের রসিদ ছাড়া কোনো গহনা বা লেনদেন দাবি করা যাবে না।</div>
   <div class="shell">
     <div class="top-strip">
       <div class="top-strip-left">
@@ -515,7 +539,7 @@
     }
 
     function getPrimaryPhoneTel(phoneStr) {
-      const m = String(phoneStr || "+8801718305231").match(/\+?\d[\d-](8,)/);
+      const m = String(phoneStr || "+8801718305231").match(/\+?\d[\d-]{8,}/);
       return m ? m[0].replace(/[^+\d]/g, "") : "+8801718305231";
     }
 
@@ -531,11 +555,10 @@
       const tel = getPrimaryPhoneTel(shop && shop.phone);
       return `
         <div class="anti-tamper">
-          🛡️ <strong>জালিয়াতি সুরক্ষা নির্দেশনা:</strong> এই তথ্যটি সরাসরি <strong>MATRI JEWELLERS</strong>-এর অনলাইন সার্ভার থেকে প্রদর্শিত। হাতে থাকা কাগজের মেমো, রসিদ, খাম বা ট্যাগের সাথে উপরের তথ্যের কোনো অমিল থাকলে অনলাইন রেকর্ডই চূড়ান্ত হিসেবে গণ্য হবে।
+          🛡️ <strong>জালিয়াতি সুরক্ষা নির্দেশনা:</strong> এই তথ্যটি সরাসরি <strong>MATRI JEWELLERS</strong>-এর অনলাইন সার্ভার থেকে প্রদর্শিত। হাতে থাকা কাগজের মেমো, রসিদ, খাম বা ট্যাগের সাথে উপরের তথ্যের কোনো অমিল থাকলে অনলাইন রেকর্ডই চূড়ান্ত হিসেবে গণ্য হবে। <strong>এই অনলাইন পেজটি শুধুমাত্র যাচাইয়ের জন্য — শোরুমের মূল স্বাক্ষরিত রসিদ ছাড়া কোনো গহনা দাবি করা যাবে না।</strong>
         </div>
         <div class="action-row">
           <a href="tel:${esc(tel)}" class="btn btn-green">📞 শোরুমে কল করুন</a>
-          <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ প্রিন্ট / সেভ</button>
         </div>
       `;
     }
@@ -793,6 +816,12 @@
         renderNotFound("ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। অনুগ্রহ করে অনলাইনে এসে পুনরায় স্ক্যান করুন।", shop);
       }
     }
+
+    document.addEventListener("keydown", function(e) {
+      if ((e.ctrlKey || e.metaKey) && String(e.key || "").toLowerCase() === "p") {
+        e.preventDefault();
+      }
+    });
 
     runVerification();
   </script>

@@ -3432,6 +3432,7 @@
               <button type="button" id="btnToggleCloudSync" class="btn btn-gold" onclick="toggleCloudSync()">☁️ ক্লাউড সিঙ্ক চালু করুন (ON)</button>
               <button type="button" class="btn btn-blue" onclick="manualPushToCloud()">⬆️ পিসির ডেটা ক্লাউডে পাঠান</button>
               <button type="button" class="btn" onclick="manualPullFromCloud()">⬇️ ক্লাউড থেকে ডেটা আনুন</button>
+              <button type="button" class="btn btn-green" onclick="syncPublicVerifyToCloud(true)">🛡️ সব QR ভেরিফিকেশন আপডেট</button>
               <button type="button" id="btnFirebaseSignOut" class="btn btn-red" style="display:none;" onclick="firebaseSignOutDevice()">🚪 এই ডিভাইস থেকে ক্লাউড লগআউট</button>
             </div>
             <div id="settingsCloudUserInfo" style="margin-top:9px;font-size:12px;color:var(--gold-light);"></div>
@@ -5833,37 +5834,80 @@
       return `<svg width="${px}" height="${px}" viewBox="0 0 ${full} ${full}" shape-rendering="crispEdges" style="width:${px}px;height:${px}px;max-width:${px}px;background:#FFF;border:1.2px solid #222;border-radius:4px;display:block;flex-shrink:0;">${rects}</svg>`;
     }
 
-    function getQRPortalBaseUrl() {
-      const u = String(STATE.settings.qrPortalUrl || "").trim();
+    function maskPhoneNumber(phone) {
+      const raw = String(phone || "").trim();
+      if (!raw || raw === "-") return "-";
+      const digits = raw.replace(/\D/g, "");
+      if (digits.length < 5) return "****";
+      if (digits.startsWith("880") && digits.length >= 13) {
+        const local = "0" + digits.slice(3);
+        return local.slice(0, 3) + "*****" + local.slice(-3);
+      }
+      if (digits.length >= 10) {
+        return digits.slice(0, 3) + "*****" + digits.slice(-3);
+      }
+      return digits.slice(0, 2) + "***" + digits.slice(-2);
+    }
+
+    function shortVerifyHash(str) {
+      let h1 = 2166136261 >>> 0;
+      let h2 = 0x9e3779b9 >>> 0;
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) {
+        const ch = s.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 16777619) >>> 0;
+        h2 ^= (ch + i * 31);
+        h2 = Math.imul(h2, 2246822519) >>> 0;
+      }
+      return ((h1 >>> 0).toString(36) + (h2 >>> 0).toString(36)).slice(0, 6);
+    }
+
+    function makeVerifyKey(typePrefix, refStr) {
+      const cleanRef = String(refStr || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
+      const salt = "MJ_KASBA_LIVE_2026";
+      const hash = shortVerifyHash(`${typePrefix}|${cleanRef}|${salt}`);
+      return `${typePrefix}_${cleanRef || "ITEM"}_${hash}`;
+    }
+
+    function normalizeVerifyPortalUrl(rawUrl) {
+      let u = String(rawUrl || "").trim();
       if (!u) return "";
-      return /^https?:\/\//i.test(u) ? u : ("https://" + u);
+      if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+      u = u.split("?")[0].split("#")[0];
+      if (/\/index\.html?$/i.test(u)) return u.replace(/\/index\.html?$/i, "/v.html");
+      if (/\/v\.html$/i.test(u)) return u;
+      if (u.endsWith("/")) return u + "v.html";
+      if (/\.html?$/i.test(u)) return u;
+      return u + "/v.html";
+    }
+
+    function getQRPortalBaseUrl() {
+      const saved = String((STATE.settings && STATE.settings.qrPortalUrl) || "").trim();
+      if (saved) return normalizeVerifyPortalUrl(saved);
+      try {
+        if (window.location && /^https?:$/i.test(window.location.protocol)) {
+          const host = String(window.location.hostname || "").toLowerCase();
+          if (host && host !== "localhost" && host !== "127.0.0.1") {
+            return new URL("v.html", window.location.href).href.split("?")[0].split("#")[0];
+          }
+        }
+      } catch (e) {}
+      return "";
     }
 
     function getMortgageQRPayload(m) {
       const varp = gramToVarpObj(m.gram);
       const base = getQRPortalBaseUrl();
       if (base) {
-        const sep = base.includes("?") ? "&" : "?";
-        const q = new URLSearchParams({
-          t: "m",
-          r: m.receiptNo || "",
-          l: m.lockerNo || "",
-          d: m.date || "",
-          dd: m.dueDate || "",
-          n: m.custName || "",
-          i: `${m.item || ""} (${m.carat || ""})`,
-          w: `${varp.short} (${Number(m.gram || 0).toFixed(3)}g)`,
-          p: String(Math.round(Number(m.principal || 0))),
-          rt: String(m.rate || 0),
-          st: m.status === "Active" ? "Active" : "Released"
-        });
-        return base + sep + q.toString();
+        const key = makeVerifyKey("m", m.receiptNo || String(m.id || ""));
+        return `${base}?k=${encodeURIComponent(key)}`;
       }
       return [
         STATE.settings.shopName,
         `Receipt: ${m.receiptNo} | Locker: ${m.lockerNo}`,
         `Name: ${m.custName}`,
-        `Phone: ${m.custPhone || "-"}`,
+        `Phone: ${maskPhoneNumber(m.custPhone)}`,
         `Item: ${m.item} (${m.carat})`,
         `Weight: ${varp.short} (${Number(m.gram).toFixed(3)}g)`,
         `Principal: ${Math.round(Number(m.principal || 0))} BDT (${m.rate}%/mo)`,
@@ -5875,30 +5919,14 @@
       const varp = gramToVarpObj(s.gram);
       const base = getQRPortalBaseUrl();
       if (base) {
-        const items = (Array.isArray(s.items) && s.items.length) ? s.items : [{ making: s.making || 0, goldVal: Math.max(0, Number(s.total || 0) - Number(s.making || 0) + Number(s.discount || 0)) }];
-        const sumGold = items.reduce((a, it) => a + Number(it.goldVal || 0), 0);
-        const sumMaking = items.reduce((a, it) => a + Number(it.making || 0), 0);
-        const sep = base.includes("?") ? "&" : "?";
-        const q = new URLSearchParams({
-          t: "s",
-          r: s.invoiceNo || "",
-          d: s.date || "",
-          n: s.custName || "",
-          i: `${s.itemName || ""} (${s.carat || ""})`,
-          w: `${varp.short} (${Number(s.gram || 0).toFixed(3)}g)`,
-          g: String(Math.round(sumGold)),
-          mk: String(Math.round(sumMaking)),
-          dc: String(Math.round(Number(s.discount || 0))),
-          tot: String(Math.round(Number(s.total || 0))),
-          pd: String(Math.round(Number(s.paid || 0)))
-        });
-        return base + sep + q.toString();
+        const key = makeVerifyKey("s", s.invoiceNo || String(s.id || ""));
+        return `${base}?k=${encodeURIComponent(key)}`;
       }
       return [
         STATE.settings.shopName,
         `Memo: ${s.invoiceNo} | Date: ${fmtDate(s.date)}`,
         `Name: ${s.custName}`,
-        `Phone: ${s.custPhone || "-"}`,
+        `Phone: ${maskPhoneNumber(s.custPhone)}`,
         `Item: ${s.itemName} (${s.carat})`,
         `Weight: ${varp.short} (${Number(s.gram).toFixed(3)}g)`,
         `Total: ${Math.round(Number(s.total || 0))} BDT | Paid: ${Math.round(Number(s.paid || 0))} BDT`
@@ -6053,6 +6081,11 @@ function printSaleMemo(id) {
 
     function getStockQRPayload(s) {
       const varp = gramToVarpObj(s.netGram);
+      const base = getQRPortalBaseUrl();
+      if (base) {
+        const key = makeVerifyKey("p", s.code || String(s.id || ""));
+        return `${base}?k=${encodeURIComponent(key)}`;
+      }
       const lines = [
         STATE.settings.shopName,
         `Code: ${s.code}`,
@@ -6861,8 +6894,11 @@ function printSaleMemo(id) {
       if (!rawInp) return;
       const upper = rawInp.toUpperCase();
       let code = upper;
+      const urlKeyMatch = upper.match(/[?&]K=P_([A-Z0-9-]+)_[A-Z0-9]+/);
       const codeMatch = upper.match(/CODE\s*:\s*([A-Z0-9-]+)/);
-      if (codeMatch && codeMatch[1]) {
+      if (urlKeyMatch && urlKeyMatch[1]) {
+        code = urlKeyMatch[1].trim();
+      } else if (codeMatch && codeMatch[1]) {
         code = codeMatch[1].trim();
       }
       let found = STATE.stock.find(s => s.code.toUpperCase() === code);
@@ -8662,6 +8698,15 @@ function printSaleMemo(id) {
 
     document.addEventListener("DOMContentLoaded", () => {
       loadState();
+      try {
+        if (window.location && /^https:$/i.test(window.location.protocol)) {
+          const h = String(window.location.hostname || "").toLowerCase();
+          if (h && h !== "localhost" && h !== "127.0.0.1" && !STATE.settings.qrPortalUrl) {
+            STATE.settings.qrPortalUrl = new URL("v.html", window.location.href).href.split("?")[0].split("#")[0];
+            saveState(true);
+          }
+        }
+      } catch (e) {}
       setTheme(STATE.settings.theme || 'obsidian', false);
       initLoginHandlers();
       initStockCategories();
@@ -9587,6 +9632,7 @@ function printSaleMemo(id) {
         FB_AUTH.onAuthStateChanged((user) => {
           if (CLOUD_SYNC_ENABLED && user) {
             attachCloudListener();
+            setTimeout(() => { syncPublicVerifyToCloud(false); }, 1800);
           } else {
             detachCloudListener();
           }
@@ -9663,6 +9709,183 @@ function printSaleMemo(id) {
       }, 350);
     }
 
+    function buildPublicVerifyPayload() {
+      const s = STATE.settings || {};
+      const records = {};
+
+      // 1. Sales / Cash Memos (all full details, customer phone masked)
+      (STATE.sales || []).forEach(sale => {
+        if (!sale || !sale.invoiceNo) return;
+        const key = makeVerifyKey("s", sale.invoiceNo);
+        const items = (Array.isArray(sale.items) && sale.items.length)
+          ? sale.items.map(it => ({
+              itemName: it.itemName || sale.itemName || "-",
+              carat: it.carat || sale.carat || "22K",
+              gram: Number(it.gram || 0),
+              ratePerVori: Number(it.ratePerVori || 0),
+              making: Number(it.making || 0),
+              goldVal: Number(it.goldVal || 0),
+              lineTotal: Number(it.lineTotal || (Number(it.goldVal || 0) + Number(it.making || 0))),
+              stockCode: it.stockCode || ""
+            }))
+          : [{
+              itemName: sale.itemName || "-",
+              carat: sale.carat || "22K",
+              gram: Number(sale.gram || 0),
+              ratePerVori: Number((s.rates && s.rates[sale.carat]) || 0),
+              making: Number(sale.making || 0),
+              goldVal: Math.max(0, Number(sale.total || 0) - Number(sale.making || 0) + Number(sale.discount || 0)),
+              lineTotal: Number(sale.total || 0),
+              stockCode: sale.stockCode || ""
+            }];
+        const sumGold = items.reduce((a, it) => a + Number(it.goldVal || 0), 0);
+        const sumMaking = items.reduce((a, it) => a + Number(it.making || 0), 0);
+        const total = Number(sale.total || 0);
+        const paid = Number(sale.paid || 0);
+        const due = Math.max(0, total - paid);
+
+        records[key] = {
+          t: "s",
+          invoiceNo: sale.invoiceNo,
+          date: sale.date || "",
+          custName: sale.custName || "-",
+          custPhone: maskPhoneNumber(sale.custPhone),
+          custAddr: sale.custAddr || "",
+          items,
+          itemName: sale.itemName || "",
+          carat: sale.carat || "22K",
+          gram: Number(sale.gram || 0),
+          goldVal: sumGold,
+          making: sumMaking,
+          oldGoldDesc: sale.oldGoldDesc || "",
+          oldGoldDeduct: Number(sale.oldGoldDeduct || 0),
+          vat: Number(sale.vat || 0),
+          discount: Number(sale.discount || 0),
+          total,
+          paid,
+          due,
+          method: normalizePayMethod(sale.method),
+          status: due <= 0 ? "PAID" : "PARTIAL"
+        };
+
+        // Also mark any sold stock tag codes so scanning a sold jewellery tag verifies as SOLD
+        items.forEach(it => {
+          if (it.stockCode) {
+            const pKey = makeVerifyKey("p", it.stockCode);
+            if (!records[pKey]) {
+              records[pKey] = {
+                t: "p",
+                code: it.stockCode,
+                name: it.itemName || "-",
+                category: "-",
+                carat: it.carat || "22K",
+                netGram: Number(it.gram || 0),
+                grossGram: Number(it.gram || 0),
+                status: "Sold",
+                soldDate: sale.date || "",
+                soldInvoice: sale.invoiceNo || ""
+              };
+            }
+          }
+        });
+      });
+
+      // 2. Mortgages (Receipt & Envelope share identical key; includes active & full released settlement details)
+      (STATE.mortgages || []).forEach(m => {
+        if (!m || !m.receiptNo) return;
+        const key = makeVerifyKey("m", m.receiptNo);
+        const profits = Array.isArray(m.profits)
+          ? m.profits.map(p => ({ date: p.date || "", amount: Number(p.amount || 0), note: p.note || "" }))
+          : [];
+        const totalProfitPaid = profits.reduce((a, b) => a + Number(b.amount || 0), 0);
+        const principal = Number(m.principal || 0);
+        const rate = Number(m.rate || 0);
+        const isClosed = m.status === "Closed";
+
+        const rec = {
+          t: "m",
+          receiptNo: m.receiptNo,
+          lockerNo: m.lockerNo || "-",
+          date: m.date || "",
+          dueDate: m.dueDate || "",
+          months: Number(m.months || 6),
+          custName: m.custName || "-",
+          custPhone: maskPhoneNumber(m.custPhone),
+          custAddr: m.custAddr || "",
+          item: m.item || "-",
+          carat: m.carat || "22K",
+          gram: Number(m.gram || 0),
+          principal,
+          rate,
+          monthlyProfit: Math.round((principal * rate) / 100),
+          status: isClosed ? "Released" : "Active",
+          profits,
+          totalProfitPaid
+        };
+
+        if (isClosed) {
+          const relPrin = Number(m.releasePrincipal != null ? m.releasePrincipal : principal);
+          const relProf = Number(m.releaseProfit || 0);
+          rec.closedDate = m.closedDate || "";
+          rec.releasePrincipal = relPrin;
+          rec.releaseProfit = relProf;
+          rec.totalProfitAll = totalProfitPaid;
+          rec.releaseTotal = Number(m.releaseTotal != null ? m.releaseTotal : (relPrin + relProf));
+          rec.grandTotalPaid = relPrin + totalProfitPaid;
+          rec.releaseMethod = normalizePayMethod(m.releaseMethod || "Cash");
+          rec.releaseNote = m.releaseNote || "";
+        }
+
+        records[key] = rec;
+      });
+
+      // 3. Current Stock / Jewellery Price Tags (In Stock)
+      (STATE.stock || []).forEach(item => {
+        if (!item || !item.code) return;
+        const key = makeVerifyKey("p", item.code);
+        records[key] = {
+          t: "p",
+          code: item.code,
+          name: (item.name && String(item.name).trim()) ? String(item.name).trim() : (item.category || "-"),
+          category: item.category || "-",
+          carat: item.carat || "22K",
+          netGram: Number(item.netGram || 0),
+          grossGram: Number(item.grossGram || item.netGram || 0),
+          status: "In Stock"
+        };
+      });
+
+      return {
+        updatedAt: Date.now(),
+        shop: {
+          shopName: s.shopName || "MATRI JEWELLERS",
+          proprietor: s.proprietor || "Sajal Karmakar",
+          address: s.address || "Kasba Puraton Bazar, Kasba, Brahmanbaria",
+          phone: s.phone || SHOP_PHONES_DEFAULT
+        },
+        records
+      };
+    }
+
+    function syncPublicVerifyToCloud(showToast = false) {
+      if (!FB_DB || !FB_AUTH || !FB_AUTH.currentUser) {
+        if (showToast) toast("⚠️ প্রথমে Firebase ক্লাউড সিঙ্ক চালু/লগইন করুন!");
+        return Promise.resolve(false);
+      }
+      const payload = buildPublicVerifyPayload();
+      return FB_DB.ref("public_verify").set(payload).then(() => {
+        if (showToast) {
+          const cnt = Object.keys(payload.records || {}).length;
+          toast(`✅ ${toBnDigits(cnt)} টি মেমো, বন্ধক ও প্রাইজ ট্যাগ অনলাইন QR ভেরিফিকেশনে আপডেট হয়েছে!`);
+        }
+        return true;
+      }).catch((err) => {
+        console.warn("Public verify sync error:", err);
+        if (showToast) toast("❌ QR ভেরিফিকেশন আপডেট ব্যর্থ! Firebase Rules চেক করুন।");
+        return false;
+      });
+    }
+
     function pushStateToCloudSilent() {
       if (!FB_DB || !FB_AUTH || !FB_AUTH.currentUser) return Promise.resolve(false);
       return FB_DB.ref(CLOUD_DB_NODE).set({
@@ -9670,6 +9893,8 @@ function printSaleMemo(id) {
         updatedBy: DEVICE_CLIENT_ID,
         state: STATE
       }).then(() => {
+        // Also keep public QR verification records live in sync (never blocks main sync)
+        syncPublicVerifyToCloud(false);
         setSyncPillUI("online", "Synced");
         return true;
       }).catch((err) => {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MATRI JEWELLERS ERP v14 (Profit &amp; Loss + Live Sync Edition) — Luxury Jewellery Management System</title>
+  <title>MATRI JEWELLERS ERP v15 (Profit &amp; Loss + Mortgage Top-Up Edition) — Luxury Jewellery Management System</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#111315" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -3950,7 +3950,7 @@
       </div>
       <div class="field" style="margin-bottom:10px;"><label>আসল টাকা (Principal ৳)</label><input type="number" id="pcPrincipal" value="50000" oninput="calcProfitTool()" /></div>
       <div class="field" style="margin-bottom:10px;"><label>মাসিক লাভের হার (%)</label><input type="number" id="pcRate" value="3.5" step="0.1" oninput="calcProfitTool()" /></div>
-      <div class="field" style="margin-bottom:12px;"><label>সময় (মাস)</label><input type="number" id="pcMonths" value="3" min="1" oninput="calcProfitTool()" /></div>
+      <div class="field" style="margin-bottom:12px;"><label>সময় (মাস)</label><input type="number" id="pcMonths" value="3" min="0.5" step="0.5" oninput="calcProfitTool()" /></div>
       <div id="pcOutput" style="padding:12px;border-radius:10px;background:var(--bg-panel);border:1px solid var(--border);font-size:13.5px;line-height:1.7;"></div>
     </div>
   </div>
@@ -4250,7 +4250,7 @@
       <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
         <div class="field">
           <label>ছাড়ানোর তারিখ (Release Date) *</label>
-          <input type="date" id="relDate" />
+          <input type="date" id="relDate" onchange="onReleaseDateChange()" />
         </div>
         <div class="field">
           <label>পেমেন্ট মাধ্যম *</label>
@@ -4279,6 +4279,49 @@
       <div style="display:flex;gap:10px;justify-content:flex-end;">
         <button type="button" class="btn" onclick="closeModal('releaseMortgageModal')">বাতিল</button>
         <button type="button" class="btn btn-gold" style="padding:10px 18px;" onclick="submitReleaseMortgage()">✅ আসল ও লাভ বুঝে নিয়ে রিলিজ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MORTGAGE TOP-UP MODAL (একই রসিদে অতিরিক্ত টাকা বাড়ানো) -->
+  <div class="modal-backdrop" id="topUpMortgageModal">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-head">
+        <h3>➕ বন্ধকে অতিরিক্ত টাকা বাড়ানো (Loan Top-Up)</h3>
+        <button type="button" class="btn btn-sm btn-red" onclick="closeModal('topUpMortgageModal')">✕ বন্ধ</button>
+      </div>
+      <input type="hidden" id="tuMortgageId" />
+
+      <div id="tuMortgageInfo" style="background:var(--bg-panel);border:1px solid var(--border);border-radius:11px;padding:11px 13px;margin-bottom:12px;font-size:12.8px;line-height:1.65;"></div>
+
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div class="field">
+          <label>টাকা বাড়ানোর তারিখ *</label>
+          <input type="date" id="tuDate" />
+        </div>
+        <div class="field">
+          <label>টাকা প্রদানের মাধ্যম *</label>
+          <select id="tuMethod">
+            <option value="Cash">💵 নগদ (Cash)</option>
+            <option value="Bank">🏦 ব্যাংক (Bank)</option>
+            <option value="bKash">📱 বিকাশ (bKash)</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column:1 / -1;">
+          <label>অতিরিক্ত প্রদত্ত টাকা (Top-Up Amount ৳) *</label>
+          <input type="number" id="tuAmount" min="1" placeholder="যেমন: 20000" oninput="updateTopUpPreview()" style="font-weight:800;font-size:16px;color:var(--gold-light);" />
+        </div>
+        <div class="field" style="grid-column:1 / -1;">
+          <label>মন্তব্য / বিবরণ (ঐচ্ছিক)</label>
+          <input type="text" id="tuNote" placeholder="যেমন: একই রসিদে অতিরিক্ত টাকা নেওয়া হলো" />
+        </div>
+      </div>
+
+      <div class="pos-summary-box" id="tuLiveSummary" style="margin-bottom:14px;"></div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn" onclick="closeModal('topUpMortgageModal')">বাতিল</button>
+        <button type="button" class="btn btn-gold" style="padding:10px 18px;" onclick="submitMortgageTopUp()">💾 অতিরিক্ত টাকা যোগ করুন</button>
       </div>
     </div>
   </div>
@@ -4659,6 +4702,15 @@
               if (typeof item.tagPrinted === "undefined") item.tagPrinted = true;
             });
           }
+          if (Array.isArray(STATE.mortgages)) {
+            STATE.mortgages.forEach(m => {
+              if (!Array.isArray(m.topUps)) m.topUps = m.topUps && typeof m.topUps === "object" ? Object.values(m.topUps) : [];
+              if (m.initialPrincipal == null) {
+                const topSum = m.topUps.reduce((a, b) => a + Number(b.amount || 0), 0);
+                m.initialPrincipal = Math.max(0, Number(m.principal || 0) - topSum);
+              }
+            });
+          }
         }
       } catch (err) {
         STATE = createDefaultState();
@@ -4949,11 +5001,73 @@
       sel.value = curVal;
     }
 
-    function calcMortgageMonthsElapsed(m) {
-      const start = new Date(m.date + "T00:00:00");
-      const now = new Date();
-      const days = Math.max(0, Math.floor((now - start) / 86400000));
-      return Math.max(1, Math.ceil(days / 30));
+    function calcCalendarMonthsAndDays(startISO, endISO) {
+      const sStr = String(startISO || getTodayISO()).slice(0, 10);
+      const eStr = String(endISO || getTodayISO()).slice(0, 10);
+      const sp = sStr.split("-").map(Number);
+      const ep = eStr.split("-").map(Number);
+      if (sp.length !== 3 || ep.length !== 3 || !sp[0] || !ep[0]) {
+        return { fullMonths: 0, extraDays: 0, totalDays: 0 };
+      }
+      const [sy, sm, sd] = sp;
+      const [ey, em, ed] = ep;
+      const startDate = new Date(sy, sm - 1, sd);
+      const endDate = new Date(ey, em - 1, ed);
+      const totalDays = Math.max(0, Math.round((endDate - startDate) / 86400000));
+      if (totalDays === 0) return { fullMonths: 0, extraDays: 0, totalDays: 0 };
+
+      function addCalMonths(y, m, d, addM) {
+        const target = new Date(y, (m - 1) + addM, 1);
+        const maxD = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+        return new Date(target.getFullYear(), target.getMonth(), Math.min(d, maxD));
+      }
+
+      let fullMonths = (ey - sy) * 12 + (em - sm);
+      let anchor = addCalMonths(sy, sm, sd, fullMonths);
+      if (anchor > endDate) {
+        fullMonths = Math.max(0, fullMonths - 1);
+        anchor = addCalMonths(sy, sm, sd, fullMonths);
+      }
+      const extraDays = Math.max(0, Math.round((endDate - anchor) / 86400000));
+      return { fullMonths, extraDays, totalDays };
+    }
+
+    function calcMortgageDurationDetails(m, asOfISO) {
+      const endISO = asOfISO || getTodayISO();
+      const { fullMonths, extraDays, totalDays } = calcCalendarMonthsAndDays(m && m.date, endISO);
+      let billableMonths = 1;
+      let ruleNote = "১ম মাস (ন্যূনতম ১ মাস)";
+
+      if (fullMonths < 1) {
+        billableMonths = 1;
+        ruleNote = totalDays <= 0
+          ? "১ম দিন (ন্যূনতম ১ মাস)"
+          : `${toBnDigits(totalDays)} দিন → ন্যূনতম ১ মাস`;
+      } else if (extraDays <= 4) {
+        billableMonths = fullMonths;
+        ruleNote = extraDays === 0
+          ? `পূর্ণ ${toBnDigits(fullMonths)} মাস`
+          : `${toBnDigits(fullMonths)} মাস ${toBnDigits(extraDays)} দিন (৪ দিন পর্যন্ত ছাড় → ${toBnDigits(fullMonths)} মাস)`;
+      } else if (extraDays <= 14) {
+        billableMonths = fullMonths + 0.5;
+        ruleNote = `${toBnDigits(fullMonths)} মাস ${toBnDigits(extraDays)} দিন (১৫ দিনের লাভ যুক্ত → ${toBnDigits(fullMonths)} মাস ১৫ দিন)`;
+      } else {
+        billableMonths = fullMonths + 1;
+        ruleNote = `${toBnDigits(fullMonths)} মাস ${toBnDigits(extraDays)} দিন (১৫+ দিন → পূর্ণ ${toBnDigits(fullMonths + 1)} মাস)`;
+      }
+
+      const actualText = fullMonths > 0
+        ? (extraDays > 0 ? `${toBnDigits(fullMonths)} মাস ${toBnDigits(extraDays)} দিন` : `${toBnDigits(fullMonths)} মাস`)
+        : `${toBnDigits(Math.max(1, totalDays))} দিন`;
+      const billableText = Number.isInteger(billableMonths)
+        ? `${toBnDigits(billableMonths)} মাস`
+        : `${toBnDigits(Math.floor(billableMonths))} মাস ১৫ দিন`;
+
+      return { fullMonths, extraDays, totalDays, billableMonths, actualText, billableText, ruleNote };
+    }
+
+    function calcMortgageMonthsElapsed(m, asOfISO) {
+      return calcMortgageDurationDetails(m, asOfISO).billableMonths;
     }
 
 
@@ -7229,12 +7343,20 @@ function printSaleMemo(id) {
     }
 
     function openMortgageReview(id) {
-      const m = STATE.mortgages.find(x => x.id === id);
+      const m = STATE.mortgages.find(x => String(x.id) === String(id));
       if (!m) return;
       const varp = gramToVarpObj(m.gram);
       const totalProfit = (m.profits || []).reduce((a, b) => a + Number(b.amount || 0), 0);
       const monthlyProfitAmt = Math.round((Number(m.principal || 0) * Number(m.rate || 0)) / 100);
-      const durationMonths = Number(m.months || 6);
+      const topUps = Array.isArray(m.topUps) ? m.topUps : [];
+      const topUpSum = topUps.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const initPrin = m.initialPrincipal != null ? Number(m.initialPrincipal) : Math.max(0, Number(m.principal || 0) - topUpSum);
+      const isAdmin = CURRENT_ROLE === "admin";
+      const durAsOf = m.status === "Closed" ? (m.closedDate || getTodayISO()) : getTodayISO();
+      const dur = calcMortgageDurationDetails(m, durAsOf);
+      const estTotalProfit = Math.round(((Number(m.principal || 0) * Number(m.rate || 0)) / 100) * dur.billableMonths);
+      const estDueProfit = Math.max(0, estTotalProfit - totalProfit);
+
       const photoHtml = m.photo
         ? `<img src="${m.photo}" alt="Customer Photo" style="width:110px;height:126px;object-fit:cover;border-radius:10px;border:2px solid var(--gold);background:#FFF;"/>`
         : `<div style="width:110px;height:126px;border-radius:10px;border:1.5px dashed var(--border);background:var(--bg-panel);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:11px;text-align:center;padding:6px;">📷<br>কোনো ছবি<br>সংযুক্ত নেই</div>`;
@@ -7248,6 +7370,27 @@ function printSaleMemo(id) {
           </tr>`).join("")
         : `<tr><td colspan="4" style="text-align:center;color:var(--muted);">এখনো কোনো লাভ আদায় এন্ট্রি হয়নি।</td></tr>`;
 
+      let runningPrin = initPrin;
+      const principalHistoryRows = [
+        `<tr>
+          <td>${toBnDigits(1)}</td>
+          <td>${fmtDate(m.date)}</td>
+          <td><strong>প্রথম বন্ধক প্রদান</strong></td>
+          <td style="text-align:right;font-weight:700;">${fmtMoney(initPrin)}</td>
+          <td style="text-align:right;font-weight:800;color:var(--gold-light);">${fmtMoney(runningPrin)}</td>
+        </tr>`,
+        ...topUps.map((tu, idx) => {
+          runningPrin += Number(tu.amount || 0);
+          return `<tr>
+            <td>${toBnDigits(idx + 2)}</td>
+            <td>${fmtDate(tu.date)}</td>
+            <td><span class="badge badge-gold">➕ অতিরিক্ত টাকা</span> ${esc(tu.note || "একই রসিদে বাড়ানো")}${tu.method ? ` <small style="color:var(--muted);">(${esc(normalizePayMethod(tu.method))})</small>` : ""}</td>
+            <td style="text-align:right;font-weight:700;color:var(--amber);">+ ${fmtMoney(tu.amount)}</td>
+            <td style="text-align:right;font-weight:800;color:var(--gold-light);">${fmtMoney(tu.newPrincipal != null ? tu.newPrincipal : runningPrin)}</td>
+          </tr>`;
+        })
+      ].join("");
+
       document.getElementById("reviewModalTitle").textContent = `👁️ বন্ধকের সম্পূর্ণ বিবরণ — ${m.receiptNo}`;
       document.getElementById("reviewModalBody").innerHTML = `
         <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--bg-panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;">
@@ -7256,6 +7399,7 @@ function printSaleMemo(id) {
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
               <h3 style="font-size:18px;color:var(--gold-light);margin:0;">${esc(m.custName)}</h3>
               <span class="badge ${m.status === "Active" ? "badge-blue" : "badge-green"}">${m.status === "Active" ? "সক্রিয় (Active)" : "পরিশোধিত (Closed)"}</span>
+              ${isAdmin && topUps.length ? `<span class="badge badge-gold">🔒 +${toBnDigits(topUps.length)} বার বাড়ানো</span>` : ""}
             </div>
             <div style="font-size:13px;color:var(--text);line-height:1.7;">
               <div><strong>📞 মোবাইল:</strong> ${esc(m.custPhone || "-")}</div>
@@ -7268,22 +7412,52 @@ function printSaleMemo(id) {
         <div class="review-grid">
           <div class="review-item"><div class="rl">বন্ধকী গহনা ও ক্যারেট</div><div class="rv">${esc(m.item)} (${esc(m.carat)})</div></div>
           <div class="review-item"><div class="rl">মোট ওজন (ভরি ও গ্রাম)</div><div class="rv" style="color:var(--gold-light);">${varp.fullBn} (${Number(m.gram).toFixed(3)} গ্রাম)</div></div>
-          <div class="review-item"><div class="rl">আসল ঋণের পরিমাণ</div><div class="rv">${fmtMoney(m.principal)}</div></div>
-          <div class="review-item"><div class="rl">মাসিক লাভের হার ও মোট আদায়</div><div class="rv">${m.rate}% প্রতি মাসে • <span style="color:var(--green);">আদায়: ${fmtMoney(totalProfit)}</span></div></div>
-          <div class="review-item"><div class="rl">জমার তারিখ</div><div class="rv">${fmtDate(m.date)}</div></div>
+          <div class="review-item">
+            <div class="rl">মোট আসল ঋণের পরিমাণ</div>
+            <div class="rv" style="color:var(--gold-light);">${fmtMoney(m.principal)}</div>
+            ${isAdmin && topUps.length ? `<div style="font-size:11px;color:var(--muted);margin-top:2px;">🔒 প্রথমে: ${fmtMoney(initPrin)} + অতিরিক্ত: ${fmtMoney(topUpSum)}</div>` : ""}
+          </div>
+          <div class="review-item">
+            <div class="rl">মাসিক লাভের হার ও মোট আদায়</div>
+            <div class="rv">${m.rate}% প্রতি মাসে (${fmtMoney(monthlyProfitAmt)}/মাস) • <span style="color:var(--green);">আদায়: ${fmtMoney(totalProfit)}</span></div>
+          </div>
+          <div class="review-item"><div class="rl">জমার তারিখ (লাভ শুরুর তারিখ)</div><div class="rv">${fmtDate(m.date)}</div></div>
           <div class="review-item"><div class="rl">মেয়াদ শেষ তারিখ</div><div class="rv">${fmtDate(m.dueDate)} (${toBnDigits(m.months || 6)} মাস)</div></div>
         </div>
+
+        ${m.status === "Active" ? `
+        <div style="background:rgba(198,164,92,0.12);border:1.5px solid rgba(198,164,92,0.45);border-radius:11px;padding:11px 13px;margin-bottom:14px;font-size:12.8px;line-height:1.65;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px;">
+            <strong style="color:var(--gold-light);">⏱️ আজকের দিন পর্যন্ত লাভের হিসাব (${fmtDate(m.date)} → ${fmtDate(durAsOf)})</strong>
+            ${isAdmin ? `<button type="button" class="btn btn-sm btn-gold" onclick="openTopUpMortgageModal(${m.id})">➕ টাকা বাড়ানো (Top-Up)</button>` : ""}
+          </div>
+          <div>অতিবাহিত সময়: <strong>${dur.ruleNote}</strong></div>
+          <div>মোট আসল <strong>${fmtMoney(m.principal)}</strong>-এর ওপর আনুমানিক মোট লাভ (${dur.billableText}): <strong>${fmtMoney(estTotalProfit)}</strong> • আদায়: <strong style="color:var(--green);">${fmtMoney(totalProfit)}</strong> • বকেয়া লাভ: <strong style="color:var(--amber);font-size:14px;">${fmtMoney(estDueProfit)}</strong></div>
+        </div>` : ""}
+
         ${m.status === "Closed" ? (() => {
           const sp = getMortgageSettledPrincipal(m);
           const gt = sp + totalProfit;
           return `<div style="background:rgba(34,197,94,0.12);border:1.5px solid rgba(34,197,94,0.45);border-radius:11px;padding:11px 13px;margin-bottom:14px;font-size:13px;line-height:1.65;">
             <div style="font-weight:800;color:#4ADE80;margin-bottom:4px;">✅ বন্ধক ছাড়ানোর চূড়ান্ত হিসাব (Release Settlement)</div>
-            <div>ছাড়ানোর তারিখ: <strong>${fmtDate(m.closedDate || m.date)}</strong> ${m.releaseMethod ? `• মাধ্যম: <strong>${esc(normalizePayMethod(m.releaseMethod))}</strong>` : ""}</div>
+            <div>ছাড়ানোর তারিখ: <strong>${fmtDate(m.closedDate || m.date)}</strong> (${dur.ruleNote}) ${m.releaseMethod ? `• মাধ্যম: <strong>${esc(normalizePayMethod(m.releaseMethod))}</strong>` : ""}</div>
             <div>আসল ফেরত: <strong>${fmtMoney(sp)}</strong> + মোট লাভ আদায়: <strong style="color:#4ADE80;">${fmtMoney(totalProfit)}</strong> = <strong style="color:var(--gold-light);font-size:15px;">সর্বমোট পরিশোধ: ${fmtMoney(gt)}</strong></div>
             ${m.releaseProfit != null ? `<div style="font-size:12px;color:var(--muted);">রিলিজের সময় আদায়: আসল ${fmtMoney(sp)} + রিলিজ লাভ ${fmtMoney(m.releaseProfit)} = মোট ${fmtMoney(sp + Number(m.releaseProfit || 0))}</div>` : ""}
             ${m.releaseNote ? `<div style="font-size:12px;color:var(--text);">মন্তব্য: ${esc(m.releaseNote)}</div>` : ""}
           </div>`;
         })() : ""}
+
+        ${isAdmin ? `<div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:7px;">
+            <div style="font-weight:800;color:var(--gold-light);font-size:13.5px;">🔒 আসল লেনদেনের ইতিহাস (শুধু অ্যাডমিন — রসিদ বা QR-এ দেখাবে না)</div>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width:0;">
+              <thead><tr><th>নং</th><th>তারিখ</th><th>বিবরণ</th><th style="text-align:right;">পরিমাণ</th><th style="text-align:right;">মোট আসল</th></tr></thead>
+              <tbody>${principalHistoryRows}</tbody>
+            </table>
+          </div>
+        </div>` : ""}
 
         <div style="margin-bottom:14px;">
           <div style="font-weight:800;color:var(--gold-light);margin-bottom:7px;font-size:13.5px;">💰 লাভ আদায়ের ইতিহাস (Interest Payment History)</div>
@@ -7296,9 +7470,12 @@ function printSaleMemo(id) {
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-          <button type="button" class="btn btn-wa" onclick="sendMortgageWhatsApp(${m.id})">💬 WhatsApp রিমাইন্ডার</button>
-          <button type="button" class="btn btn-gold" onclick="closeModal('reviewModal');printMortgageReceipt(${m.id})">🖨️ রসিদ দেখুন</button>
-          <button type="button" class="btn" onclick="closeModal('reviewModal');printEnvelopeSticker(${m.id})">✉️ খামের স্টিকার</button>
+          ${m.status === "Active" ? `${isAdmin ? `<button type="button" class="btn btn-gold" onclick="openTopUpMortgageModal(${m.id})">➕ টাকা বাড়ানো</button>` : ""}
+          <button type="button" class="btn btn-green" onclick="closeModal('reviewModal');openProfitEntryModal(${m.id})">💰 লাভ জমা</button>
+          <button type="button" class="btn btn-blue" onclick="closeModal('reviewModal');releaseMortgage(${m.id})">✅ রিলিজ</button>` : ""}
+          <button type="button" class="btn btn-wa" onclick="sendMortgageWhatsApp(${m.id})">💬 WhatsApp</button>
+          <button type="button" class="btn" onclick="closeModal('reviewModal');printMortgageReceipt(${m.id})">🖨️ রসিদ</button>
+          <button type="button" class="btn" onclick="closeModal('reviewModal');printEnvelopeSticker(${m.id})">✉️ খাম</button>
         </div>
       `;
       openModal("reviewModal");
@@ -8371,12 +8548,14 @@ function printSaleMemo(id) {
         item,
         carat,
         gram,
+        initialPrincipal: principal,
         principal,
         rate,
         months,
         status: "Active",
         photo: CAPTURED_MORTGAGE_PHOTO || "",
-        profits: []
+        profits: [],
+        topUps: []
       };
 
       STATE.mortgages.push(rec);
@@ -8405,21 +8584,128 @@ function printSaleMemo(id) {
       return (m && m.releasePrincipal != null) ? Number(m.releasePrincipal) : Number((m && m.principal) || 0);
     }
 
-    function releaseMortgage(id) {
+    function openTopUpMortgageModal(id) {
+      if (CURRENT_ROLE !== "admin") { toast("⛔ শুধুমাত্র Admin অতিরিক্ত টাকা বাড়াতে পারবেন!"); return; }
+      const m = STATE.mortgages.find(x => String(x.id) === String(id));
+      if (!m || m.status === "Closed") {
+        toast("⚠️ শুধুমাত্র চলমান (Active) বন্ধকে অতিরিক্ত টাকা বাড়ানো যাবে!");
+        return;
+      }
+      document.getElementById("tuMortgageId").value = m.id;
+      document.getElementById("tuDate").value = getTodayISO();
+      document.getElementById("tuMethod").value = "Cash";
+      document.getElementById("tuAmount").value = "";
+      document.getElementById("tuNote").value = "";
+
+      const varp = gramToVarpObj(m.gram);
+      const topUps = Array.isArray(m.topUps) ? m.topUps : [];
+      document.getElementById("tuMortgageInfo").innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+          <strong style="color:var(--gold-light);font-size:14px;">${esc(m.receiptNo)} • ${esc(m.custName)}</strong>
+          <span class="badge badge-blue">লকার ${esc(m.lockerNo)}</span>
+        </div>
+        <div>গহনা: <strong>${esc(m.item)} (${esc(m.carat)})</strong> • ওজন: ${varp.str} (${Number(m.gram).toFixed(3)} গ্রাম)</div>
+        <div>জমার প্রথম তারিখ: <strong>${fmtDate(m.date)}</strong> • বর্তমান আসল: <strong style="color:var(--gold-light);">${fmtMoney(m.principal)}</strong> • হার: <strong>${m.rate}%/মাস</strong>${topUps.length ? ` • আগে বাড়ানো: ${toBnDigits(topUps.length)} বার` : ""}</div>
+      `;
+      updateTopUpPreview();
+      openModal("topUpMortgageModal");
+      setTimeout(() => { document.getElementById("tuAmount")?.focus(); }, 80);
+    }
+
+    function updateTopUpPreview() {
+      const id = document.getElementById("tuMortgageId")?.value;
+      const m = STATE.mortgages.find(x => String(x.id) === String(id));
+      const box = document.getElementById("tuLiveSummary");
+      if (!m || !box) return;
+      const curPrin = Number(m.principal || 0);
+      const addAmt = Math.max(0, Math.round(Number(document.getElementById("tuAmount")?.value || 0)));
+      const newPrin = curPrin + addAmt;
+      const newMonthlyProfit = Math.round((newPrin * Number(m.rate || 0)) / 100);
+      const dur = calcMortgageDurationDetails(m, getTodayISO());
+      const estTotalProfit = Math.round(((newPrin * Number(m.rate || 0)) / 100) * dur.billableMonths);
+
+      box.innerHTML = `
+        <div class="pos-summary-line"><span>আগের মোট আসল:</span><strong>${fmtMoney(curPrin)}</strong></div>
+        <div class="pos-summary-line" style="color:var(--amber);"><span>নতুন অতিরিক্ত প্রদান (+):</span><strong>+ ${fmtMoney(addAmt)}</strong></div>
+        <div class="pos-summary-grand"><span>নতুন মোট আসল (=):</span><span>${fmtMoney(newPrin)}</span></div>
+        <div class="pos-summary-line" style="margin-top:6px;font-size:12.2px;color:var(--green);"><span>নতুন মাসিক লাভ (${m.rate}%):</span><strong>${fmtMoney(newMonthlyProfit)} / মাস</strong></div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">
+          ℹ️ নিয়ম: মোট <strong>${fmtMoney(newPrin)}</strong>-এর লাভ প্রথম তারিখ (<strong>${fmtDate(m.date)}</strong>) থেকে ধরা হবে (আজ পর্যন্ত ${dur.billableText} = আনুমানিক মোট লাভ ${fmtMoney(estTotalProfit)})।
+        </div>
+      `;
+    }
+
+    function submitMortgageTopUp() {
+      if (CURRENT_ROLE !== "admin") { toast("⛔ শুধুমাত্র Admin অতিরিক্ত টাকা বাড়াতে পারবেন!"); return; }
+      const id = document.getElementById("tuMortgageId")?.value;
       const m = STATE.mortgages.find(x => String(x.id) === String(id));
       if (!m || m.status === "Closed") return;
+
+      const tuDate = document.getElementById("tuDate")?.value || getTodayISO();
+      const tuMethod = document.getElementById("tuMethod")?.value || "Cash";
+      const addAmt = Math.round(Number(document.getElementById("tuAmount")?.value || 0));
+      const tuNote = (document.getElementById("tuNote")?.value || "").trim();
+
+      if (addAmt <= 0) {
+        toast("অনুগ্রহ করে অতিরিক্ত টাকার সঠিক পরিমাণ দিন!");
+        return;
+      }
+
+      if (!Array.isArray(m.topUps)) m.topUps = [];
+      if (m.initialPrincipal == null) {
+        const prevTopSum = m.topUps.reduce((a, b) => a + Number(b.amount || 0), 0);
+        m.initialPrincipal = Math.max(0, Number(m.principal || 0) - prevTopSum);
+      }
+
+      const prevPrincipal = Number(m.principal || 0);
+      const newPrincipal = prevPrincipal + addAmt;
+      m.principal = newPrincipal;
+      m.topUps.push({
+        id: Date.now(),
+        date: tuDate,
+        amount: addAmt,
+        method: tuMethod,
+        note: tuNote || "একই রসিদে অতিরিক্ত টাকা প্রদান",
+        prevPrincipal,
+        newPrincipal
+      });
+
+      STATE.cashbook.push({
+        id: Date.now() + 1,
+        date: tuDate,
+        refNo: m.receiptNo,
+        type: "Expense",
+        category: "Gold Loan",
+        customer: m.custName,
+        method: tuMethod,
+        amount: addAmt,
+        desc: `বন্ধকে অতিরিক্ত টাকা প্রদান (${m.receiptNo}) • মোট আসল: ${fmtMoney(newPrincipal)}${tuNote ? " • " + tuNote : ""}`
+      });
+
+      saveState();
+      closeModal("topUpMortgageModal");
+      populateYearFilter();
+      populateMortgageYearFilter();
+      renderAll();
+      toast(`✅ ${m.receiptNo}-এ অতিরিক্ত ${fmtMoney(addAmt)} যুক্ত হয়েছে! নতুন মোট আসল: ${fmtMoney(newPrincipal)}`);
+
+      const revModal = document.getElementById("reviewModal");
+      if (revModal && revModal.classList.contains("open")) {
+        openMortgageReview(m.id);
+      }
+    }
+
+    function refreshReleaseModalSuggestedProfit(m, asOfDate) {
       const prevProfit = (m.profits || []).reduce((a, b) => a + Number(b.amount || 0), 0);
-      const elapsedMonths = calcMortgageMonthsElapsed(m);
-      const estTotalProfit = Math.round(((Number(m.principal || 0) * Number(m.rate || 0)) / 100) * elapsedMonths);
+      const dur = calcMortgageDurationDetails(m, asOfDate);
+      const estTotalProfit = Math.round(((Number(m.principal || 0) * Number(m.rate || 0)) / 100) * dur.billableMonths);
       const suggestedDueProfit = Math.max(0, estTotalProfit - prevProfit);
+      const topUps = Array.isArray(m.topUps) ? m.topUps : [];
+      const initPrin = m.initialPrincipal != null
+        ? Number(m.initialPrincipal)
+        : Math.max(0, Number(m.principal || 0) - topUps.reduce((a, b) => a + Number(b.amount || 0), 0));
 
-      document.getElementById("relMortgageId").value = m.id;
-      document.getElementById("relDate").value = getTodayISO();
-      document.getElementById("relMethod").value = "Cash";
-      document.getElementById("relPrincipal").value = Math.round(Number(m.principal || 0));
       document.getElementById("relProfit").value = suggestedDueProfit;
-      document.getElementById("relNote").value = "";
-
       const varp = gramToVarpObj(m.gram);
       document.getElementById("relMortgageInfo").innerHTML = `
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
@@ -8427,10 +8713,33 @@ function printSaleMemo(id) {
           <span class="badge badge-blue">লকার ${esc(m.lockerNo)}</span>
         </div>
         <div>গহনা: <strong>${esc(m.item)} (${esc(m.carat)})</strong> • ওজন: ${varp.str} (${Number(m.gram).toFixed(3)} গ্রাম)</div>
-        <div>মূল আসল: <strong>${fmtMoney(m.principal)}</strong> • মাসিক হার: <strong>${m.rate}%</strong> • জমার তারিখ: ${fmtDate(m.date)} (${toBnDigits(elapsedMonths)} মাস)</div>
-        <div style="color:var(--green);font-weight:700;">আগে আদায়কৃত লাভ: ${fmtMoney(prevProfit)} | আনুমানিক বকেয়া লাভ: ${fmtMoney(suggestedDueProfit)}</div>
+        <div>মোট আসল: <strong>${fmtMoney(m.principal)}</strong>${CURRENT_ROLE === "admin" && topUps.length ? ` <small style="color:var(--muted);">(🔒 প্রথমে ${fmtMoney(initPrin)} + বাড়ানো ${toBnDigits(topUps.length)} বার)</small>` : ""} • হার: <strong>${m.rate}%/মাস</strong></div>
+        <div>জমার তারিখ: <strong>${fmtDate(m.date)}</strong> → ছাড়ানো: <strong>${fmtDate(asOfDate)}</strong> • <strong style="color:var(--gold-light);">${dur.ruleNote}</strong></div>
+        <div style="color:var(--green);font-weight:700;">মোট আনুমানিক লাভ (${dur.billableText}): ${fmtMoney(estTotalProfit)} | আগে আদায়: ${fmtMoney(prevProfit)} | বকেয়া লাভ: ${fmtMoney(suggestedDueProfit)}</div>
       `;
       updateReleaseCalcPreview();
+    }
+
+    function onReleaseDateChange() {
+      const id = document.getElementById("relMortgageId")?.value;
+      const m = STATE.mortgages.find(x => String(x.id) === String(id));
+      if (!m) return;
+      const dt = document.getElementById("relDate")?.value || getTodayISO();
+      refreshReleaseModalSuggestedProfit(m, dt);
+    }
+
+    function releaseMortgage(id) {
+      const m = STATE.mortgages.find(x => String(x.id) === String(id));
+      if (!m || m.status === "Closed") return;
+      const today = getTodayISO();
+
+      document.getElementById("relMortgageId").value = m.id;
+      document.getElementById("relDate").value = today;
+      document.getElementById("relMethod").value = "Cash";
+      document.getElementById("relPrincipal").value = Math.round(Number(m.principal || 0));
+      document.getElementById("relNote").value = "";
+
+      refreshReleaseModalSuggestedProfit(m, today);
       openModal("releaseMortgageModal");
     }
 
@@ -8621,9 +8930,17 @@ function printSaleMemo(id) {
         return true;
       };
 
-      // Period summary across BOTH kept (বন্ধক রাখা) and released (ছাড়ানো) for selected date/month/year
+      // Period summary across BOTH kept (বন্ধক রাখা + বাড়ানো) and released (ছাড়ানো) for selected date/month/year
       const periodKept = STATE.mortgages.filter(m => matchPeriod(m.date));
-      const periodKeptPrincipal = periodKept.reduce((a, m) => a + Number(m.principal || 0), 0);
+      const periodKeptPrincipal = STATE.mortgages.reduce((sum, m) => {
+        const topUps = Array.isArray(m.topUps) ? m.topUps : [];
+        const initP = m.initialPrincipal != null
+          ? Number(m.initialPrincipal)
+          : Math.max(0, Number(m.principal || 0) - topUps.reduce((a, b) => a + Number(b.amount || 0), 0));
+        let add = matchPeriod(m.date) ? initP : 0;
+        topUps.forEach(tu => { if (matchPeriod(tu.date)) add += Number(tu.amount || 0); });
+        return sum + add;
+      }, 0);
       const periodReleased = STATE.mortgages.filter(m => m.status === "Closed" && matchPeriod(m.closedDate || m.date));
       const periodRelPrincipal = periodReleased.reduce((a, m) => a + getMortgageSettledPrincipal(m), 0);
       const periodRelProfit = periodReleased.reduce((a, m) => a + (m.profits || []).reduce((x, y) => x + Number(y.amount || 0), 0), 0);
@@ -8716,7 +9033,7 @@ function printSaleMemo(id) {
                   </div>
                 </td>
                 <td>${esc(m.item)} (${esc(m.carat)})<br><small style="color:var(--gold);">${gramToVarpObj(m.gram).str} (${Number(m.gram).toFixed(3)}g)</small></td>
-                <td class="priv"><strong>${fmtMoney(m.principal)}</strong><br><small style="color:var(--muted);">${m.rate}% / মাস</small></td>
+                <td class="priv"><strong>${fmtMoney(m.principal)}</strong>${isAdmin && m.topUps && m.topUps.length ? ` <span class="badge badge-gold" style="font-size:9.5px;padding:1px 5px;">🔒 +${toBnDigits(m.topUps.length)} বাড়ানো</span>` : ""}<br><small style="color:var(--muted);">${m.rate}% / মাস</small></td>
                 <td class="priv" style="color:var(--green);font-weight:700;">${fmtMoney(totalProfit)}</td>
                 <td>
                   <span class="badge ${m.status === "Active" ? "badge-blue" : "badge-green"}">${m.status === "Active" ? "Active" : "Released"}</span>
@@ -8727,7 +9044,8 @@ function printSaleMemo(id) {
                   <button class="btn btn-sm btn-gold" onclick="printMortgageReceipt(${m.id})" title="রসিদ প্রিন্ট">🖨️ রসিদ</button>
                   <button class="btn btn-sm" onclick="printEnvelopeSticker(${m.id})" title="খামের স্টিকার">✉️ খাম</button>
                   <button class="btn btn-sm btn-wa" onclick="sendMortgageWhatsApp(${m.id})" title="WhatsApp রিমাইন্ডার">💬 WA</button>
-                  ${m.status === "Active" ? `<button class="btn btn-sm btn-green" onclick="openProfitEntryModal(${m.id})" title="লাভ জমা">💰 লাভ</button>
+                  ${m.status === "Active" ? `${isAdmin ? `<button class="btn btn-sm btn-gold" onclick="openTopUpMortgageModal(${m.id})" title="একই রসিদে টাকা বাড়ানো">➕ বাড়ানো</button>` : ""}
+                  <button class="btn btn-sm btn-green" onclick="openProfitEntryModal(${m.id})" title="লাভ জমা">💰 লাভ</button>
                   <button class="btn btn-sm" onclick="releaseMortgage(${m.id})" title="রিলিজ">✅ রিলিজ</button>` : ""}
                   ${isAdmin ? `<button class="btn btn-sm btn-red" onclick="deleteMortgage(${m.id})" title="মুছুন">🗑️ মুছুন</button>` : ""}
                 </td>
@@ -10429,6 +10747,11 @@ function printSaleMemo(id) {
       });
       merged.mortgages.forEach(m => {
         if (!Array.isArray(m.profits)) m.profits = m.profits && typeof m.profits === "object" ? Object.values(m.profits) : [];
+        if (!Array.isArray(m.topUps)) m.topUps = m.topUps && typeof m.topUps === "object" ? Object.values(m.topUps) : [];
+        if (m.initialPrincipal == null) {
+          const topSum = m.topUps.reduce((a, b) => a + Number(b.amount || 0), 0);
+          m.initialPrincipal = Math.max(0, Number(m.principal || 0) - topSum);
+        }
       });
       return merged;
     }

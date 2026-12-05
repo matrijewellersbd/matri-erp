@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MATRI JEWELLERS ERP v13 (Excel + Live Sync Edition) — Luxury Jewellery Management System</title>
+  <title>MATRI JEWELLERS ERP v14 (Profit &amp; Loss + Live Sync Edition) — Luxury Jewellery Management System</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#111315" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -2378,6 +2378,7 @@
         <div class="role-badge-box" id="roleBadgeBox">👑 Admin (পূর্ণ এক্সেস)</div>
         <button type="button" class="nav-btn active" data-page="dashboard" onclick="navigateTo('dashboard')"><span class="ico">📊</span><span>ড্যাশবোর্ড</span></button>
         <button type="button" class="nav-btn admin-only" data-page="daily" onclick="navigateTo('daily')"><span class="ico">📅</span><span>দৈনিক ও মাসিক হিসাব</span></button>
+        <button type="button" class="nav-btn admin-only" data-page="pnl" onclick="openProfitLossTab()"><span class="ico">📈</span><span>লাভ-ক্ষতি (Profit &amp; Loss)</span></button>
         <button type="button" class="nav-btn" data-page="sales" onclick="navigateTo('sales')"><span class="ico">🧾</span><span>নতুন বিক্রি ও মেমো</span></button>
         <button type="button" class="nav-btn" data-page="returns" onclick="navigateTo('returns')"><span class="ico">🔄</span><span>সেলস রিটার্ন ও বদল</span></button>
         <button type="button" class="nav-btn" data-page="stock" onclick="navigateTo('stock')"><span class="ico">💍</span><span>স্টক ও বারকোড</span></button>
@@ -2454,6 +2455,20 @@
                 <div class="kpi-top"><span class="kpi-label">Today's Net Income (আজকের নিট আয়)</span><span class="kpi-ico">📈</span></div>
                 <div class="kpi-val priv" id="kpiTodayNet">0 ৳</div>
                 <div class="kpi-sub priv" id="kpiTodayNetSub">আজকের আয় − আজকের ক্রয়/ব্যয় • বিস্তারিত ›</div>
+              </div>
+            </div>
+
+            <!-- 1A. Admin Net Profit Highlight Cards (Daily & Monthly) -->
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="kpi-card green kpi-clickable" onclick="openProfitLossTab('date', getTodayISO())" title="আজকের বিস্তারিত নিট লাভ দেখতে ক্লিক করুন" style="background:linear-gradient(135deg, rgba(34,197,94,0.14), var(--bg-card));border-color:rgba(34,197,94,0.45);">
+                <div class="kpi-top"><span class="kpi-label" style="color:var(--gold-light);font-weight:800;">📈 আজকের নিট লাভ (Today's Net Profit)</span><span class="kpi-ico">💹</span></div>
+                <div class="kpi-val priv" id="dashTodayNetProfit" style="color:var(--green);">0 ৳</div>
+                <div class="kpi-sub priv" id="dashTodayNetProfitSub">সোনার লাভ + মজুরি + বন্ধক লাভ − ছাড় ও খরচ • বিস্তারিত ›</div>
+              </div>
+              <div class="kpi-card kpi-clickable" onclick="openProfitLossTab('month', getTodayISO().slice(0,7))" title="চলতি মাসের বিস্তারিত নিট লাভ দেখতে ক্লিক করুন" style="background:linear-gradient(135deg, rgba(198,164,92,0.16), var(--bg-card));border-color:rgba(198,164,92,0.5);">
+                <div class="kpi-top"><span class="kpi-label" style="color:var(--gold-light);font-weight:800;">🏆 চলতি মাসের নিট লাভ (Monthly Net Profit)</span><span class="kpi-ico">🏆</span></div>
+                <div class="kpi-val priv" id="dashMonthNetProfit" style="color:var(--gold-light);">0 ৳</div>
+                <div class="kpi-sub priv" id="dashMonthNetProfitSub">যেকোনো দিন, মাস বা বছরের লাভ-ক্ষতি দেখতে ক্লিক করুন ›</div>
               </div>
             </div>
 
@@ -2643,6 +2658,7 @@
           <div class="tab-row">
             <button type="button" class="tab-pill active" id="tabDailyBtn" onclick="switchDailyTab('daily')">📊 দৈনিক হিসাব</button>
             <button type="button" class="tab-pill" id="tabMonthlyBtn" onclick="switchDailyTab('monthly')">📅 মাসিক হিসাব</button>
+            <button type="button" class="tab-pill" id="tabPnlBtn" onclick="switchDailyTab('pnl')">📈 নিট লাভ ও আয়-ব্যয় (Profit &amp; Loss)</button>
           </div>
 
           <div id="dailyTabContent">
@@ -2745,6 +2761,160 @@
               </div>
             </div>
           </div>
+
+          <!-- TAB 3: PROFIT & LOSS (ANY DAY / MONTH / YEAR / CUSTOM RANGE) -->
+          <div id="pnlTabContent" style="display:none;">
+            <div class="card" style="margin-bottom:14px;">
+              <div class="card-title">
+                <h3>📈 সময় নির্বাচন করুন (যেকোনো দিন, মাস, বছর বা তারিখ রেঞ্জ)</h3>
+                <button type="button" class="btn btn-sm btn-blue" onclick="openBulkBuyRateModal()">⚙️ স্টকের গড় কেনা দর সেট</button>
+              </div>
+              <div class="search-bar" style="align-items:center;margin-bottom:0;">
+                <select id="pnlMode" onchange="onPnlModeChange()" style="font-weight:700;color:var(--gold-light);flex:0;min-width:175px;">
+                  <option value="date">📅 নির্দিষ্ট দিন (দৈনিক)</option>
+                  <option value="month">🗓️ নির্দিষ্ট মাস (মাসিক)</option>
+                  <option value="year">📆 নির্দিষ্ট বছর (বার্ষিক)</option>
+                  <option value="range">📊 তারিখ থেকে তারিখ</option>
+                </select>
+
+                <!-- Daily picker -->
+                <input type="date" id="pnlDateInput" onchange="renderProfitLoss()" style="max-width:175px;flex:0;" />
+                <button type="button" id="pnlTodayBtn" class="btn btn-sm btn-gold" onclick="setPnlToday()">আজকের দিন</button>
+
+                <!-- Monthly pickers (works cleanly for any year on mobile & PC) -->
+                <select id="pnlMonthNum" onchange="renderProfitLoss()" style="display:none;flex:0;min-width:130px;">
+                  <option value="01">জানুয়ারি (01)</option>
+                  <option value="02">ফেব্রুয়ারি (02)</option>
+                  <option value="03">মার্চ (03)</option>
+                  <option value="04">এপ্রিল (04)</option>
+                  <option value="05">মে (05)</option>
+                  <option value="06">জুন (06)</option>
+                  <option value="07">জুলাই (07)</option>
+                  <option value="08">আগস্ট (08)</option>
+                  <option value="09">সেপ্টেম্বর (09)</option>
+                  <option value="10">অক্টোবর (10)</option>
+                  <option value="11">নভেম্বর (11)</option>
+                  <option value="12">ডিসেম্বর (12)</option>
+                </select>
+                <select id="pnlMonthYear" onchange="renderProfitLoss()" style="display:none;flex:0;min-width:105px;"></select>
+                <button type="button" id="pnlThisMonthBtn" class="btn btn-sm btn-gold" style="display:none;" onclick="setPnlThisMonth()">চলতি মাস</button>
+
+                <!-- Yearly picker -->
+                <select id="pnlYearInput" onchange="renderProfitLoss()" style="display:none;flex:0;min-width:120px;"></select>
+
+                <!-- Custom Range pickers -->
+                <input type="date" id="pnlRangeStart" onchange="renderProfitLoss()" style="display:none;max-width:165px;flex:0;" />
+                <span id="pnlRangeSep" style="display:none;font-weight:700;color:var(--muted);">থেকে</span>
+                <input type="date" id="pnlRangeEnd" onchange="renderProfitLoss()" style="display:none;max-width:165px;flex:0;" />
+              </div>
+            </div>
+
+            <!-- Main Detailed Profit & Loss Card -->
+            <div class="card" style="border-color:var(--gold);">
+              <div class="card-title">
+                <h3 id="pnlPeriodHeadline">📈 লাভ-ক্ষতির বিস্তারিত হিসাব</h3>
+                <span class="badge badge-gold" id="pnlCountsBadge">০ টি মেমো • ০ টি আয় • ০ টি খরচ</span>
+              </div>
+
+              <div class="pos-summary-box" style="margin-top:0;margin-bottom:12px;">
+                <div class="pos-summary-line">
+                  <span>🟡 ১. সোনার দামের লাভ (বিক্রয় দর − কেনা দর) (+):</span>
+                  <strong class="priv" id="pnlGoldProfit" style="color:var(--green);">+ 0 ৳</strong>
+                </div>
+                <div class="pos-summary-line">
+                  <span>🛠️ ২. মোট মজুরি আয় (Making Charge) (+):</span>
+                  <strong class="priv" id="pnlMakingIncome" style="color:var(--green);">+ 0 ৳</strong>
+                </div>
+                <div class="pos-summary-line">
+                  <span>🔐 ৩. বন্ধকের লাভ (নতুন + পুরোনো খাতা) (+):</span>
+                  <strong class="priv" id="pnlLoanProfit" style="color:var(--green);">+ 0 ৳</strong>
+                </div>
+                <div class="pos-summary-line">
+                  <span>✨ ৪. অন্যান্য আয় (General Income) (+):</span>
+                  <strong class="priv" id="pnlOtherIncome" style="color:var(--green);">+ 0 ৳</strong>
+                </div>
+                <div class="pos-summary-line" style="border-top:1px dashed var(--border);padding-top:6px;margin-top:6px;">
+                  <span>🏷️ ৫. বিক্রয় ডিসকাউন্ট / ভাংতি ছাড় (−):</span>
+                  <strong class="priv" id="pnlDiscount" style="color:var(--red);">− 0 ৳</strong>
+                </div>
+                <div class="pos-summary-line">
+                  <span>🔨 ৬. কারিগর পেমেন্ট / মজুরি প্রদান (−):</span>
+                  <strong class="priv" id="pnlKarigarExpense" style="color:var(--red);">− 0 ৳</strong>
+                </div>
+                <div class="pos-summary-line">
+                  <span>💸 ৭. দোকান, স্টাফ বেতন ও অন্যান্য খরচ (−):</span>
+                  <strong class="priv" id="pnlShopExpense" style="color:var(--red);">− 0 ৳</strong>
+                </div>
+                <div class="pos-summary-line" style="border-top:1px dashed var(--border);padding-top:6px;margin-top:6px;font-size:12px;color:var(--muted);">
+                  <span id="pnlFormulaSub">মোট আয়: 0 ৳ | মোট ছাড় ও খরচ: 0 ৳</span>
+                </div>
+                <div class="pos-summary-grand" style="font-size:21px;">
+                  <span>📈 মোট নিট লাভ (Net Profit) (=):</span>
+                  <span class="priv" id="pnlNetProfitVal">0 ৳</span>
+                </div>
+              </div>
+
+              <div id="pnlFallbackNote" style="display:none;padding:9px 12px;border-radius:10px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);font-size:12px;color:var(--gold-light);margin-bottom:6px;"></div>
+              <div style="font-size:11.5px;color:var(--muted);">
+                ℹ️ নোট: বন্ধকের আসল টাকা দেওয়া/ফেরত, পুরাতন স্বর্ণ ক্রয়, সেলস রিটার্ন ও ফান্ড ট্রান্সফার মূলধনের লেনদেন—তাই এগুলো নিট লাভ-ক্ষতিকে ভুলভাবে বাড়ায় বা কমায় না।
+              </div>
+            </div>
+
+            <!-- Drill-down 1: Sales Profit Breakdown -->
+            <div class="card">
+              <div class="card-title">
+                <h3>💎 মেমো অনুযায়ী বিক্রয় লাভের বিস্তারিত</h3>
+                <span class="badge badge-gold priv" id="pnlSalesSubBadge">মোট বিক্রয় লাভ: 0 ৳</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>তারিখ ও মেমো</th>
+                      <th>গ্রাহক ও গহনা</th>
+                      <th>ওজন</th>
+                      <th>বেচা দর / কেনা দর (ভরি)</th>
+                      <th>সোনার লাভ</th>
+                      <th>মজুরি</th>
+                      <th>ডিসকাউন্ট</th>
+                      <th>নিট বিক্রয় লাভ</th>
+                      <th>অ্যাকশন</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pnlSalesTbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Drill-down 2 & 3: Loan Profit/Other Income & Expenses -->
+            <div class="grid-2">
+              <div class="card" style="margin-bottom:0;">
+                <div class="card-title">
+                  <h3>🔐 বন্ধকের লাভ ও অন্যান্য আয়</h3>
+                  <span class="badge badge-green priv" id="pnlIncSubBadge">+ 0 ৳</span>
+                </div>
+                <div class="table-wrap">
+                  <table style="min-width:0;">
+                    <thead><tr><th>তারিখ ও রসিদ</th><th>খাত ও বিবরণ</th><th>টাকা</th><th></th></tr></thead>
+                    <tbody id="pnlIncomeTbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card" style="margin-bottom:0;">
+                <div class="card-title">
+                  <h3>💸 কারিগর পেমেন্ট ও দোকান খরচ</h3>
+                  <span class="badge badge-red priv" id="pnlExpSubBadge">− 0 ৳</span>
+                </div>
+                <div class="table-wrap">
+                  <table style="min-width:0;">
+                    <thead><tr><th>তারিখ ও রসিদ</th><th>খাত ও বিবরণ</th><th>টাকা</th><th></th></tr></thead>
+                    <tbody id="pnlExpenseTbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- ========================================================
@@ -2800,6 +2970,10 @@
                     </div>
                     <div class="field"><label>দর / ভরি (৳)</label><input type="number" id="saleRateVori" oninput="calcSaleLivePrice()" /></div>
                     <div class="field"><label>মজুরি (Making Charge ৳)</label><input type="number" id="saleMaking" value="3500" oninput="calcSaleLivePrice()" /></div>
+                    <div class="field admin-only" style="grid-column:1 / -1;">
+                      <label style="color:var(--amber);">🔒 কেনা দর / ভরি (৳ — শুধু অ্যাডমিনের লাভ হিসাবের জন্য, মেমোতে দেখাবে না)</label>
+                      <input type="number" id="saleBuyRateVori" min="0" placeholder="ফাঁকা রাখলে স্টক বা গড় কেনা দর ধরবে (যেমন: 190000)" oninput="calcSaleLivePrice()" />
+                    </div>
 
                     <div class="weight-sync-box" style="padding:9px 10px;">
                       <div class="varp-group">
@@ -2851,6 +3025,7 @@
                   <div class="pos-summary-line" id="liveDiscRow" style="display:none;color:#F87171;"><span>ডিসকাউন্ট (−):</span><strong id="liveDiscVal">0 ৳</strong></div>
                   <div class="pos-summary-grand"><span>সর্বমোট বিল:</span><span id="liveGrandTotal">0 ৳</span></div>
                   <div style="font-size:11.5px;color:var(--muted);margin-top:4px;" id="liveGrandWords">কথায়: শূন্য টাকা মাত্র</div>
+                  <div class="admin-only priv" id="liveAdminProfitHint" style="font-size:12px;color:var(--green);font-weight:700;margin-top:6px;padding-top:5px;border-top:1px dotted rgba(34,197,94,0.35);">📈 আনুমানিক নিট লাভ (গোপন): 0 ৳</div>
                 </div>
 
                 <input type="hidden" id="saleTotal" value="0" />
@@ -2865,6 +3040,11 @@
                     <input type="number" id="salePaid" value="0" oninput="updateLiveDueDisplay()" style="font-weight:800;color:var(--green);" />
                   </div>
                 </div>
+
+                <label style="display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;background:rgba(34,197,94,0.1);border:1.5px solid rgba(34,197,94,0.42);margin-bottom:10px;cursor:pointer;font-size:12.3px;font-weight:700;color:var(--text);">
+                  <input type="checkbox" id="saleRoundOffDiscount" onchange="onSaleRoundOffToggle()" style="width:16px;height:16px;accent-color:#22C55E;flex-shrink:0;" />
+                  <span>বাকি / ভাংতি টাকা ডিসকাউন্ট হিসেবে ধরো (রফা / PAID — বাকি দেখাবে না)</span>
+                </label>
 
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:9px;background:var(--bg-card);border:1px solid var(--border);margin-bottom:12px;font-size:13px;">
                   <span>বকেয়া (Due):</span>
@@ -2985,7 +3165,10 @@
               <h2>স্টক ও প্রাইস-ইন্ডিপেন্ডেন্ট বারকোড</h2>
               <p>১৪টি গহনা ক্যাটাগরি, লাইভ মেটাল ভ্যালুয়েশন এবং দাম-মুক্ত ডাবল-সাইডেড আঠাওয়ালা বারকোড ট্যাগ</p>
             </div>
-            <span class="badge badge-gold priv" id="stockPageValBadge" style="font-size:13px;padding:7px 13px;">📊 মোট স্টক ভ্যালুয়েশন: 0 ৳</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-blue admin-only" onclick="openBulkBuyRateModal()">⚙️ পুরোনো স্টকে কেনা দর সেট করো</button>
+              <span class="badge badge-gold priv" id="stockPageValBadge" style="font-size:13px;padding:7px 13px;">📊 মোট স্টক ভ্যালুয়েশন: 0 ৳</span>
+            </div>
           </div>
 
           <div class="cat-grid" id="stockCatGrid"></div>
@@ -2996,7 +3179,7 @@
               <div class="field"><label>প্রোডাক্ট কোড (ফাঁকা রাখলে অটো)</label><input type="text" id="stkCode" placeholder="MJ-105" /></div>
               <div class="field"><label>ক্যাটাগরি *</label><select id="stkCat"></select></div>
               <div class="field"><label>গহনার নাম (ঐচ্ছিক)</label><input type="text" id="stkName" placeholder="ফাঁকা রাখলে ক্যাটাগরির নাম বসবে" /></div>
-              <div class="field"><label>ক্যারেট</label><select id="stkCarat"><option value="22K">22K</option><option value="21K">21K</option><option value="18K">18K</option><option value="Traditional">সনাতন</option><option value="Silver">রূপা</option></select></div>
+              <div class="field"><label>ক্যারেট</label><select id="stkCarat" onchange="onStkCaratChange()"><option value="22K">22K</option><option value="21K">21K</option><option value="18K">18K</option><option value="Traditional">সনাতন</option><option value="Silver">রূপা</option></select></div>
 
               <div class="weight-sync-box">
                 <div class="varp-group">
@@ -3012,6 +3195,7 @@
               </div>
 
               <div class="field"><label>গ্রস ওজন (গ্রাম, ঐচ্ছিক)</label><input type="number" id="stkGrossGram" step="0.001" placeholder="4.400" /></div>
+              <div class="field admin-only"><label style="color:var(--amber);">🔒 কেনা দর / ভরি (৳, গোপন)</label><input type="number" id="stkBuyRate" min="0" placeholder="যেমন: 190000" /></div>
               <div class="field" style="justify-content:flex-end;">
                 <button type="button" class="btn btn-gold" onclick="addStockItem()">💾 স্টকে যোগ করুন</button>
               </div>
@@ -3273,6 +3457,7 @@
                 <select id="cbCat">
                   <option value="General Income">অন্যান্য আয়</option>
                   <option value="Shop Expense">দোকান খরচ</option>
+                  <option value="Karigar Payment">কারিগর পেমেন্ট (মজুরি)</option>
                   <option value="Salary">স্টাফ বেতন</option>
                   <option value="Utility">বিদ্যুৎ / ভাড়া</option>
                   <option value="Gold Purchase">স্বর্ণ ক্রয়</option>
@@ -3450,6 +3635,10 @@
                 <div class="field" style="justify-content:flex-end;">
                   <button type="button" class="btn btn-gold" onclick="saveGoldRates()">💾 রেট আপডেট</button>
                 </div>
+              </div>
+              <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:12px;color:var(--muted);">লাভ-ক্ষতি হিসাবের জন্য স্বর্ণের গড় কেনা দর ও পুরোনো স্টকের দর সেট করুন:</span>
+                <button type="button" class="btn btn-sm btn-blue" onclick="openBulkBuyRateModal()">⚙️ গড় কেনা দর ও পুরোনো স্টক সেট</button>
               </div>
             </div>
 
@@ -3818,6 +4007,7 @@
         </div>
 
         <div class="field"><label>গ্রস ওজন (গ্রাম)</label><input type="number" id="estkGrossGram" step="0.001" /></div>
+        <div class="field admin-only"><label style="color:var(--amber);">🔒 কেনা দর / ভরি (৳, গোপন)</label><input type="number" id="estkBuyRate" min="0" placeholder="যেমন: 190000" /></div>
         <div class="field" style="justify-content:center;">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--gold-light);font-size:12.5px;margin-top:8px;">
             <input type="checkbox" id="estkRequeue" checked style="width:16px;height:16px;accent-color:#C6A45C;" />
@@ -4093,6 +4283,45 @@
     </div>
   </div>
 
+  <!-- BULK / DEFAULT BUY RATE MODAL (ADMIN ONLY) -->
+  <div class="modal-backdrop" id="bulkBuyRateModal">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-head">
+        <h3>⚙️ গড় কেনা দর ও পুরোনো স্টকে দর সেট করুন</h3>
+        <button type="button" class="btn btn-sm btn-red" onclick="closeModal('bulkBuyRateModal')">✕ বন্ধ</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+        প্রতি ভরি গড় কেনা দর বসিয়ে সেভ করলে নিট লাভ হিসাব অটোমেটিক চলবে এবং ১ ক্লিকেই পুরোনো স্টকের গহনাগুলোতে কেনা দর বসে যাবে। <strong>(এটি সম্পূর্ণ গোপন — কাস্টমার বা স্টাফ কখনোই দেখতে পাবে না।)</strong>
+      </p>
+      <div id="bulkBuyRateStatus" style="padding:8px 11px;border-radius:9px;background:var(--bg-panel);border:1px solid var(--border);font-size:12.3px;color:var(--gold-light);margin-bottom:12px;"></div>
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div class="field"><label>22K কেনা দর / ভরি (৳)</label><input type="number" id="bbr22" min="0" placeholder="যেমন: 190000" /></div>
+        <div class="field"><label>21K কেনা দর / ভরি (৳)</label><input type="number" id="bbr21" min="0" placeholder="যেমন: 182000" /></div>
+        <div class="field"><label>18K কেনা দর / ভরি (৳)</label><input type="number" id="bbr18" min="0" placeholder="যেমন: 155000" /></div>
+        <div class="field"><label>সনাতন কেনা দর / ভরি (৳)</label><input type="number" id="bbrTrad" min="0" placeholder="যেমন: 130000" /></div>
+        <div class="field" style="grid-column:1 / -1;"><label>রূপা / Silver কেনা দর / ভরি (৳)</label><input type="number" id="bbrSilver" min="0" placeholder="যেমন: 2200" /></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;padding:10px 12px;border-radius:10px;background:var(--bg-panel);border:1px solid var(--border);margin-bottom:14px;font-size:12.5px;">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="radio" name="bbrApplyMode" value="missing" checked style="accent-color:#C6A45C;" />
+          <span><strong>শুধু যেসব পুরোনো গহনায় কেনা দর ফাঁকা আছে</strong> সেগুলোতে বসাও (সুপারিশকৃত)</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="radio" name="bbrApplyMode" value="all" style="accent-color:#C6A45C;" />
+          <span>স্টকের <strong>সব গহনায়</strong> নতুন করে এই দর বসিয়ে দাও</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="radio" name="bbrApplyMode" value="settings_only" style="accent-color:#C6A45C;" />
+          <span>স্টক না বদলে শুধু <strong>গড় কেনা দর</strong> হিসেবে সেভ রাখো</span>
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="btn" onclick="closeModal('bulkBuyRateModal')">বাতিল</button>
+        <button type="button" class="btn btn-gold" style="padding:10px 18px;" onclick="applyBulkBuyRates()">💾 সেভ ও প্রয়োগ করুন</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toastBox"></div>
 
   <!-- Firebase Compat SDKs (Safe offline fallback: app still works 100% offline if no internet) -->
@@ -4351,6 +4580,7 @@
           address: "Kasba Puraton Bazar, Kasba, Brahmanbaria",
           phone: SHOP_PHONES_DEFAULT,
           rates: { "22K": 195000, "21K": 187000, "18K": 160000, "Traditional": 135000, "Silver": 2600 },
+          buyRates: { "22K": 0, "21K": 0, "18K": 0, "Traditional": 0, "Silver": 0 },
           adminPin: "1234",
           staffPin: "0000",
           staffPerms: { mortgage: false, oldgold: false },
@@ -4417,6 +4647,7 @@
           STATE = Object.assign(def, parsed);
           STATE.settings = Object.assign(def.settings, parsed.settings || {});
           STATE.settings.rates = Object.assign(def.settings.rates, (parsed.settings && parsed.settings.rates) || {});
+          STATE.settings.buyRates = Object.assign(def.settings.buyRates, (parsed.settings && parsed.settings.buyRates) || {});
           STATE.settings.staffPerms = Object.assign(def.settings.staffPerms, (parsed.settings && parsed.settings.staffPerms) || {});
           if (!STATE.settings.phone || String(STATE.settings.phone).includes("000000")) {
             STATE.settings.phone = SHOP_PHONES_DEFAULT;
@@ -5063,6 +5294,31 @@
       document.getElementById("kpiTodayProfit").textContent = fmtMoney(todayProfit);
       document.getElementById("kpiTodayNet").textContent = fmtMoney(todayNet);
 
+      // Admin Net Profit Cards (Today & Current Month)
+      if (typeof computeProfitLossStats === "function") {
+        const curYM = today.slice(0, 7);
+        const dayPnl = computeProfitLossStats(dt => dt === today);
+        const monPnl = computeProfitLossStats(dt => String(dt || "").startsWith(curYM));
+        const elDP = document.getElementById("dashTodayNetProfit");
+        const elDPS = document.getElementById("dashTodayNetProfitSub");
+        const elMP = document.getElementById("dashMonthNetProfit");
+        const elMPS = document.getElementById("dashMonthNetProfitSub");
+        if (elDP) {
+          elDP.textContent = fmtMoney(dayPnl.netProfit);
+          elDP.style.color = dayPnl.netProfit >= 0 ? "var(--green)" : "var(--red)";
+        }
+        if (elDPS) {
+          elDPS.textContent = `সোনার লাভ ${fmtMoney(dayPnl.goldProfit)} + মজুরি ${fmtMoney(dayPnl.makingIncome)} + বন্ধক ${fmtMoney(dayPnl.loanProfit)} − ছাড়/খরচ ${fmtMoney(dayPnl.totalDeductions)} • বিস্তারিত ›`;
+        }
+        if (elMP) {
+          elMP.textContent = fmtMoney(monPnl.netProfit);
+          elMP.style.color = monPnl.netProfit >= 0 ? "var(--gold-light)" : "var(--red)";
+        }
+        if (elMPS) {
+          elMPS.textContent = `${toBnDigits(monPnl.saleRows.length)} মেমো • আয় ${fmtMoney(monPnl.grossIncome)} − ছাড়/খরচ ${fmtMoney(monPnl.totalDeductions)} • বিস্তারিত ›`;
+        }
+      }
+
       // Gold Loan Overview
       let profitDueTotal = 0;
       let overdueCount = 0;
@@ -5316,11 +5572,379 @@
        ============================================================ */
     function switchDailyTab(tab) {
       const isDaily = tab === "daily";
+      const isMonthly = tab === "monthly";
+      const isPnl = tab === "pnl";
       document.getElementById("tabDailyBtn").classList.toggle("active", isDaily);
-      document.getElementById("tabMonthlyBtn").classList.toggle("active", !isDaily);
+      document.getElementById("tabMonthlyBtn").classList.toggle("active", isMonthly);
+      const pnlBtn = document.getElementById("tabPnlBtn");
+      if (pnlBtn) pnlBtn.classList.toggle("active", isPnl);
       document.getElementById("dailyTabContent").style.display = isDaily ? "block" : "none";
-      document.getElementById("monthlyTabContent").style.display = isDaily ? "none" : "block";
-      renderDailyMonthly();
+      document.getElementById("monthlyTabContent").style.display = isMonthly ? "block" : "none";
+      const pnlBox = document.getElementById("pnlTabContent");
+      if (pnlBox) pnlBox.style.display = isPnl ? "block" : "none";
+
+      // Keep sidebar active state synced between Daily and Profit & Loss
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        if (b.dataset.page === "daily") b.classList.toggle("active", !isPnl);
+        if (b.dataset.page === "pnl") b.classList.toggle("active", isPnl);
+      });
+
+      if (isPnl) {
+        initPnlControls();
+        renderProfitLoss();
+      } else {
+        renderDailyMonthly();
+      }
+    }
+
+    function openProfitLossTab(mode, value) {
+      if (CURRENT_ROLE !== "admin") {
+        toast("⛔ লাভ-ক্ষতি দেখার অনুমতি শুধুমাত্র Admin-এর জন্য সংরক্ষিত!");
+        return;
+      }
+      navigateTo("daily");
+      initPnlControls();
+      const modeEl = document.getElementById("pnlMode");
+      if (mode && modeEl) {
+        modeEl.value = mode;
+        if (mode === "date" && value) {
+          const dEl = document.getElementById("pnlDateInput");
+          if (dEl) dEl.value = value;
+        } else if (mode === "month" && value && String(value).includes("-")) {
+          const parts = String(value).split("-");
+          const yEl = document.getElementById("pnlMonthYear");
+          const mEl = document.getElementById("pnlMonthNum");
+          if (yEl) yEl.value = parts[0];
+          if (mEl) mEl.value = parts[1];
+        } else if (mode === "year" && value) {
+          const yrEl = document.getElementById("pnlYearInput");
+          if (yrEl) yrEl.value = String(value);
+        }
+      }
+      onPnlModeChange(false);
+      switchDailyTab("pnl");
+    }
+
+    function populatePnlYearDropdowns() {
+      const nowY = new Date().getFullYear();
+      const yearsSet = new Set();
+      for (let y = Math.min(2023, nowY - 3); y <= nowY + 5; y++) yearsSet.add(y);
+      (STATE.sales || []).forEach(s => { if (s.date && s.date.length >= 4) yearsSet.add(Number(s.date.slice(0, 4))); });
+      (STATE.cashbook || []).forEach(c => { if (c.date && c.date.length >= 4) yearsSet.add(Number(c.date.slice(0, 4))); });
+      const sorted = Array.from(yearsSet).filter(y => y > 2000 && y < 2100).sort((a, b) => b - a);
+
+      ["pnlMonthYear", "pnlYearInput"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value || String(nowY);
+        sel.innerHTML = sorted.map(y => `<option value="${y}">${toBnDigits(y)} (${y})</option>`).join("");
+        sel.value = sorted.includes(Number(prev)) ? prev : String(nowY);
+      });
+    }
+
+    function initPnlControls() {
+      const today = getTodayISO();
+      populatePnlYearDropdowns();
+      const dEl = document.getElementById("pnlDateInput");
+      if (dEl && !dEl.value) dEl.value = today;
+      const mNum = document.getElementById("pnlMonthNum");
+      if (mNum && !mNum.dataset.inited) {
+        mNum.value = today.slice(5, 7);
+        mNum.dataset.inited = "1";
+      }
+      const mYr = document.getElementById("pnlMonthYear");
+      if (mYr && !mYr.value) mYr.value = today.slice(0, 4);
+      const yrIn = document.getElementById("pnlYearInput");
+      if (yrIn && !yrIn.value) yrIn.value = today.slice(0, 4);
+      const rStart = document.getElementById("pnlRangeStart");
+      const rEnd = document.getElementById("pnlRangeEnd");
+      if (rStart && !rStart.value) rStart.value = today.slice(0, 7) + "-01";
+      if (rEnd && !rEnd.value) rEnd.value = today;
+      onPnlModeChange(false);
+    }
+
+    function onPnlModeChange(shouldRender = true) {
+      const mode = document.getElementById("pnlMode")?.value || "date";
+      const show = (id, cond) => { const el = document.getElementById(id); if (el) el.style.display = cond ? "" : "none"; };
+      show("pnlDateInput", mode === "date");
+      show("pnlTodayBtn", mode === "date");
+      show("pnlMonthNum", mode === "month");
+      show("pnlMonthYear", mode === "month");
+      show("pnlThisMonthBtn", mode === "month");
+      show("pnlYearInput", mode === "year");
+      show("pnlRangeStart", mode === "range");
+      show("pnlRangeSep", mode === "range");
+      show("pnlRangeEnd", mode === "range");
+      if (shouldRender) renderProfitLoss();
+    }
+
+    function setPnlToday() {
+      const dEl = document.getElementById("pnlDateInput");
+      if (dEl) dEl.value = getTodayISO();
+      renderProfitLoss();
+    }
+
+    function setPnlThisMonth() {
+      const today = getTodayISO();
+      const mNum = document.getElementById("pnlMonthNum");
+      const mYr = document.getElementById("pnlMonthYear");
+      if (mNum) mNum.value = today.slice(5, 7);
+      if (mYr) mYr.value = today.slice(0, 4);
+      renderProfitLoss();
+    }
+
+    function getEffectiveItemBuyRate(carat, itemBuyRate) {
+      const direct = Number(itemBuyRate || 0);
+      if (direct > 0) return { rate: direct, source: "item" };
+      const defRate = Number((STATE.settings && STATE.settings.buyRates && STATE.settings.buyRates[carat]) || 0);
+      if (defRate > 0) return { rate: defRate, source: "default" };
+      return { rate: 0, source: "fallback" };
+    }
+
+    function computeSaleProfitDetails(s) {
+      const items = (Array.isArray(s.items) && s.items.length)
+        ? s.items
+        : [{
+            itemName: s.itemName || "-",
+            carat: s.carat || "22K",
+            gram: Number(s.gram || 0),
+            ratePerVori: Number((STATE.settings.rates && STATE.settings.rates[s.carat]) || 0),
+            buyRatePerVori: Number(s.buyRatePerVori || 0),
+            making: Number(s.making || 0)
+          }];
+
+      let goldProfit = 0;
+      let makingSum = 0;
+      let missingBuyCount = 0;
+      let sellRateLabels = [];
+      let buyRateLabels = [];
+
+      items.forEach(it => {
+        const gram = Math.max(0, Number(it.gram || 0));
+        const carat = it.carat || s.carat || "22K";
+        const sellRate = Math.max(0, Number(it.ratePerVori || (STATE.settings.rates && STATE.settings.rates[carat]) || 0));
+        const brInfo = getEffectiveItemBuyRate(carat, it.buyRatePerVori);
+        sellRateLabels.push(fmtMoney(sellRate));
+        if (brInfo.source === "fallback") {
+          missingBuyCount++;
+          buyRateLabels.push("সেট নেই");
+        } else {
+          buyRateLabels.push(fmtMoney(brInfo.rate) + (brInfo.source === "default" ? " (গড়)" : ""));
+          goldProfit += Math.round(((sellRate - brInfo.rate) * gram) / 11.664);
+        }
+        makingSum += Math.max(0, Number(it.making || 0));
+      });
+
+      if (makingSum === 0 && Number(s.making || 0) > 0) {
+        makingSum = Number(s.making || 0);
+      }
+      const discount = Math.max(0, Number(s.discount || 0));
+      const netSaleProfit = goldProfit + makingSum - discount;
+      return {
+        sale: s,
+        goldProfit,
+        makingSum,
+        discount,
+        netSaleProfit,
+        missingBuyCount,
+        sellRateText: sellRateLabels.join(", "),
+        buyRateText: buyRateLabels.join(", ")
+      };
+    }
+
+    function isKarigarExpenseEntry(c) {
+      if (!c || c.type !== "Expense") return false;
+      if (c.category === "Karigar Payment") return true;
+      if (c.category === "Shop Expense") {
+        const ref = String(c.refNo || "");
+        const desc = String(c.desc || "");
+        if (ref.startsWith("KG-") || desc.includes("কারিগর")) return true;
+      }
+      return false;
+    }
+
+    function isOperatingOtherIncome(c) {
+      if (!c || c.type !== "Income" || c.category !== "General Income") return false;
+      const ref = String(c.refNo || "");
+      const desc = String(c.desc || "");
+      if (ref.startsWith("DUE") || desc.includes("বকেয়া আদায়") || desc.includes("অর্ডার/বকেয়া অগ্রিম")) return false;
+      return true;
+    }
+
+    function computeProfitLossStats(dateFilterFn) {
+      const salesList = (STATE.sales || []).filter(s => dateFilterFn(s.date));
+      const saleRows = salesList.map(computeSaleProfitDetails);
+
+      const goldProfit = saleRows.reduce((a, r) => a + r.goldProfit, 0);
+      const makingIncome = saleRows.reduce((a, r) => a + r.makingSum, 0);
+      const discount = saleRows.reduce((a, r) => a + r.discount, 0);
+      const missingBuyItems = saleRows.reduce((a, r) => a + r.missingBuyCount, 0);
+
+      const cbRows = (STATE.cashbook || []).filter(c => dateFilterFn(c.date) && !isNonOperatingEntry(c));
+      const loanProfitRows = cbRows.filter(c => c.type === "Income" && c.category === "Loan Profit");
+      const otherIncomeRows = cbRows.filter(isOperatingOtherIncome);
+      const karigarExpRows = cbRows.filter(isKarigarExpenseEntry);
+      const shopExpRows = cbRows.filter(c =>
+        c.type === "Expense" &&
+        ["Shop Expense", "Salary", "Utility"].includes(c.category) &&
+        !isKarigarExpenseEntry(c)
+      );
+
+      const sumAmt = arr => arr.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const loanProfit = sumAmt(loanProfitRows);
+      const otherIncome = sumAmt(otherIncomeRows);
+      const karigarExpense = sumAmt(karigarExpRows);
+      const shopExpense = sumAmt(shopExpRows);
+
+      const grossIncome = goldProfit + makingIncome + loanProfit + otherIncome;
+      const totalDeductions = discount + karigarExpense + shopExpense;
+      const netProfit = grossIncome - totalDeductions;
+
+      return {
+        saleRows,
+        loanProfitRows,
+        otherIncomeRows,
+        karigarExpRows,
+        shopExpRows,
+        goldProfit,
+        makingIncome,
+        discount,
+        loanProfit,
+        otherIncome,
+        karigarExpense,
+        shopExpense,
+        grossIncome,
+        totalDeductions,
+        netProfit,
+        missingBuyItems
+      };
+    }
+
+    function renderProfitLoss() {
+      if (!document.getElementById("pnlTabContent")) return;
+      initPnlControls();
+      const mode = document.getElementById("pnlMode")?.value || "date";
+      let filterFn = () => true;
+      let periodTitle = "";
+      const fullBnMonths = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+
+      if (mode === "date") {
+        const dt = document.getElementById("pnlDateInput")?.value || getTodayISO();
+        filterFn = d => d === dt;
+        periodTitle = `দৈনিক লাভ-ক্ষতি — তারিখ: ${fmtDate(dt)}`;
+      } else if (mode === "month") {
+        const mNum = document.getElementById("pnlMonthNum")?.value || getTodayISO().slice(5, 7);
+        const mYr = document.getElementById("pnlMonthYear")?.value || getTodayISO().slice(0, 4);
+        const ym = `${mYr}-${mNum}`;
+        filterFn = d => String(d || "").startsWith(ym);
+        periodTitle = `মাসিক লাভ-ক্ষতি — ${fullBnMonths[Math.max(0, Number(mNum) - 1)] || mNum} ${toBnDigits(mYr)}`;
+      } else if (mode === "year") {
+        const yr = document.getElementById("pnlYearInput")?.value || getTodayISO().slice(0, 4);
+        filterFn = d => String(d || "").startsWith(yr + "-");
+        periodTitle = `বার্ষিক লাভ-ক্ষতি — বছর ${toBnDigits(yr)}`;
+      } else {
+        const sDt = document.getElementById("pnlRangeStart")?.value || getTodayISO();
+        const eDt = document.getElementById("pnlRangeEnd")?.value || getTodayISO();
+        const lo = sDt <= eDt ? sDt : eDt;
+        const hi = sDt <= eDt ? eDt : sDt;
+        filterFn = d => String(d || "") >= lo && String(d || "") <= hi;
+        periodTitle = `কাস্টম রেঞ্জ লাভ-ক্ষতি — ${fmtDate(lo)} থেকে ${fmtDate(hi)}`;
+      }
+
+      const st = computeProfitLossStats(filterFn);
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+      setTxt("pnlPeriodHeadline", `📈 ${periodTitle}`);
+      const incCount = st.loanProfitRows.length + st.otherIncomeRows.length;
+      const expCount = st.karigarExpRows.length + st.shopExpRows.length;
+      setTxt("pnlCountsBadge", `${toBnDigits(st.saleRows.length)} মেমো • ${toBnDigits(incCount)} অন্যান্য/বন্ধক আয় • ${toBnDigits(expCount)} খরচ`);
+
+      const gpEl = document.getElementById("pnlGoldProfit");
+      if (gpEl) {
+        gpEl.textContent = (st.goldProfit >= 0 ? "+ " : "− ") + fmtMoney(Math.abs(st.goldProfit));
+        gpEl.style.color = st.goldProfit >= 0 ? "var(--green)" : "var(--red)";
+      }
+      setTxt("pnlMakingIncome", "+ " + fmtMoney(st.makingIncome));
+      setTxt("pnlLoanProfit", "+ " + fmtMoney(st.loanProfit));
+      setTxt("pnlOtherIncome", "+ " + fmtMoney(st.otherIncome));
+      setTxt("pnlDiscount", "− " + fmtMoney(st.discount));
+      setTxt("pnlKarigarExpense", "− " + fmtMoney(st.karigarExpense));
+      setTxt("pnlShopExpense", "− " + fmtMoney(st.shopExpense));
+      setTxt("pnlFormulaSub", `মোট আয়: ${fmtMoney(st.grossIncome)} | মোট ছাড় ও খরচ: ${fmtMoney(st.totalDeductions)}`);
+
+      const netEl = document.getElementById("pnlNetProfitVal");
+      if (netEl) {
+        netEl.textContent = (st.netProfit < 0 ? "− " : "") + fmtMoney(Math.abs(st.netProfit));
+        netEl.style.color = st.netProfit >= 0 ? "var(--green)" : "var(--red)";
+      }
+
+      const noteEl = document.getElementById("pnlFallbackNote");
+      if (noteEl) {
+        if (st.missingBuyItems > 0) {
+          noteEl.style.display = "block";
+          noteEl.innerHTML = `⚠️ এই সময়ে <strong>${toBnDigits(st.missingBuyItems)}টি বিক্রিত গহনায়</strong> কোনো কেনা দর সেট করা নেই—তাই নিরাপদভাবে সেগুলোর শুধু <strong>(মজুরি − ডিসকাউন্ট)</strong> লাভ হিসেবে ধরা হয়েছে। ওপরে <strong>⚙️ স্টকের গড় কেনা দর সেট</strong> বাটনে গিয়ে গড় কেনা দর বসালেই সোনার দামের লাভও যুক্ত হয়ে যাবে।`;
+        } else {
+          noteEl.style.display = "none";
+        }
+      }
+
+      const totalSalesNetProfit = st.goldProfit + st.makingIncome - st.discount;
+      setTxt("pnlSalesSubBadge", `মোট বিক্রয় লাভ: ${fmtMoney(totalSalesNetProfit)}`);
+
+      const salesTbody = document.getElementById("pnlSalesTbody");
+      if (salesTbody) {
+        salesTbody.innerHTML = st.saleRows.length
+          ? [...st.saleRows].reverse().map(r => {
+              const s = r.sale;
+              return `<tr>
+                <td><strong>${esc(s.invoiceNo)}</strong><br><small style="color:var(--muted);">${fmtDate(s.date)}</small></td>
+                <td><strong>${esc(s.custName)}</strong><br><small style="color:var(--gold);">${esc(s.itemName)} (${esc(s.carat)})</small></td>
+                <td>${gramToVarpObj(s.gram).str}<br><small>(${Number(s.gram || 0).toFixed(3)}g)</small></td>
+                <td class="priv"><small>বেচা: <strong>${r.sellRateText}</strong><br>কেনা: <strong style="color:var(--amber);">${r.buyRateText}</strong></small></td>
+                <td class="priv" style="color:${r.goldProfit >= 0 ? "var(--green)" : "var(--red)"};"><strong>${fmtMoney(r.goldProfit)}</strong></td>
+                <td class="priv" style="color:var(--green);">${fmtMoney(r.makingSum)}</td>
+                <td class="priv" style="color:var(--red);">${r.discount > 0 ? "− " + fmtMoney(r.discount) : "0 ৳"}</td>
+                <td class="priv" style="color:${r.netSaleProfit >= 0 ? "var(--gold-light)" : "var(--red)"};"><strong>${fmtMoney(r.netSaleProfit)}</strong></td>
+                <td style="white-space:nowrap;">
+                  <button type="button" class="btn btn-sm btn-gold" onclick="printSaleMemo(${s.id})" title="মেমো দেখুন">🖨️</button>
+                  <button type="button" class="btn btn-sm" onclick="navigateTo('sales');editSale(${s.id})" title="এডিট করুন">✏️</button>
+                </td>
+              </tr>`;
+            }).join("")
+          : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:16px;">এই সময়ে কোনো বিক্রয় মেমো পাওয়া যায়নি।</td></tr>`;
+      }
+
+      const incRowsAll = [...st.loanProfitRows, ...st.otherIncomeRows].sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.id - a.id);
+      setTxt("pnlIncSubBadge", `+ ${fmtMoney(st.loanProfit + st.otherIncome)}`);
+      const incTbody = document.getElementById("pnlIncomeTbody");
+      if (incTbody) {
+        incTbody.innerHTML = incRowsAll.length
+          ? incRowsAll.map(c => `<tr>
+              <td><strong>${esc(c.refNo || ("CB-" + c.id))}</strong><br><small style="color:var(--muted);">${fmtDate(c.date)}</small></td>
+              <td><span class="badge ${c.category === "Loan Profit" ? "badge-green" : "badge-blue"}">${c.category === "Loan Profit" ? "বন্ধকের লাভ" : "অন্যান্য আয়"}</span><br><small style="color:var(--muted);">${esc(c.customer ? c.customer + " • " : "")}${esc(c.desc || "-")}</small></td>
+              <td class="priv" style="color:var(--green);"><strong>+ ${fmtMoney(c.amount)}</strong></td>
+              <td><button type="button" class="btn btn-sm btn-blue" onclick="openCashbookReview(${c.id})">👁️</button></td>
+            </tr>`).join("")
+          : `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:16px;">এই সময়ে কোনো বন্ধকের লাভ বা অন্যান্য আয় নেই।</td></tr>`;
+      }
+
+      const expRowsAll = [...st.karigarExpRows, ...st.shopExpRows].sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.id - a.id);
+      setTxt("pnlExpSubBadge", `− ${fmtMoney(st.karigarExpense + st.shopExpense)}`);
+      const expTbody = document.getElementById("pnlExpenseTbody");
+      if (expTbody) {
+        expTbody.innerHTML = expRowsAll.length
+          ? expRowsAll.map(c => {
+              const isKg = isKarigarExpenseEntry(c);
+              const catLabel = isKg ? "কারিগর পেমেন্ট" : (c.category === "Salary" ? "স্টাফ বেতন" : c.category === "Utility" ? "বিদ্যুৎ/ভাড়া" : "দোকান খরচ");
+              return `<tr>
+                <td><strong>${esc(c.refNo || ("CB-" + c.id))}</strong><br><small style="color:var(--muted);">${fmtDate(c.date)}</small></td>
+                <td><span class="badge ${isKg ? "badge-gold" : "badge-red"}">${catLabel}</span><br><small style="color:var(--muted);">${esc(c.customer ? c.customer + " • " : "")}${esc(c.desc || "-")}</small></td>
+                <td class="priv" style="color:var(--red);"><strong>− ${fmtMoney(c.amount)}</strong></td>
+                <td><button type="button" class="btn btn-sm btn-blue" onclick="openCashbookReview(${c.id})">👁️</button></td>
+              </tr>`;
+            }).join("")
+          : `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:16px;">এই সময়ে কোনো কারিগর বা দোকান খরচ নেই।</td></tr>`;
+      }
     }
 
     function setDailyToToday() {
@@ -5974,6 +6598,7 @@ function printSaleMemo(id) {
       const carat = document.getElementById("stkCarat").value;
       const netGram = Number(document.getElementById("stkNetGram").value || 0);
       const grossGram = Number(document.getElementById("stkGrossGram").value || netGram);
+      const buyRate = Math.max(0, Number(document.getElementById("stkBuyRate")?.value || 0));
 
       if (netGram <= 0) {
         toast("অনুগ্রহ করে গহনার নিট ওজন দিন!");
@@ -5984,9 +6609,10 @@ function printSaleMemo(id) {
         return;
       }
 
-      STATE.stock.push({ id: Date.now(), code, category, name, carat, netGram, grossGram, tagPrinted: false, addedDate: getTodayISO() });
+      STATE.stock.push({ id: Date.now(), code, category, name, carat, netGram, grossGram, buyRate, tagPrinted: false, addedDate: getTodayISO() });
       saveState();
       ["stkCode", "stkName", "stkGrossGram"].forEach(id => document.getElementById(id).value = "");
+      onStkCaratChange();
       clearWeightInputs("stk");
       renderAll();
       toast(`স্টক ${code} সংরক্ষিত হয়েছে ও QR প্রিন্ট কিউতে যোগ হয়েছে!`);
@@ -6046,7 +6672,7 @@ function printSaleMemo(id) {
             <td>${esc(s.category)}</td>
             <td><strong class="stock-clickable" onclick="openStockDetailModal(${s.id})" title="বিস্তারিত দেখতে ক্লিক করুন">${esc(s.name)}</strong></td>
             <td><span class="badge badge-gold">${esc(s.carat)}</span></td>
-            <td><strong>${gramToVarpObj(s.netGram).str}</strong> (${Number(s.netGram).toFixed(3)} গ্রাম)</td>
+            <td><strong>${gramToVarpObj(s.netGram).str}</strong> (${Number(s.netGram).toFixed(3)} গ্রাম)${isAdmin && Number(s.buyRate || 0) > 0 ? `<br><small class="priv" style="color:var(--amber);">🔒 কেনা: ${fmtMoney(s.buyRate)}/ভরি</small>` : ""}</td>
             <td>${Number(s.grossGram || s.netGram).toFixed(3)} গ্রাম</td>
             <td style="white-space:nowrap;">
               <button class="btn btn-sm btn-blue" onclick="openStockDetailModal(${s.id})" title="বিস্তারিত দেখুন">👁️</button>
@@ -6289,6 +6915,7 @@ function printSaleMemo(id) {
           <div class="review-item"><div class="rl">ক্যাটাগরি ও ক্যারেট</div><div class="rv">${esc(s.category)} • <span class="badge badge-gold">${esc(s.carat)}</span></div></div>
           <div class="review-item"><div class="rl">নিট ওজন (ভরি-আনা-রতি-পয়েন্ট ও গ্রাম)</div><div class="rv" style="color:var(--gold-light);">${varp.fullBn} (${Number(s.netGram).toFixed(3)} গ্রাম)</div></div>
           <div class="review-item"><div class="rl">গ্রস ওজন (গ্রাম)</div><div class="rv">${Number(s.grossGram || s.netGram).toFixed(3)} গ্রাম</div></div>
+          ${CURRENT_ROLE === "admin" ? `<div class="review-item" style="grid-column:1 / -1;"><div class="rl">🔒 কেনা দর / ভরি (শুধু অ্যাডমিন)</div><div class="rv priv" style="color:var(--amber);">${Number(s.buyRate || 0) > 0 ? fmtMoney(s.buyRate) + " / ভরি" : "সেট করা নেই (গড় কেনা দর ধরবে)"}</div></div>` : ""}
         </div>
 
         <div style="text-align:center;background:#FFF;border-radius:10px;padding:12px 8px;margin-bottom:14px;overflow-x:auto;">
@@ -6315,6 +6942,8 @@ function printSaleMemo(id) {
       document.getElementById("estkCarat").value = s.carat || "22K";
       document.getElementById("estkNetGram").value = Number(s.netGram || 0).toFixed(3);
       document.getElementById("estkGrossGram").value = Number(s.grossGram || s.netGram || 0).toFixed(3);
+      const ebr = document.getElementById("estkBuyRate");
+      if (ebr) ebr.value = Number(s.buyRate || 0) > 0 ? Number(s.buyRate) : "";
       syncWeightFromGram("estk");
       const reqChk = document.getElementById("estkRequeue");
       if (reqChk) reqChk.checked = true;
@@ -6343,8 +6972,9 @@ function printSaleMemo(id) {
         return;
       }
 
+      const buyRate = Math.max(0, Number(document.getElementById("estkBuyRate")?.value || 0));
       STATE.stock[idx] = Object.assign({}, STATE.stock[idx], {
-        code, category, name, carat, netGram, grossGram,
+        code, category, name, carat, netGram, grossGram, buyRate,
         tagPrinted: requeue ? false : STATE.stock[idx].tagPrinted
       });
       saveState();
@@ -6354,6 +6984,69 @@ function printSaleMemo(id) {
       if (printNow) {
         printDumbbellBarcode(STATE.stock[idx].id);
       }
+    }
+
+
+    function onStkCaratChange() {
+      const carat = document.getElementById("stkCarat")?.value || "22K";
+      const brEl = document.getElementById("stkBuyRate");
+      if (!brEl) return;
+      const defBr = Number((STATE.settings && STATE.settings.buyRates && STATE.settings.buyRates[carat]) || 0);
+      brEl.value = defBr > 0 ? defBr : "";
+    }
+
+    function openBulkBuyRateModal() {
+      if (CURRENT_ROLE !== "admin") {
+        toast("⛔ শুধুমাত্র Admin কেনা দর সেট করতে পারবেন!");
+        return;
+      }
+      const br = (STATE.settings && STATE.settings.buyRates) || {};
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = Number(v || 0) > 0 ? Number(v) : ""; };
+      setV("bbr22", br["22K"]);
+      setV("bbr21", br["21K"]);
+      setV("bbr18", br["18K"]);
+      setV("bbrTrad", br["Traditional"]);
+      setV("bbrSilver", br["Silver"]);
+      const totalStk = (STATE.stock || []).length;
+      const missingCnt = (STATE.stock || []).filter(s => !(Number(s.buyRate || 0) > 0)).length;
+      const stEl = document.getElementById("bulkBuyRateStatus");
+      if (stEl) {
+        stEl.innerHTML = `📦 মোট স্টক: <strong>${toBnDigits(totalStk)} পিস</strong> • কেনা দর ফাঁকা আছে: <strong style="color:var(--amber);">${toBnDigits(missingCnt)} পিস</strong>`;
+      }
+      openModal("bulkBuyRateModal");
+    }
+
+    function applyBulkBuyRates() {
+      if (CURRENT_ROLE !== "admin") return;
+      const newRates = {
+        "22K": Math.max(0, Number(document.getElementById("bbr22")?.value || 0)),
+        "21K": Math.max(0, Number(document.getElementById("bbr21")?.value || 0)),
+        "18K": Math.max(0, Number(document.getElementById("bbr18")?.value || 0)),
+        "Traditional": Math.max(0, Number(document.getElementById("bbrTrad")?.value || 0)),
+        "Silver": Math.max(0, Number(document.getElementById("bbrSilver")?.value || 0))
+      };
+      STATE.settings.buyRates = Object.assign({}, STATE.settings.buyRates || {}, newRates);
+      const mode = document.querySelector('input[name="bbrApplyMode"]:checked')?.value || "missing";
+      let updatedCount = 0;
+      if (mode !== "settings_only") {
+        (STATE.stock || []).forEach(item => {
+          const r = Number(newRates[item.carat] || 0);
+          if (r > 0) {
+            if (mode === "all" || !(Number(item.buyRate || 0) > 0)) {
+              item.buyRate = r;
+              updatedCount++;
+            }
+          }
+        });
+      }
+      saveState();
+      closeModal("bulkBuyRateModal");
+      onStkCaratChange();
+      onSaleCaratChange();
+      renderAll();
+      toast(mode === "settings_only"
+        ? "✅ গড় কেনা দর সেভ হয়েছে!"
+        : `✅ গড় কেনা দর সেভ ও ${toBnDigits(updatedCount)}টি স্টক গহনায় আপডেট হয়েছে!`);
     }
 
     /* ============================================================
@@ -6757,10 +7450,17 @@ function printSaleMemo(id) {
     /* ============================================================
        8. SALES, 2-COLUMN LIVE POS, BARCODE SCANNER & LUXURY CASH MEMO
        ============================================================ */
-    function onSaleCaratChange() {
+    function onSaleCaratChange(preserveBuyRate = false) {
       const carat = document.getElementById("saleCarat").value;
       const rateEl = document.getElementById("saleRateVori");
       if (rateEl) rateEl.value = Number(STATE.settings.rates[carat] || 0);
+      if (!preserveBuyRate) {
+        const brEl = document.getElementById("saleBuyRateVori");
+        if (brEl) {
+          const defBr = Number((STATE.settings && STATE.settings.buyRates && STATE.settings.buyRates[carat]) || 0);
+          brEl.value = defBr > 0 ? defBr : "";
+        }
+      }
       calcSaleLivePrice();
     }
 
@@ -6768,6 +7468,7 @@ function printSaleMemo(id) {
       const itemName = (document.getElementById("saleItemName")?.value || "").trim();
       const carat = document.getElementById("saleCarat")?.value || "22K";
       const ratePerVori = Math.max(0, Number(document.getElementById("saleRateVori")?.value || STATE.settings.rates[carat] || 0));
+      const buyRatePerVori = Math.max(0, Number(document.getElementById("saleBuyRateVori")?.value || 0));
       const gram = Math.max(0, Number(document.getElementById("saleGram")?.value || 0));
       const making = Math.max(0, Number(document.getElementById("saleMaking")?.value || 0));
       const stockCode = (document.getElementById("saleStockCode")?.value || "").trim();
@@ -6777,6 +7478,7 @@ function printSaleMemo(id) {
         itemName: itemName || `${carat} স্বর্ণের গহনা`,
         carat,
         ratePerVori,
+        buyRatePerVori,
         gram,
         making,
         goldVal,
@@ -6820,6 +7522,7 @@ function printSaleMemo(id) {
       document.getElementById("saleStockCode").value = "";
       clearWeightInputs("sale");
       document.getElementById("saleWeightHint").textContent = "";
+      onSaleCaratChange(false);
       renderSaleCart();
       calcSaleLivePrice();
       toast(`"${cur.itemName}" বিক্রয় তালিকায় যোগ হয়েছে!`);
@@ -6831,6 +7534,89 @@ function printSaleMemo(id) {
       calcSaleLivePrice();
     }
 
+    function computeCurrentSaleTotals() {
+      const items = getEffectiveSaleItems();
+      const sumGold = items.reduce((a, it) => a + Number(it.goldVal || 0), 0);
+      const sumMaking = items.reduce((a, it) => a + Number(it.making || 0), 0);
+      const oldGoldDeduct = Math.max(0, Number(document.getElementById("saleOldGoldDeduct")?.value || 0));
+      const vat = Math.max(0, Number(document.getElementById("saleVat")?.value || 0));
+      const manualDisc = Math.max(0, Number(document.getElementById("saleDiscount")?.value || 0));
+      const baseTotal = Math.max(0, Math.round(sumGold + sumMaking + vat - manualDisc - oldGoldDeduct));
+      const isRoundOff = Boolean(document.getElementById("saleRoundOffDiscount")?.checked);
+
+      let paid = baseTotal;
+      let roundOffAmt = 0;
+      if (PAID_MANUALLY_EDITED) {
+        paid = Math.max(0, Math.round(Number(document.getElementById("salePaid")?.value || 0)));
+        if (isRoundOff && paid > 0 && paid < baseTotal) {
+          roundOffAmt = baseTotal - paid;
+        }
+      }
+      const effectiveDiscount = manualDisc + roundOffAmt;
+      const grandTotal = Math.max(0, baseTotal - roundOffAmt);
+      const due = Math.max(0, grandTotal - paid);
+
+      // Admin-only estimated profit preview
+      let estGoldProfit = 0;
+      items.forEach(it => {
+        const brInfo = getEffectiveItemBuyRate(it.carat || "22K", it.buyRatePerVori);
+        if (brInfo.source !== "fallback") {
+          estGoldProfit += Math.round(((Number(it.ratePerVori || 0) - brInfo.rate) * Number(it.gram || 0)) / 11.664);
+        }
+      });
+      const estNetProfit = estGoldProfit + sumMaking - effectiveDiscount;
+
+      return {
+        items, sumGold, sumMaking, oldGoldDeduct, vat,
+        manualDisc, roundOffAmt, effectiveDiscount,
+        baseTotal, grandTotal, paid, due, isRoundOff,
+        estGoldProfit, estNetProfit
+      };
+    }
+
+    function applySaleSummaryUI(calc) {
+      document.getElementById("liveGoldPrice").textContent = fmtMoney(calc.sumGold);
+      document.getElementById("liveMakingPrice").textContent = fmtMoney(calc.sumMaking);
+
+      const ogRow = document.getElementById("liveOldGoldRow");
+      ogRow.style.display = calc.oldGoldDeduct > 0 ? "flex" : "none";
+      document.getElementById("liveOldGoldVal").textContent = "− " + fmtMoney(calc.oldGoldDeduct);
+
+      const vatRow = document.getElementById("liveVatRow");
+      vatRow.style.display = calc.vat > 0 ? "flex" : "none";
+      document.getElementById("liveVatVal").textContent = "+ " + fmtMoney(calc.vat);
+
+      const discRow = document.getElementById("liveDiscRow");
+      discRow.style.display = calc.effectiveDiscount > 0 ? "flex" : "none";
+      document.getElementById("liveDiscVal").textContent = calc.roundOffAmt > 0
+        ? `− ${fmtMoney(calc.effectiveDiscount)} (ভাংতি ছাড় ${fmtMoney(calc.roundOffAmt)})`
+        : "− " + fmtMoney(calc.effectiveDiscount);
+
+      document.getElementById("liveGrandTotal").textContent = fmtMoney(calc.grandTotal);
+      document.getElementById("liveGrandWords").textContent = "কথায়: " + toBanglaWords(calc.grandTotal);
+      document.getElementById("saleTotal").value = calc.grandTotal;
+
+      const profHint = document.getElementById("liveAdminProfitHint");
+      if (profHint) {
+        profHint.textContent = `📈 আনুমানিক নিট লাভ (গোপন): ${fmtMoney(calc.estNetProfit)} (সোনার লাভ ${fmtMoney(calc.estGoldProfit)} + মজুরি ${fmtMoney(calc.sumMaking)} − ছাড় ${fmtMoney(calc.effectiveDiscount)})`;
+        profHint.style.color = calc.estNetProfit >= 0 ? "var(--green)" : "var(--red)";
+      }
+
+      const el = document.getElementById("saleLiveDueDisplay");
+      if (el) {
+        if (calc.isRoundOff && calc.roundOffAmt > 0) {
+          el.style.color = "var(--green)";
+          el.textContent = `0 ৳ (রফা / PAID • ডিসকাউন্ট ${fmtMoney(calc.roundOffAmt)})`;
+        } else if (calc.due > 0) {
+          el.style.color = "var(--red)";
+          el.textContent = `${fmtMoney(calc.due)} (বকেয়া)`;
+        } else {
+          el.style.color = "var(--green)";
+          el.textContent = "0 ৳ (পরিশোধিত)";
+        }
+      }
+    }
+
     function calcSaleLivePrice() {
       const cur = getCurrentManualSaleItem();
       const hintEl = document.getElementById("saleWeightHint");
@@ -6840,53 +7626,20 @@ function printSaleMemo(id) {
           : "";
       }
 
-      const items = getEffectiveSaleItems();
-      const sumGold = items.reduce((a, it) => a + Number(it.goldVal || 0), 0);
-      const sumMaking = items.reduce((a, it) => a + Number(it.making || 0), 0);
-      const oldGoldDeduct = Math.max(0, Number(document.getElementById("saleOldGoldDeduct")?.value || 0));
-      const vat = Math.max(0, Number(document.getElementById("saleVat")?.value || 0));
-      const disc = Math.max(0, Number(document.getElementById("saleDiscount")?.value || 0));
-      const grandTotal = Math.max(0, Math.round(sumGold + sumMaking + vat - disc - oldGoldDeduct));
-
-      document.getElementById("liveGoldPrice").textContent = fmtMoney(sumGold);
-      document.getElementById("liveMakingPrice").textContent = fmtMoney(sumMaking);
-
-      const ogRow = document.getElementById("liveOldGoldRow");
-      ogRow.style.display = oldGoldDeduct > 0 ? "flex" : "none";
-      document.getElementById("liveOldGoldVal").textContent = "− " + fmtMoney(oldGoldDeduct);
-
-      const vatRow = document.getElementById("liveVatRow");
-      vatRow.style.display = vat > 0 ? "flex" : "none";
-      document.getElementById("liveVatVal").textContent = "+ " + fmtMoney(vat);
-
-      const discRow = document.getElementById("liveDiscRow");
-      discRow.style.display = disc > 0 ? "flex" : "none";
-      document.getElementById("liveDiscVal").textContent = "− " + fmtMoney(disc);
-
-      document.getElementById("liveGrandTotal").textContent = fmtMoney(grandTotal);
-      document.getElementById("liveGrandWords").textContent = "কথায়: " + toBanglaWords(grandTotal);
-      document.getElementById("saleTotal").value = grandTotal;
-
+      const calc = computeCurrentSaleTotals();
       if (!PAID_MANUALLY_EDITED) {
-        document.getElementById("salePaid").value = grandTotal;
+        document.getElementById("salePaid").value = calc.baseTotal;
       }
-      updateLiveDueDisplay(false);
+      applySaleSummaryUI(computeCurrentSaleTotals());
     }
 
     function updateLiveDueDisplay(isManual = true) {
       if (isManual) PAID_MANUALLY_EDITED = true;
-      const total = Math.max(0, Number(document.getElementById("saleTotal")?.value || 0));
-      const paid = Math.max(0, Number(document.getElementById("salePaid")?.value || 0));
-      const due = Math.max(0, total - paid);
-      const el = document.getElementById("saleLiveDueDisplay");
-      if (!el) return;
-      if (due > 0) {
-        el.style.color = "var(--red)";
-        el.textContent = `${fmtMoney(due)} (বকেয়া)`;
-      } else {
-        el.style.color = "var(--green)";
-        el.textContent = "0 ৳ (পরিশোধিত)";
-      }
+      applySaleSummaryUI(computeCurrentSaleTotals());
+    }
+
+    function onSaleRoundOffToggle() {
+      applySaleSummaryUI(computeCurrentSaleTotals());
     }
 
     function scanBarcodeIntoSale() {
@@ -6909,6 +7662,12 @@ function printSaleMemo(id) {
       document.getElementById("saleItemName").value = found.name;
       document.getElementById("saleCarat").value = found.carat;
       document.getElementById("saleRateVori").value = Number(STATE.settings.rates[found.carat] || 0);
+      const brEl = document.getElementById("saleBuyRateVori");
+      if (brEl) {
+        const stkBr = Number(found.buyRate || 0);
+        const defBr = Number((STATE.settings && STATE.settings.buyRates && STATE.settings.buyRates[found.carat]) || 0);
+        brEl.value = stkBr > 0 ? stkBr : (defBr > 0 ? defBr : "");
+      }
       document.getElementById("saleGram").value = found.netGram;
       document.getElementById("saleStockCode").value = found.code;
       syncWeightFromGram("sale", calcSaleLivePrice);
@@ -6919,7 +7678,7 @@ function printSaleMemo(id) {
     function generateNextSaleInvoiceNo(isoDate) {
       const dt = (isoDate && String(isoDate).length >= 4) ? String(isoDate) : getTodayISO();
       const yy = dt.slice(2, 4);
-      const rx = new RegExp("^MJ-" + yy + "-(\\d+)$", "i");
+      const rx = new RegExp("^MJ-" + yy + "-(\d+)$", "i");
       let maxNum = 0;
       (STATE.sales || []).forEach(s => {
         const m = String(s.invoiceNo || "").trim().match(rx);
@@ -6953,12 +7712,19 @@ function printSaleMemo(id) {
       clearWeightInputs("sale");
       document.getElementById("saleCarat").value = "22K";
       document.getElementById("saleRateVori").value = Number(STATE.settings.rates["22K"] || 195000);
+      const brEl = document.getElementById("saleBuyRateVori");
+      if (brEl) {
+        const defBr = Number((STATE.settings && STATE.settings.buyRates && STATE.settings.buyRates["22K"]) || 0);
+        brEl.value = defBr > 0 ? defBr : "";
+      }
       document.getElementById("saleMaking").value = "3500";
       document.getElementById("saleOldGoldDeduct").value = "0";
       document.getElementById("saleVat").value = "0";
       document.getElementById("saleDiscount").value = "0";
       document.getElementById("saleTotal").value = "0";
       document.getElementById("salePaid").value = "0";
+      const roChk = document.getElementById("saleRoundOffDiscount");
+      if (roChk) roChk.checked = false;
       document.getElementById("saleWeightHint").textContent = "";
       renderSaleCart();
       calcSaleLivePrice();
@@ -6969,17 +7735,12 @@ function printSaleMemo(id) {
       const custName = document.getElementById("saleCustName").value.trim();
       const custPhone = document.getElementById("saleCustPhone").value.trim();
       const custAddr = document.getElementById("saleCustAddr").value.trim();
-      const items = getEffectiveSaleItems();
       const oldGoldDesc = (document.getElementById("saleOldGoldDesc")?.value || "").trim();
-      const oldGoldDeduct = Math.max(0, Number(document.getElementById("saleOldGoldDeduct")?.value || 0));
-      const vat = Math.max(0, Number(document.getElementById("saleVat")?.value || 0));
-      const discount = Math.max(0, Number(document.getElementById("saleDiscount")?.value || 0));
-      const total = Math.max(0, Number(document.getElementById("saleTotal")?.value || 0));
-      const paid = Math.max(0, Number(document.getElementById("salePaid")?.value || 0));
       const method = document.getElementById("saleMethod").value;
 
+      const calc = computeCurrentSaleTotals();
+      const items = calc.items;
       const sumGram = items.reduce((a, it) => a + Number(it.gram || 0), 0);
-      const sumMaking = items.reduce((a, it) => a + Number(it.making || 0), 0);
       const primaryItem = items.length === 1
         ? items[0].itemName
         : items.map(it => it.itemName).join(" + ");
@@ -6991,9 +7752,16 @@ function printSaleMemo(id) {
         itemName: primaryItem,
         carat: primaryCarat,
         gram: sumGram,
-        making: sumMaking,
-        oldGoldDesc, oldGoldDeduct, vat, discount,
-        total, paid, method
+        making: calc.sumMaking,
+        oldGoldDesc,
+        oldGoldDeduct: calc.oldGoldDeduct,
+        vat: calc.vat,
+        discount: calc.effectiveDiscount,
+        manualDiscount: calc.manualDisc,
+        roundOffDiscount: calc.roundOffAmt,
+        total: calc.grandTotal,
+        paid: calc.paid,
+        method
       };
     }
 
@@ -7093,6 +7861,8 @@ function printSaleMemo(id) {
         document.getElementById("saleItemName").value = it ? it.itemName : s.itemName;
         document.getElementById("saleCarat").value = it ? it.carat : s.carat;
         document.getElementById("saleRateVori").value = it && it.ratePerVori ? it.ratePerVori : Number(STATE.settings.rates[s.carat] || 195000);
+        const brEditEl = document.getElementById("saleBuyRateVori");
+        if (brEditEl) brEditEl.value = (it && Number(it.buyRatePerVori || 0) > 0) ? Number(it.buyRatePerVori) : "";
         document.getElementById("saleGram").value = it ? it.gram : s.gram;
         document.getElementById("saleMaking").value = it ? it.making : s.making;
         syncWeightFromGram("sale");
@@ -8506,7 +9276,7 @@ function printSaleMemo(id) {
       STATE.karigar.push(rec);
       if (paid > 0) {
         STATE.cashbook.push({
-          id: Date.now() + 1, date, refNo: slipNo, type: "Expense", category: "Shop Expense",
+          id: Date.now() + 1, date, refNo: slipNo, type: "Expense", category: "Karigar Payment",
           customer: name, method: "Cash", amount: paid,
           desc: `কারিগর অগ্রিম মজুরি (${slipNo}) • ${item}`
         });
@@ -8560,7 +9330,7 @@ function printSaleMemo(id) {
 
       if (payNow > 0) {
         STATE.cashbook.push({
-          id: Date.now(), date: retDate, refNo: k.slipNo, type: "Expense", category: "Shop Expense",
+          id: Date.now(), date: retDate, refNo: k.slipNo, type: "Expense", category: "Karigar Payment",
           customer: k.name, method: "Cash", amount: payNow,
           desc: `কারিগর মজুরি পরিশোধ (${k.slipNo}) • ${k.item}`
         });
@@ -8676,6 +9446,7 @@ function printSaleMemo(id) {
       updateBrandHeaders();
       renderDashboard();
       renderDailyMonthly();
+      if (typeof renderProfitLoss === "function") renderProfitLoss();
       renderSalesTable();
       if (!document.getElementById("editSaleId")?.value && !SALE_INV_MANUAL) {
         const invEl = document.getElementById("saleInvoiceNo");
@@ -9651,6 +10422,7 @@ function printSaleMemo(id) {
       const merged = Object.assign({}, def, rawObj || {});
       merged.settings = Object.assign({}, def.settings, (rawObj && rawObj.settings) || {});
       merged.settings.rates = Object.assign({}, def.settings.rates, (rawObj && rawObj.settings && rawObj.settings.rates) || {});
+      merged.settings.buyRates = Object.assign({}, def.settings.buyRates, (rawObj && rawObj.settings && rawObj.settings.buyRates) || {});
       merged.settings.staffPerms = Object.assign({}, def.settings.staffPerms, (rawObj && rawObj.settings && rawObj.settings.staffPerms) || {});
       ["sales", "stock", "mortgages", "oldGold", "cashbook", "dues", "karigar", "returns"].forEach(k => {
         if (!Array.isArray(merged[k])) merged[k] = merged[k] && typeof merged[k] === "object" ? Object.values(merged[k]) : [];
@@ -10191,8 +10963,24 @@ function printSaleMemo(id) {
         ]);
       });
 
+      // 10. Profit & Loss Summary Sheet
+      const curY = today.slice(0, 4);
+      const curYM = today.slice(0, 7);
+      const pnlToday = computeProfitLossStats(d => d === today);
+      const pnlMonth = computeProfitLossStats(d => String(d || "").startsWith(curYM));
+      const pnlYear = computeProfitLossStats(d => String(d || "").startsWith(curY + "-"));
+      const pnlAll = computeProfitLossStats(() => true);
+      const pnlRows = [
+        ["Period", "Gold Price Profit (+)", "Making Income (+)", "Loan Profit (+)", "Other Income (+)", "Discounts (-)", "Karigar Payments (-)", "Shop Expenses (-)", "Net Profit (=)"],
+        ["Today (" + today + ")", pnlToday.goldProfit, pnlToday.makingIncome, pnlToday.loanProfit, pnlToday.otherIncome, pnlToday.discount, pnlToday.karigarExpense, pnlToday.shopExpense, pnlToday.netProfit],
+        ["This Month (" + curYM + ")", pnlMonth.goldProfit, pnlMonth.makingIncome, pnlMonth.loanProfit, pnlMonth.otherIncome, pnlMonth.discount, pnlMonth.karigarExpense, pnlMonth.shopExpense, pnlMonth.netProfit],
+        ["This Year (" + curY + ")", pnlYear.goldProfit, pnlYear.makingIncome, pnlYear.loanProfit, pnlYear.otherIncome, pnlYear.discount, pnlYear.karigarExpense, pnlYear.shopExpense, pnlYear.netProfit],
+        ["All Time", pnlAll.goldProfit, pnlAll.makingIncome, pnlAll.loanProfit, pnlAll.otherIncome, pnlAll.discount, pnlAll.karigarExpense, pnlAll.shopExpense, pnlAll.netProfit]
+      ];
+
       return [
         { name: "Summary", rows: summaryRows },
+        { name: "ProfitLoss", rows: pnlRows },
         { name: "Sales", rows: salesRows },
         { name: "SalesReturns", rows: returnRows },
         { name: "Stock", rows: stockRows },
